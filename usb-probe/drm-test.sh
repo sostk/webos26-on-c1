@@ -1,7 +1,9 @@
 #!/bin/sh
 # webOS 26 compositor (Weston drm-backend) on the C1 through libfakedrm (user-space DRM/GBM -> Mali fbdev).
 #   sh drm-test.sh diag        C1 UI keeps running; checks that Weston starts on the fake DRM device (may flicker)
-#   sh drm-test.sh exclusive   stops the C1 UI, runs webOS 26 compositor + test app on the screen, ALWAYS restarts C1 UI
+#   sh drm-test.sh exclusive   stops the C1 UI stack (sam, webapp-mgr, compositor), runs webOS 26 on the screen
+#                              with the remote, ALWAYS restarts the C1 UI stack afterwards
+#   sh drm-test.sh diag        runs next to the C1 UI: off-screen (FAKEDRM_OFFSCREEN=1), no remote (W26_INPUT=0)
 # Env: SECS (compositor run time, default 25), CLIENT (qmlwin|none, default qmlwin in exclusive), FAKEDRM_DEBUG
 # RAM only; nothing is written to flash. Logs go to drm-<mode>-<time>/ on the USB stick.
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -11,7 +13,12 @@ TS=$(date +%Y%m%d-%H%M%S)
 OUT="$HERE/drm-$MODE-$TS"; mkdir -p "$OUT"
 MNT=/tmp/w26
 SM=surface-manager-daemon.service
-SM_STOPPED=0
+# C1 UI stack stopped in exclusive mode (in this order) and restarted in reverse order afterwards:
+# app manager (stops it relaunching apps), web app manager, compositor (the only C1 reader of /dev/input).
+C1_UI=${C1_UI:-sam.service webapp-mgr.service surface-manager-daemon.service}
+C1_STOPPED=""
+# diag runs next to the C1 UI: draw off-screen and hide the remote from webOS 26
+if [ "$MODE" != exclusive ]; then export FAKEDRM_OFFSCREEN=${FAKEDRM_OFFSCREEN:-1} W26_INPUT=${W26_INPUT:-0}; fi
 exec >"$OUT/run.log" 2>&1
 echo "### fakedrm test mode=$MODE $(date)"
 
@@ -20,9 +27,10 @@ cleanup() {
   [ -n "$SMP" ] && { kill $SMP 2>/dev/null; sleep 1; kill -9 $SMP 2>/dev/null; }
   cp $MNT/tmp/var/log/weston.log "$OUT/weston.log" 2>/dev/null
   sh "$HERE/w26env.sh" down
-  if [ "$SM_STOPPED" = 1 ]; then
-    echo "restoring C1 surface-manager..."
-    systemctl start $SM; sleep 5
+  if [ -n "$C1_STOPPED" ]; then
+    echo "restoring C1 UI: $C1_STOPPED"
+    for u in $C1_STOPPED; do systemctl start $u; sleep 2; echo "  $u: $(systemctl is-active $u)"; done
+    sleep 3
     echo "C1 surface-manager: $(systemctl is-active $SM) pid=$(pidof surface-manager)"
   fi
   sync; echo "### done"
@@ -41,16 +49,21 @@ ARGS="--backend=drm-backend.so --socket=wayland-0 -c/tmp/weston-drm.ini --tty=${
 echo "--- preload: $PRELOAD"; echo "--- args: $ARGS"
 
 if [ "$MODE" = exclusive ]; then
-  echo "stopping C1 surface-manager"
-  SM_STOPPED=1
-  systemctl stop $SM; sleep 2
-  echo "C1 surface-manager after stop: $(systemctl is-active $SM)"
+  echo "stopping C1 UI: $C1_UI"
+  for u in $C1_UI; do
+    if [ "$(systemctl is-active $u)" = active ]; then
+      C1_STOPPED="$u $C1_STOPPED"   # reverse order for the restore
+      systemctl stop $u; echo "  $u: $(systemctl is-active $u)"
+    fi
+  done
+  sleep 2
+  echo "C1 readers of /dev/input left: $(for p in /proc/[0-9]*; do ls -l $p/fd 2>/dev/null | grep -q /dev/input/event && cat $p/comm; done | tr '\n' ' ')"
 fi
 
 sh "$HERE/w26env.sh" run XDG_RUNTIME_DIR=/tmp/xdg LD_LIBRARY_PATH=/usr/lib/weston WESTON_DISABLE_ATOMIC=1 \
    WEBOS_COMPOSITOR_GEOMETRY=1920x1080+0+0r0s1 WEBOS_COMPOSITOR_PLUGIN=starfish WEBOS_COMPOSITOR_PLATFORM=eglfs \
    WEBOS_COMPOSITOR_DISPLAYS=1 WEBOS_COMPOSITOR_PRIMARY_SCREEN= WEBOS_COMPOSITOR_EXTRA_WINDOWS= WEBOS_CURSOR_TIMEOUT=0 \
-   FAKEDRM_DEBUG=${FAKEDRM_DEBUG:-1} LD_PRELOAD="$PRELOAD" \
+   FAKEDRM_DEBUG=${FAKEDRM_DEBUG:-1} FAKEDRM_OFFSCREEN=${FAKEDRM_OFFSCREEN:-0} LD_PRELOAD="$PRELOAD" \
    /usr/bin/surface-manager $ARGS > "$OUT/surface-manager.out" 2>&1 &
 SMP=$!
 sleep 10
@@ -75,6 +88,7 @@ if [ $alive = yes ]; then
     echo "bootd getBootStatus(): $(head -c 400 "$OUT/bootd-status.out" | tr '\n' ' ')"
     # sam's view of its prerequisites (pending requests are queued until they are met)
     $WD /bin/sh -c 'grep -E " sam .*(PREREQ|Prereq|prereq|BOOT|CONFIG|READY|ready|SCAN)" /tmp/var/log/dbg-log | tail -20' > "$OUT/sam-prereq.txt" 2>&1
+    $WD /bin/sh -c 'rm -f /tmp/eglcompat-shot.*; touch /tmp/eglcompat-shot.req'   # keep the latest frame from now on
     # apps to launch through sam, in order (system UI first, then the home screen)
     : > "$OUT/launch.out"
     for app in ${LAUNCH:-com.webos.app.starfish_flutter_systemui com.webos.app.home}; do
@@ -89,8 +103,8 @@ if [ $alive = yes ]; then
     for p in $(ls /proc | grep -E '^[0-9]+$'); do [ "$(readlink /proc/$p/root 2>/dev/null)" = "$MNT" ] && echo "$p $(tr '\0' ' ' < /proc/$p/cmdline | cut -c1-150)"; done > "$OUT/chroot-ps.txt"
     echo "flutter-client running: $(grep -c flutter-client "$OUT/chroot-ps.txt")"
     echo "chroot processes: $(wc -l < "$OUT/chroot-ps.txt")"
-    # what the compositor actually composes: libeglcompat reads back the next frame on request
-    $WD /bin/sh -c 'rm -f /tmp/eglcompat-shot.*; touch /tmp/eglcompat-shot.req; i=0; while [ ! -s /tmp/eglcompat-shot.txt ] && [ $i -lt 30 ]; do sleep 0.5; i=$((i+1)); done; cat /tmp/eglcompat-shot.txt' > "$OUT/screenshot.txt" 2>&1
+    # latest composed frame (libeglcompat keeps it while the request file exists)
+    $WD /bin/sh -c 'rm -f /tmp/eglcompat-shot.req; cat /tmp/eglcompat-shot.txt' > "$OUT/screenshot.txt" 2>&1
     $WD /bin/sh -c 'cat /tmp/eglcompat-shot.rgba' > "$OUT/screenshot.rgba" 2>/dev/null
     echo "screenshot: $(wc -c < "$OUT/screenshot.rgba") bytes, size $(head -1 "$OUT/screenshot.txt")"
     $WD timeout 4 /usr/bin/weston-debug scene-graph > "$OUT/scene.txt" 2>&1

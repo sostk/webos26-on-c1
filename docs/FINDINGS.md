@@ -148,6 +148,17 @@ Source files (sha256):
 - On screen (exclusive run): first-run guide with animated arrows, spinner (first-use mode at the time);
   the C1 remote drives webOS 26 directly.
 - With the C1 compositor stopped, the C1 spawns ~60–100 processes/s; luna calls need generous timeouts.
+- Background (diag) runs used to draw to the same fbdev plane as the C1 UI and read the same remote, so
+  once home drew content both UIs mixed on screen and both reacted to keys. Now diag runs render into an
+  EGL pbuffer (`FAKEDRM_OFFSCREEN=1`) and get no `/dev/input` (`W26_INPUT=0`); exclusive runs stop the C1
+  UI stack (`sam`, `webapp-mgr`, `surface-manager-daemon`; the compositor is the only C1 reader of
+  `/dev/input`) and restart it in reverse order.
+- Home data: `com.webos.service.homelaunchpoints` (static service, now started after sam). With the default
+  country "other" it has no app list; the country is now set from the C1's (AUS/AJ) via setSystemSettings,
+  and it loads the Australian customization.
+- Frame capture keeps the latest composed frame (≤1/s) while requested, so idle screens are captured too:
+
+![webOS 26 after a normal boot, captured off-screen on the C1](images/webos26-home-normalboot-offscreen.png)
 
 ## Plan
 

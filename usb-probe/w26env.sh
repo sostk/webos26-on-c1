@@ -29,14 +29,16 @@ up() {
              cpu_dma_latency network_latency network_throughput memory_bandwidth uhid; do
       [ -e /dev/$n ] && cp -a /dev/$n "$MNT/dev/$n"
     done
-    for dir in input snd dri; do
+    # W26_INPUT=0: no /dev/input, so webOS 26 cannot see the remote (background runs next to the C1 UI)
+    DIRS="snd dri"; [ "${W26_INPUT:-1}" = 1 ] && DIRS="input $DIRS"
+    for dir in $DIRS; do
       [ -d /dev/$dir ] && { mkdir -p "$MNT/dev/$dir"; cp -a /dev/$dir/. "$MNT/dev/$dir/"; }
     done
     mkdir -p "$MNT/dev/lg" && for n in /dev/lg/gfx*; do [ -e "$n" ] && cp -a "$n" "$MNT/dev/lg/"; done
     ln -sf /proc/self/fd "$MNT/dev/fd"; ln -sf /proc/self/fd/0 "$MNT/dev/stdin"
     ln -sf /proc/self/fd/1 "$MNT/dev/stdout"; ln -sf /proc/self/fd/2 "$MNT/dev/stderr"
     mkdir -p "$MNT/dev/pts" "$MNT/dev/shm" && mount --bind /dev/pts "$MNT/dev/pts" && mount -t tmpfs tmpfs "$MNT/dev/shm"
-    echo "safe /dev: $(ls "$MNT/dev" | wc -l) entries, block devices: $(find "$MNT/dev" -type b | wc -l)"
+    echo "safe /dev: $(ls "$MNT/dev" | wc -l) entries, block devices: $(find "$MNT/dev" -type b | wc -l), input: $([ -d "$MNT/dev/input" ] && echo yes || echo hidden)"
   fi
   mount -t tmpfs tmpfs "$MNT/tmp"; mount -t tmpfs tmpfs "$MNT/run"
   mkdir -p "$MNT/tmp/var/run/ls2" "$MNT/tmp/var/run/luna-service2" "$MNT/tmp/xdg" "$MNT/tmp/xdg-host" "$MNT/opt/probe" "$MNT/tmp/var/log"

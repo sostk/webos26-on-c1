@@ -2,9 +2,10 @@
    1. Hide EGL_EXT_platform_base so Weston falls back to eglGetDisplay(native_display).
    2. Wrap eglCreateImageKHR: log failures, and retry Wayland-buffer imports without
       EGL_WAYLAND_PLANE_WL (older Mali drivers reject that attribute).
-   3. Frame capture (compositor only): when /tmp/eglcompat-shot.req exists, the next composed frame is read
-      back with glReadPixels just before it is presented and written to /tmp/eglcompat-shot.rgba
-      (raw RGBA, bottom-up rows, size in /tmp/eglcompat-shot.txt). Used because LG's Weston build does not
+   3. Frame capture (compositor only): while /tmp/eglcompat-shot.req exists, composed frames are read back
+      with glReadPixels just before they are presented (at most one per second) and written to
+      /tmp/eglcompat-shot.rgba (raw RGBA, bottom-up rows, size in /tmp/eglcompat-shot.txt), so the file
+      always holds the latest frame even when the screen is idle at the end of a run. Used because LG's Weston build does not
       expose the screenshooter protocol and the C1's fb0 is not readable. */
 #define _GNU_SOURCE
 #include <dlfcn.h>
@@ -14,6 +15,7 @@
 #include <stdlib.h>
 #include <unistd.h>
 #include <fcntl.h>
+#include <time.h>
 typedef void *EGLDisplay, *EGLContext, *EGLImageKHR, *EGLClientBuffer; typedef int EGLint; typedef unsigned EGLenum;
 #define EGL_EXTENSIONS 0x3055
 #define EGL_NONE 0x3038
@@ -35,7 +37,9 @@ static void maybe_capture(EGLDisplay d, EGLSurface s) {
     is_compositor = strstr(exe, "surface-manager") != NULL;
   }
   if (!is_compositor || access("/tmp/eglcompat-shot.req", F_OK) != 0) return;
-  unlink("/tmp/eglcompat-shot.req");
+  static struct timespec last; struct timespec now; clock_gettime(CLOCK_MONOTONIC, &now);
+  if (last.tv_sec && now.tv_sec - last.tv_sec < 1) return;
+  last = now;
   static EGLBoolean (*qs)(EGLDisplay, EGLSurface, EGLint, EGLint *);
   static void (*rp)(int, int, int, int, unsigned, unsigned, void *);
   if (!qs) qs = (EGLBoolean (*)(EGLDisplay, EGLSurface, EGLint, EGLint *))dlsym(RTLD_DEFAULT, "eglQuerySurface");
@@ -45,11 +49,11 @@ static void maybe_capture(EGLDisplay d, EGLSurface s) {
   if (!rp || w <= 0 || h <= 0 || w > 8192 || h > 8192) { fprintf(stderr, "eglcompat: capture unavailable\n"); return; }
   unsigned char *px = malloc((size_t)w * h * 4); if (!px) return;
   rp(0, 0, w, h, 0x1908 /* GL_RGBA */, 0x1401 /* GL_UNSIGNED_BYTE */, px);
-  int fd = open("/tmp/eglcompat-shot.rgba", O_WRONLY | O_CREAT | O_TRUNC, 0644);
-  if (fd >= 0) { size_t off = 0, len = (size_t)w * h * 4; while (off < len) { ssize_t k = write(fd, px + off, len - off); if (k <= 0) break; off += k; } close(fd); }
+  int fd = open("/tmp/eglcompat-shot.rgba.new", O_WRONLY | O_CREAT | O_TRUNC, 0644);
+  if (fd >= 0) { size_t off = 0, len = (size_t)w * h * 4; while (off < len) { ssize_t k = write(fd, px + off, len - off); if (k <= 0) break; off += k; } close(fd); rename("/tmp/eglcompat-shot.rgba.new", "/tmp/eglcompat-shot.rgba"); }
   FILE *f = fopen("/tmp/eglcompat-shot.txt", "w"); if (f) { fprintf(f, "%d %d\n", w, h); fclose(f); }
   free(px);
-  fprintf(stderr, "eglcompat: captured frame %dx%d\n", w, h);
+  static int nshot; if (nshot++ < 3) fprintf(stderr, "eglcompat: captured frame %dx%d\n", w, h);
 }
 EGLBoolean eglSwapBuffers(EGLDisplay d, EGLSurface s) {
   static EGLBoolean (*real)(EGLDisplay, EGLSurface);

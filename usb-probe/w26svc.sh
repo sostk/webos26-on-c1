@@ -76,8 +76,14 @@ svc servicemanager 1 /usr/sbin/servicemanager
 svc devicereset 1 /usr/sbin/devicereset
 svc utp-boot 1 /usr/sbin/utp-dvb
 svc settings 3 LD_PRELOAD="$SYSTRIM:$SHIM" /usr/sbin/SettingsService
+# country (W26_COUNTRY, default the C1's: Australia) - selects LG's per-country app lists and services
+C3=${W26_COUNTRY:-AUS}; C2=${W26_COUNTRY2:-AU}; CG=${W26_COUNTRY_GROUP:-AJ}
+oneshot set-country timeout 30 /usr/bin/luna-send -n 1 -w 25000 luna://com.webos.settingsservice/setSystemSettings \
+  "{\"category\":\"option\",\"settings\":{\"country\":\"$C3\",\"countryGroup\":\"$CG\",\"smartServiceCountryCode2\":\"$C2\",\"smartServiceCountryCode3\":\"$C3\",\"localeCountryGroup\":\"langSel$CG\"}}"
 svc bootd 2 LD_PRELOAD="$SHIM" /usr/sbin/bootd
 svc sam 4 LD_PRELOAD="$SYSTRIM $GFX" /usr/sbin/sam
+# home screen data (app row, cards); static service, so the hub never starts it on demand
+svc homelaunchpoints 2 LD_PRELOAD="$SYSTRIM" /usr/sbin/homelaunchpoints
 $RUN timeout 5 /usr/sbin/ls-monitor -l > "$OUT/bus-services.txt" 2>&1
 echo "services on the bus: $(grep -cE 'com\.' "$OUT/bus-services.txt")"
 grep -oE 'com\.(webos|palm|lge)\.[A-Za-z0-9_.]+' "$OUT/bus-services.txt" | sort -u | tr '\n' ' '; echo

@@ -13,6 +13,8 @@
  *
  * Env: FAKEDRM_DEBUG=1 (verbose), FAKEDRM_W/H (mode, default 1920x1080), FAKEDRM_HZ (60),
  *      FAKEDRM_NATIVE_WINDOW (EGL native window for fbdev, default 0).
+ *      FAKEDRM_OFFSCREEN=1: render into an EGL pbuffer instead of the fbdev window, so nothing reaches the
+ *        screen (background runs next to the C1 UI); frame capture via libeglcompat still works.
  */
 #define _GNU_SOURCE
 #include <dlfcn.h>
@@ -544,6 +546,14 @@ EXPORT EGLSurface eglCreateWindowSurface(EGLDisplay d, EGLConfig c, void *win, c
   static EGLSurface (*real)(EGLDisplay, EGLConfig, void *, const EGLint *);
   if (!real) real = next_sym("eglCreateWindowSurface");
   if (win && ((struct fgbm_surf *)win == the_surf)) {
+    if (getenv("FAKEDRM_OFFSCREEN") && atoi(getenv("FAKEDRM_OFFSCREEN"))) {
+      static EGLSurface (*pb)(EGLDisplay, EGLConfig, const EGLint *);
+      if (!pb) pb = next_sym("eglCreatePbufferSurface");
+      EGLint pa[] = { 0x3057 /* EGL_WIDTH */, (EGLint)the_surf->w, 0x3056 /* EGL_HEIGHT */, (EGLint)the_surf->h, 0x3038 };
+      EGLSurface s = pb ? pb(d, c, pa) : NULL;
+      LOG("eglCreateWindowSurface(gbm surface) -> OFF-SCREEN pbuffer %ux%u -> %p", the_surf->w, the_surf->h, s);
+      return s;  /* never falls back to the screen */
+    }
     long nw = getenv("FAKEDRM_NATIVE_WINDOW") ? atol(getenv("FAKEDRM_NATIVE_WINDOW")) : 0;
     EGLSurface s = real(d, c, (void *)nw, attr);
     LOG("eglCreateWindowSurface(gbm surface) -> fbdev native window %ld -> %p", nw, s);
