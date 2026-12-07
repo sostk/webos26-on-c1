@@ -1,0 +1,146 @@
+### webOS 26 probe  Mon Dec  7 20:06:51 AEDT 2026
+### log: /tmp/usb/sda/sda1/webos26-probe/probe-20261207-200651.log
+
+================ host info ================
+Linux LGwebOSTV 4.4.84-229.kcl4tv.6 #1 SMP PREEMPT Sat Sep 13 08:10:48 UTC 2025 aarch64 GNU/Linux
+Rockhopper release 6.5.3-47 (kisscurl-koli)
+	squashfs
+nodev	overlay
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics
+CPU part	: 0xd05
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics
+              total        used        free      shared  buff/cache   available
+Mem:        2678680     1974680       51392       17688      652608      623904
+Swap:        614396      304052      310344
+
+================ mount image ================
+/tmp/usb/sda/sda1/webos26-probe/webos26-rootfs.sqfs on /tmp/w26 type squashfs (ro,relatime)
+proc on /tmp/w26/proc type proc (rw,relatime)
+sysfs on /tmp/w26/sys type sysfs (rw,relatime)
+devtmpfs on /tmp/w26/dev type devtmpfs (rw,relatime,size=716512k,nr_inodes=179128,mode=755)
+tmpfs on /tmp/w26/tmp type tmpfs (rw,relatime)
+tmpfs on /tmp/w26/run type tmpfs (rw,relatime)
+
+================ ladder 1: loader + libc ================
+
+--- TEST: ldso-version
+    cmd: /usr/lib/ld-linux.so.3 --version
+ld.so (GNU libc) stable release version 2.39.
+Copyright (C) 2024 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.
+There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE.
+    RESULT: ldso-version => PASS
+
+--- TEST: busybox-echo
+    cmd: /bin/busybox.nosuid echo hello-from-webos26
+/bin/busybox.nosuid: error while loading shared libraries: libm.so.6: cannot stat shared object: Error 38
+    RESULT: busybox-echo => NOT-FOUND/EXEC-FAIL
+
+--- TEST: env-true
+    cmd: /usr/bin/env true
+/usr/bin/env: error while loading shared libraries: libm.so.6: cannot stat shared object: Error 38
+    RESULT: env-true => NOT-FOUND/EXEC-FAIL
+
+--- TEST: cat-release
+    cmd: /bin/busybox.nosuid cat /etc/starfish-release
+/bin/busybox.nosuid: error while loading shared libraries: libm.so.6: cannot stat shared object: Error 38
+    RESULT: cat-release => NOT-FOUND/EXEC-FAIL
+
+================ ladder 2: time / sleep (time64 syscalls expected missing on 4.4) ================
+
+--- TEST: date
+    cmd: /bin/busybox.nosuid date
+/bin/busybox.nosuid: error while loading shared libraries: libm.so.6: cannot stat shared object: Error 38
+    RESULT: date => NOT-FOUND/EXEC-FAIL
+
+--- TEST: sleep-1
+    cmd: /bin/busybox.nosuid sleep 1
+/bin/busybox.nosuid: error while loading shared libraries: libm.so.6: cannot stat shared object: Error 38
+    RESULT: sleep-1 => NOT-FOUND/EXEC-FAIL
+
+--- TEST: usleep
+    cmd: /bin/busybox.nosuid usleep 200000
+/bin/busybox.nosuid: error while loading shared libraries: libm.so.6: cannot stat shared object: Error 38
+    RESULT: usleep => NOT-FOUND/EXEC-FAIL
+
+--- TEST: coreutils-date
+    cmd: /usr/bin/date +%s.%N
+/usr/bin/date: error while loading shared libraries: libm.so.6: cannot stat shared object: Error 38
+    RESULT: coreutils-date => NOT-FOUND/EXEC-FAIL
+
+--- TEST: coreutils-sleep
+    cmd: /usr/bin/sleep 1
+/usr/bin/sleep: error while loading shared libraries: libm.so.6: cannot stat shared object: Error 38
+    RESULT: coreutils-sleep => NOT-FOUND/EXEC-FAIL
+
+================ ladder 3: threads / futex ================
+
+--- TEST: python-version
+    cmd: /usr/bin/python3 --version
+/usr/bin/python3: error while loading shared libraries: libpython3.12.so.1.0: cannot stat shared object: Error 38
+    RESULT: python-version => NOT-FOUND/EXEC-FAIL
+
+--- TEST: python-time
+    cmd: /usr/bin/python3 -c import time;t=time.monotonic();time.sleep(0.2);print('dt',time.monotonic()-t)
+/usr/bin/python3: error while loading shared libraries: libpython3.12.so.1.0: cannot stat shared object: Error 38
+    RESULT: python-time => NOT-FOUND/EXEC-FAIL
+
+--- TEST: python-thread
+    cmd: /usr/bin/python3 -c import threading,time;e=threading.Event();threading.Thread(target=lambda:(time.sleep(0.1),e.set())).start();print('event',e.wait(5))
+/usr/bin/python3: error while loading shared libraries: libpython3.12.so.1.0: cannot stat shared object: Error 38
+    RESULT: python-thread => NOT-FOUND/EXEC-FAIL
+
+--- TEST: python-lock-timeout
+    cmd: /usr/bin/python3 -c import threading;l=threading.Lock();l.acquire();print('timed acquire',l.acquire(timeout=0.3))
+/usr/bin/python3: error while loading shared libraries: libpython3.12.so.1.0: cannot stat shared object: Error 38
+    RESULT: python-lock-timeout => NOT-FOUND/EXEC-FAIL
+
+================ ladder 4: runtimes ================
+
+--- TEST: node-version
+    cmd: /usr/bin/node --version
+/usr/bin/node: error while loading shared libraries: libz.so.1: cannot stat shared object: Error 38
+    RESULT: node-version => NOT-FOUND/EXEC-FAIL
+
+--- TEST: node-timer
+    cmd: /usr/bin/node -e setTimeout(()=>console.log('timer ok'),200)
+/usr/bin/node: error while loading shared libraries: libz.so.1: cannot stat shared object: Error 38
+    RESULT: node-timer => NOT-FOUND/EXEC-FAIL
+
+--- TEST: node-worker
+    cmd: /usr/bin/node -e const{Worker}=require('worker_threads');new Worker('process.exit(0)',{eval:true}).on('exit',c=>console.log('worker exit',c))
+/usr/bin/node: error while loading shared libraries: libz.so.1: cannot stat shared object: Error 38
+    RESULT: node-worker => NOT-FOUND/EXEC-FAIL
+
+--- TEST: systemd-version
+    cmd: /lib/systemd/systemd --version
+/lib/systemd/systemd: error while loading shared libraries: libsystemd-core-255.so: cannot stat shared object: Error 38
+    RESULT: systemd-version => NOT-FOUND/EXEC-FAIL
+
+================ kernel messages during tests ================
+[ 2176.879861] Detected VIPT I-cache on CPU3
+[ 2176.879918] CPU3: Booted secondary processor [412fd050]
+
+================ summary ================
+ldso-version|PASS
+busybox-echo|NOT-FOUND/EXEC-FAIL
+env-true|NOT-FOUND/EXEC-FAIL
+cat-release|NOT-FOUND/EXEC-FAIL
+date|NOT-FOUND/EXEC-FAIL
+sleep-1|NOT-FOUND/EXEC-FAIL
+usleep|NOT-FOUND/EXEC-FAIL
+coreutils-date|NOT-FOUND/EXEC-FAIL
+coreutils-sleep|NOT-FOUND/EXEC-FAIL
+python-version|NOT-FOUND/EXEC-FAIL
+python-time|NOT-FOUND/EXEC-FAIL
+python-thread|NOT-FOUND/EXEC-FAIL
+python-lock-timeout|NOT-FOUND/EXEC-FAIL
+node-version|NOT-FOUND/EXEC-FAIL
+node-timer|NOT-FOUND/EXEC-FAIL
+node-worker|NOT-FOUND/EXEC-FAIL
+systemd-version|NOT-FOUND/EXEC-FAIL
+
+================ cleanup ================
+unmounted
+### done

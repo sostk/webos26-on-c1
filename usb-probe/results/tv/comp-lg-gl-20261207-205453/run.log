@@ -1,0 +1,247 @@
+### compositor test variant=lg-gl Mon Dec  7 20:54:53 AEDT 2026
+up: chroot ls-hubd pid 11532
+--- weston.ini used:
+[core]
+backend=wayland-backend.so
+shell=webos-shell-starfish.so
+xwayland=false
+idle-time=0
+modules=starfish-multiview.so,starfish-magicnumber.so,starfish-floating-module.so,starfish-close-extension.so,webosseat.so,starfish-input.so,starfish-snapshot.so,starfish-keyfilters.so,webos-surface-group.so,webos-foreign.so,vkb-support.so,webosxinput.so,starfish-servicebridge.so,starfish-touch.so,starfish-system-ui.so,starfish_services.so,base_services.so,ui.so,starfish-extension.so,zoom.so,screenzoom.so
+gbm-format=abgr8888
+log-level=4
+override-output-from-env=true
+
+[keyboard]
+keymap_rules=evdev
+keymap_model=lgwebostv
+keymap_layout=us
+--- preload: /usr/lib/libw26c1shim.so /usr/lib/libeglcompat.so /mnt/c1lib/libwayland-egl.so.0 /usr/lib/libnullsafe.so
+--- args: --backend=wayland-backend.so --socket=wayland-0 -c/tmp/weston-nested.ini --width=1920 --height=1080 --fullscreen  --log=/tmp/var/log/weston.log --debug
+surface-manager alive at 12s: yes
+--- clients/sockets in chroot XDG:
+total 0
+drwx------    2 root     root           100 Dec  7 20:54 .
+drwxrwxrwt    6 root     root           180 Dec  7 20:54 ..
+srw-rw----    1 root     root             0 Dec  7 20:54 wayland-0
+-rw-r-----    1 root     root             0 Dec  7 20:54 wayland-0.lock
+prw-------    1 root     root             0 Dec  7 20:54 wayland_debug
+nested compositor globals: 35
+--- client phase: qmlwin
+client rc=0
+--- client output (tail):
+qmltest: creating QGuiApplication (QT_QPA_PLATFORM=wayland-egl)
+Use default devicePixelRatio 1
+Adding screen 0x687278 for wl_output 15 with displayId of "" details: "display_id=0&name=none" false
+Using Wayland-EGL
+Library qttestability load failed!
+qmltest: QGuiApplication OK
+[Client:WebOSPlatform] WebOSInputManager created: WebOSInputManager(0x6e7278)
+[Client:WebOSPlatform] WebOSSurfaceGroupCompositor created: WebOSSurfaceGroupCompositor(0x6e80c8)
+[Client:WebOSForeignPrivate] constructed: WebOSForeignPrivate(0x6e7608)
+[Client:WebOSForeign] constructed: WebOSForeign(0x6e83e0)
+[Client:WebOSPlatform] WebOSForeign created: WebOSForeign(0x6e83e0)
+Using the 'webos' shell integration
+Window not ready, setting as pending property "appId" "qmltest"
+Updating pending properties
+Received XKB keymap, QtWaylandClient::QWaylandInputDevice::Keyboard(0x6827f8) fd: 10 size: 63127
+Received XKB keymap, QtWaylandClient::QWaylandInputDevice::Keyboard(0x689480) fd: 11 size: 63127
+Received XKB keymap, QtWaylandClient::QWaylandInputDevice::Keyboard(0x689588) fd: 12 size: 63127
+Received XKB keymap, QtWaylandClient::QWaylandInputDevice::Keyboard(0x689958) fd: 13 size: 66180
+Received XKB keymap, QtWaylandClient::QWaylandInputDevice::Keyboard(0x689ad0) fd: 14 size: 66180
+Received XKB keymap, QtWaylandClient::QWaylandInputDevice::Keyboard(0x689bd8) fd: 15 size: 66180
+Deprecated: the property Window.appId will become read-only. Use QGuiApplication.applicationName instead.
+qmltest: QQmlApplicationEngine loaded, entering event loop for 20 s
+egl_unified_query 94 : status 0
+egl_unified_query 94 : status 0
+egl_unified_query 94 : status 0
+egl_unified_query 94 : status 0
+XKB keymap created fd: 13 size: 66180 mapped: "/memfd:weston-shared (deleted)"
+Using shared XKB keymap, QtWaylandClient::QWaylandInputDevice::Keyboard(0x689958) fd: 13 size: 66180
+Found XKB keymap for "/memfd:weston-shared (deleted)" fd: 14 size: 66180
+Using shared XKB keymap, QtWaylandClient::QWaylandInputDevice::Keyboard(0x689ad0) fd: 14 size: 66180
+Found XKB keymap for "/memfd:weston-shared (deleted)" fd: 15 size: 66180
+Using shared XKB keymap, QtWaylandClient::QWaylandInputDevice::Keyboard(0x689bd8) fd: 15 size: 66180
+qmltest: time limit reached, exiting
+backingstore lines: 0
+--- compositor alive after client: yes
+surface-manager rc=143
+--- surface-manager stdout/stderr (tail):
+WARNING: debug protocol has been enabled. This is a potential denial-of-service attack vector and information leak.
+eglcompat: hiding EGL_EXT_platform_base from client extensions
+eglcompat: wrapping eglCreateImageKHR
+nullsafe: strlen(NULL) from 0x00641d2d
+*** BUG ***
+In pixman_region32_init_rect: Invalid rectangle passed
+Set a breakpoint on '_pixman_log_error' to debug
+
+*** BUG ***
+In pixman_region32_init_rect: Invalid rectangle passed
+Set a breakpoint on '_pixman_log_error' to debug
+
+*** BUG ***
+In pixman_region32_init_rect: Invalid rectangle passed
+Set a breakpoint on '_pixman_log_error' to debug
+
+*** BUG ***
+In pixman_region32_init_rect: Invalid rectangle passed
+Set a breakpoint on '_pixman_log_error' to debug
+
+*** BUG ***
+In pixman_region32_init_rect: Invalid rectangle passed
+Set a breakpoint on '_pixman_log_error' to debug
+
+*** BUG ***
+In pixman_region32_init_rect: Invalid rectangle passed
+Set a breakpoint on '_pixman_log_error' to debug
+
+*** BUG ***
+In pixman_region32_init_rect: Invalid rectangle passed
+Set a breakpoint on '_pixman_log_error' to debug
+
+*** BUG ***
+In pixman_region32_init_rect: Invalid rectangle passed
+Set a breakpoint on '_pixman_log_error' to debug
+
+*** BUG ***
+In pixman_region32_init_rect: Invalid rectangle passed
+Set a breakpoint on '_pixman_log_error' to debug
+
+*** BUG ***
+In pixman_region32_init_rect: Invalid rectangle passed
+Set a breakpoint on '_pixman_log_error' to debug
+
+eglcompat: eglCreateImageKHR(target=0x31d5) failed err=0x300c attribs: 0x31d6=0 0x30d2=1
+eglcompat:   retry without PLANE_WL -> OK (err=0x0)
+eglcompat: eglCreateImageKHR(target=0x31d5) failed err=0x300c attribs: 0x31d6=0 0x30d2=1
+eglcompat:   retry without PLANE_WL -> OK (err=0x0)
+eglcompat: eglCreateImageKHR(target=0x31d5) failed err=0x300c attribs: 0x31d6=0 0x30d2=1
+eglcompat:   retry without PLANE_WL -> OK (err=0x0)
+eglcompat: eglCreateImageKHR(target=0x31d5) failed err=0x300c attribs: 0x31d6=0 0x30d2=1
+eglcompat:   retry without PLANE_WL -> OK (err=0x0)
+eglcompat: eglCreateImageKHR(target=0x31d5) failed err=0x300c attribs: 0x31d6=0 0x30d2=1
+eglcompat:   retry without PLANE_WL -> OK (err=0x0)
+eglcompat: eglCreateImageKHR(target=0x31d5) failed err=0x300c attribs: 0x31d6=0 0x30d2=1
+eglcompat:   retry without PLANE_WL -> OK (err=0x0)
+--- weston.log (tail):
+[09:54:57.310] Loading module '/usr/lib/libweston-10/gl-renderer.so'
+[09:54:57.311] EGL client extensions: EGL_EXT_client_extensions
+               EGL_KHR_client_get_all_proc_addresses
+[09:54:57.311] warning: EGL_EXT_platform_base not supported.
+[09:54:57.311] warning: either no EGL_EXT_platform_base support or specific platform support; falling back to eglGetDisplay.
+[09:54:57.315] EGL version: 1.4 Bifrost-"r9p0-01rel0"
+[09:54:57.315] EGL vendor: ARM
+[09:54:57.315] EGL client APIs: OpenGL_ES
+[09:54:57.315] EGL extensions: EGL_KHR_config_attribs EGL_KHR_image
+               EGL_KHR_image_base EGL_KHR_fence_sync EGL_KHR_wait_sync
+               EGL_KHR_gl_colorspace EGL_KHR_get_all_proc_addresses
+               EGL_IMG_context_priority EGL_KHR_no_config_context
+               EGL_ARM_pixmap_multisample_discard EGL_WL_bind_wayland_display
+               EGL_ARM_implicit_external_sync EGL_KHR_gl_texture_2D_image
+               EGL_KHR_gl_renderbuffer_image EGL_KHR_create_context
+               EGL_KHR_surfaceless_context EGL_KHR_gl_texture_cubemap_image
+               EGL_EXT_create_context_robustness
+[09:54:57.316] warning: Disabling render GPU timeline and explicit synchronization due to missing EGL_ANDROID_native_fence_sync extension
+[09:54:57.316] EGL_KHR_surfaceless_context available
+[09:54:57.318] GL version: OpenGL ES 3.2 v1.r9p0-01rel0.5fa3737ac24396a69b1d512b70e9e31d
+[09:54:57.318] GLSL version: OpenGL ES GLSL ES 3.20
+[09:54:57.318] GL vendor: ARM
+[09:54:57.318] GL renderer: Mali-G51
+[09:54:57.318] GL extensions: GL_ARM_rgba8 GL_ARM_mali_shader_binary
+               GL_OES_depth24 GL_OES_depth_texture
+               GL_OES_depth_texture_cube_map GL_OES_packed_depth_stencil
+               GL_OES_rgb8_rgba8 GL_EXT_read_format_bgra
+               GL_OES_compressed_paletted_texture
+               GL_OES_compressed_ETC1_RGB8_texture GL_OES_standard_derivatives
+               GL_OES_EGL_image GL_OES_EGL_image_external
+               GL_OES_EGL_image_external_essl3 GL_OES_EGL_sync
+               GL_OES_texture_npot GL_OES_vertex_half_float
+               GL_OES_required_internalformat GL_OES_vertex_array_object
+               GL_OES_mapbuffer GL_EXT_texture_format_BGRA8888
+               GL_EXT_texture_rg GL_EXT_texture_type_2_10_10_10_REV
+               GL_OES_fbo_render_mipmap GL_OES_element_index_uint
+               GL_EXT_shadow_samplers GL_OES_texture_compression_astc
+               GL_KHR_texture_compression_astc_ldr
+               GL_KHR_texture_compression_astc_hdr
+               GL_KHR_texture_compression_astc_sliced_3d
+               GL_EXT_texture_compression_astc_decode_mode GL_KHR_debug
+               GL_EXT_occlusion_query_boolean GL_EXT_disjoint_timer_query
+               GL_EXT_blend_minmax GL_EXT_discard_framebuffer
+               GL_OES_get_program_binary GL_OES_texture_3D
+               GL_EXT_texture_storage GL_EXT_multisampled_render_to_texture
+               GL_OES_surfaceless_context GL_OES_texture_stencil8
+               GL_EXT_shader_pixel_local_storage
+               GL_ARM_shader_framebuffer_fetch
+               GL_ARM_shader_framebuffer_fetch_depth_stencil
+               GL_ARM_mali_program_binary GL_EXT_sRGB
+               GL_EXT_sRGB_write_control GL_EXT_texture_sRGB_decode
+               GL_EXT_texture_sRGB_R8 GL_EXT_texture_sRGB_RG8
+               GL_KHR_blend_equation_advanced
+               GL_KHR_blend_equation_advanced_coherent
+               GL_OES_texture_storage_multisample_2d_array
+               GL_OES_shader_image_atomic GL_EXT_robustness
+               GL_EXT_draw_buffers_indexed GL_OES_draw_buffers_indexed
+               GL_EXT_texture_border_clamp GL_OES_texture_border_clamp
+               GL_EXT_texture_cube_map_array GL_OES_texture_cube_map_array
+               GL_OES_sample_variables GL_OES_sample_shading
+               GL_OES_shader_multisample_interpolation GL_EXT_shader_io_blocks
+               GL_OES_shader_io_blocks GL_EXT_tessellation_shader
+               GL_OES_tessellation_shader GL_EXT_primitive_bounding_box
+               GL_OES_primitive_bounding_box GL_EXT_geometry_shader
+               GL_OES_geometry_shader GL_ANDROID_extension_pack_es31a
+               GL_EXT_gpu_shader5 GL_OES_gpu_shader5 GL_EXT_texture_buffer
+               GL_OES_texture_buffer GL_EXT_copy_image GL_OES_copy_image
+               GL_EXT_shader_non_constant_global_initializers
+               GL_EXT_color_buffer_half_float GL_EXT_color_buffer_float
+               GL_EXT_YUV_target GL_OVR_multiview GL_OVR_multiview2
+               GL_OVR_multiview_multisampled_render_to_texture
+               GL_KHR_robustness GL_KHR_robust_buffer_access_behavior
+               GL_EXT_draw_elements_base_vertex
+               GL_OES_draw_elements_base_vertex
+               GL_EXT_texture_filter_anisotropic
+[09:54:57.374] GL ES 3.2 - renderer features:
+               read-back format: BGRA
+               EGL Wayland extension: yes
+[09:54:57.374] Color manager: no-op
+[09:54:57.375] wayland-backend: Using wl_shell
+[09:54:57.460] Output 'wayland-fullscreen' using color profile: built-in default sRGB SDR profile
+[09:54:57.460] Creating 1920x1080 wayland output at (0, 0)
+[09:54:57.460] Chosen EGL config details: id:   1 rgba: 8 8 8 8 buf: 32 dep:  0 stcl: 0 int: 0-0 type: win|pix|pbf|swap_preserved vis_id: 0
+[09:54:57.472] Output 'wayland-fullscreen' enabled with head(s) wayland-fullscreen
+[09:54:57.472] Compositor capabilities:
+               arbitrary surface rotation: yes
+               screen capture uses y-flip: yes
+               cursor planes: no
+               arbitrary resolutions: no
+               view mask clipping: yes
+               explicit sync: no
+               color operations: no
+               presentation clock: CLOCK_MONOTONIC_RAW, id 4
+               presentation clock resolution: 0.000000001 s
+[09:54:57.472] couldn't set chown for /tmp/xdg/wayland-0
+[09:54:57.474] Loading module '/usr/lib/weston/webos-shell-starfish.so'
+[09:54:57.532] Warning: support for deprecated wl_shell interface is enabled. Please migrate legacy clients to xdg-shell.
+[09:54:57.533] Loading module '/usr/lib/weston/starfish-multiview.so'
+[09:54:57.547] Loading module '/usr/lib/weston/starfish-magicnumber.so'
+[09:54:57.553] Loading module '/usr/lib/weston/starfish-floating-module.so'
+[09:54:57.557] Loading module '/usr/lib/weston/starfish-close-extension.so'
+[09:54:57.561] Loading module '/usr/lib/weston/webosseat.so'
+[09:54:57.564] Loading module '/usr/lib/weston/starfish-input.so'
+[09:54:57.569] Loading module '/usr/lib/weston/starfish-snapshot.so'
+[09:54:57.630] Loading module '/usr/lib/weston/starfish-keyfilters.so'
+[09:54:57.635] Loading module '/usr/lib/weston/webos-surface-group.so'
+[09:54:57.638] Loading module '/usr/lib/weston/webos-foreign.so'
+[09:54:57.645] Loading module '/usr/lib/weston/vkb-support.so'
+[09:54:57.649] Loading module '/usr/lib/weston/webosxinput.so'
+[09:54:57.651] Loading module '/usr/lib/weston/starfish-servicebridge.so'
+[09:54:57.665] Loading module '/usr/lib/weston/starfish-touch.so'
+[09:54:57.669] Loading module '/usr/lib/weston/starfish-system-ui.so'
+[09:54:57.713] Loading module '/usr/lib/weston/starfish_services.so'
+[09:54:57.728] Loading module '/usr/lib/weston/base_services.so'
+[09:54:57.738] Loading module '/usr/lib/weston/ui.so'
+[09:54:57.746] Loading module '/usr/lib/weston/starfish-extension.so'
+[09:54:57.749] Loading module '/usr/lib/weston/zoom.so'
+[09:54:57.752] Loading module '/usr/lib/weston/screenzoom.so'
+[09:54:57.770] unknown child process exited
+[09:55:11.127] #RG surface_set_buffer_transform 0 -> 0
+down: all unmounted
+### done

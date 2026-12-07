@@ -1,0 +1,33 @@
+qmltest: creating QGuiApplication (QT_QPA_PLATFORM=wayland-egl)
+Use default devicePixelRatio 1
+Adding screen 0x365278 for wl_output 15 with displayId of "" details: "display_id=0&name=none" false
+Using Wayland-EGL
+Library qttestability load failed!
+qmltest: QGuiApplication OK
+[Client:WebOSPlatform] WebOSInputManager created: WebOSInputManager(0x3c5350)
+[Client:WebOSPlatform] WebOSSurfaceGroupCompositor created: WebOSSurfaceGroupCompositor(0x3c61a0)
+[Client:WebOSForeignPrivate] constructed: WebOSForeignPrivate(0x3c56e0)
+[Client:WebOSForeign] constructed: WebOSForeign(0x3c64b8)
+[Client:WebOSPlatform] WebOSForeign created: WebOSForeign(0x3c64b8)
+Using the 'webos' shell integration
+Window not ready, setting as pending property "appId" "qmltest"
+Updating pending properties
+Received XKB keymap, QtWaylandClient::QWaylandInputDevice::Keyboard(0x3607f8) fd: 10 size: 63127
+Received XKB keymap, QtWaylandClient::QWaylandInputDevice::Keyboard(0x367480) fd: 11 size: 63127
+Received XKB keymap, QtWaylandClient::QWaylandInputDevice::Keyboard(0x367588) fd: 12 size: 63127
+Received XKB keymap, QtWaylandClient::QWaylandInputDevice::Keyboard(0x367958) fd: 13 size: 66180
+Received XKB keymap, QtWaylandClient::QWaylandInputDevice::Keyboard(0x367ad0) fd: 14 size: 66180
+Received XKB keymap, QtWaylandClient::QWaylandInputDevice::Keyboard(0x367bd8) fd: 15 size: 66180
+Deprecated: the property Window.appId will become read-only. Use QGuiApplication.applicationName instead.
+qmltest: QQmlApplicationEngine loaded, entering event loop for 7 s
+egl_unified_query 94 : status 0
+egl_unified_query 94 : status 0
+egl_unified_query 94 : status 0
+egl_unified_query 94 : status 0
+XKB keymap created fd: 13 size: 66180 mapped: "/memfd:weston-shared (deleted)"
+Using shared XKB keymap, QtWaylandClient::QWaylandInputDevice::Keyboard(0x367958) fd: 13 size: 66180
+Found XKB keymap for "/memfd:weston-shared (deleted)" fd: 14 size: 66180
+Using shared XKB keymap, QtWaylandClient::QWaylandInputDevice::Keyboard(0x367ad0) fd: 14 size: 66180
+Found XKB keymap for "/memfd:weston-shared (deleted)" fd: 15 size: 66180
+Using shared XKB keymap, QtWaylandClient::QWaylandInputDevice::Keyboard(0x367bd8) fd: 15 size: 66180
+qmltest: time limit reached, exiting

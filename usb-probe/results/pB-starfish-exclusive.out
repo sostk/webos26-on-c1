@@ -1,0 +1,399 @@
+ERROR: ld.so: object '/usr/lib/libw26c1shim.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
+qmltest: creating QGuiApplication (QT_QPA_PLATFORM=starfish)
+open( "/dev/fb0" ), fd =  5
+ioctl(FBEXTIO_PUT_DISPLAYVISIBLE), name =  "/dev/fb0" , fd =  5 , visible =  true
+open( "/dev/fb1" ), fd =  6
+ioctl(FBEXTIO_PUT_DISPLAYVISIBLE), name =  "/dev/fb1" , fd =  6 , visible =  true
+ioctl(FBIOGET_VSCREENINFO), name =  "/dev/fb0" , fd =  5
+ioctl(FBEXTIO_PUT_DISPLAYVISIBLE), name =  "/dev/fb0" , fd =  5 , visible =  true
+created starfish egl screen: name= "fb0" , nativeWindowType= 0x0 , geometry= QRect(0,0 1920x1080) , depth= 32 , format= QImage::Format_RGB32
+ioctl(FBIOGET_VSCREENINFO), name =  "/dev/fb1" , fd =  6
+(W:1 - surface: back) P:57c30000 V:0 P_T:0 V_T:0 W:512 H:2160 W_T:512 H_T:2160 PW:512 PH:2160
+(W:1 - surface: front) P:58079000 V:0 P_T:0 V_T:0 W:512 H:2160 W_T:512 H_T:2160 PW:512 PH:2160
+eglSurface is created: this= 0x372388 , eglDisplay= 0x356e10 , nativeWindowType= 0x1
+ioctl(FBEXTIO_PUT_DISPLAYVISIBLE), name =  "/dev/fb1" , fd =  6 , visible =  false
+created starfish egl screen: name= "fb1" , nativeWindowType= 0x1 , geometry= QRect(0,0 512x2160) , depth= 32 , format= QImage::Format_RGB32
+wait for snapshot_boot making ( 1 ), my name is "surface-manager"...
+...complete of snapshot_boot making, my name is "surface-manager"
+QPainter::begin(): QOpenGLPaintDevice's context needs to be current
+QPainter::begin(): Returned false
+QPainter::setCompositionMode: Painter not active
+QPainter::end: Painter not active, aborted
+snapshot profiling: set= 0 ms, render= 0 ms, wait= -1 ms, clear= 23 ms
+...complete of snapshot_boot making, my name is "surface-manager"
+QPainter::begin(): QOpenGLPaintDevice's context needs to be current
+QPainter::begin(): Returned false
+QPainter::setCompositionMode: Painter not active
+QPainter::end: Painter not active, aborted
+snapshot profiling: set= 0 ms, render= 0 ms, wait= -1 ms, clear= 1 ms
+Library qttestability load failed!
+qmltest: QGuiApplication OK
+set WEBOS_DEVICE_PIXEL_RATIO devicePixelRatio as dpr= 1
+qmltest: QQuickView OK
+open: Bad file descriptor
+*** Segmentation fault
+Comm: qmltest
+Cmdline: /usr/bin/qmltest
+Pid: 12382
+Signal: 11
+SignalCode: 1
+FaultAddress: 0x0
+
+Register dump:
+r0: 0x004fd108  r1: 0x00000000  r2: 0xf70a7599  r3: 0x00000003
+r4: 0x004f0da0  r5: 0x004fd108  r6: 0x004fadf0  r7: 0xff81cfc0
+r8: 0x00000002  r9: 0x00000000  r10: 0xf7324da8  fp: 0x004fae00
+ip: 0xf73266d4  sp: 0xff81cf88  lr: 0xf70c515d  pc: 0xf70a759c
+cpsr: 0x200f0030  trap: 0x00000000  error: 0x00000000
+oldMask: 0x00000000  addr: 0x00000000
+
+Stack dump:
+0xff81cf88(0000): 004fae00 f709eb53 04000000 004f0da0  .O.....S.....O..
+0xff81cf98(0010): 00000000 004fadf0 004f0da0 004fd108  .....O...O...O..
+0xff81cfa8(0020): 004fadf0 f70c515d 004fac50 004fadfc  .O....Q].O.P.O..
+0xff81cfb8(0030): 004facf8 004f0dbc 004f0ec0 00000002  .O...O...O......
+0xff81cfc8(0040): 00333590 00333590 003335b0 f6ce4083  .35..35..35...@.
+0xff81cfd8(0050): f6b0f604 004f0da0 f6dc7044 00000007  .....O....pD....
+0xff81cfe8(0060): 00000000 004fadf0 00000000 004fada0  .....O.......O..
+0xff81cff8(0070): 00000000 f70c69c7 004fae04 004facf8  ......i..O...O..
+0xff81d008(0080): ffffffff 00000002 004f8f18 00000001  .........O......
+0xff81d018(0090): 0032ab50 004faf88 00000000 0000002d  .2.P.O.........-
+0xff81d028(00a0): 004fae88 004faf08 004faf48 004faf88  .O...O...O.H.O..
+0xff81d038(00b0): f6dc7044 e0000000 47efffff 00000000  ..pD....G.......
+0xff81d048(00c0): 00000000 004fada0 0000005c 004fae88  .....O.....\.O..
+0xff81d058(00d0): 00000010 00000006 004fae70 ff81d360  .........O.p...`
+0xff81d068(00e0): ff81d3e8 00000000 40500000 004fadf0  ........@P...O..
+0xff81d078(00f0): 00000000 ff81d360 00000000 00000001  .......`........
+
+Memory map:
+00010000-00011000 r-xp 00000000 00:2d 138761                             /usr/bin/qmltest
+00011000-00012000 r--p 00001000 00:2d 138761                             /usr/bin/qmltest
+00012000-00013000 rw-p 00002000 00:2d 138761                             /usr/bin/qmltest
+00324000-00507000 rw-p 00000000 00:00 0                                  [heap]
+ee0c0000-ee100000 rw-p 00000000 00:00 0 
+ee100000-ee4c0000 ---p 00000000 00:00 0 
+ee4c0000-ee4c1000 ---p 00000000 00:00 0 
+ee4c1000-ee6bf000 rw-p 00000000 00:00 0 
+ee6bf000-ee6c1000 ---p 00000000 00:00 0 
+ee6c1000-eeaff000 rw-p 00000000 00:00 0 
+eeaff000-eeb00000 ---p 00000000 00:00 0 
+eeb00000-eeb34000 rw-p 00000000 00:00 0 
+eeb34000-eec00000 ---p 00000000 00:00 0 
+eec9d000-eecec000 r--p 00000000 07:05 106367                             /usr/share/fonts/ttf/LiberationMono-Regular.ttf
+eecec000-eeced000 rw-p 00000000 00:00 0 
+eeced000-eecef000 r-xp 00000000 07:05 66506                              /usr/lib/qml/QtQuick.2/libqtquick2plugin.so
+eecef000-eecf0000 r--p 00001000 07:05 66506                              /usr/lib/qml/QtQuick.2/libqtquick2plugin.so
+eecf0000-eecf1000 rw-p 00002000 07:05 66506                              /usr/lib/qml/QtQuick.2/libqtquick2plugin.so
+eecf1000-eecf3000 r--s 00000000 00:2f 136942                             /tmp/.cache/qmltest/qmlcache/65eb5ff62ef8484b8d760317ed86a115a107001f.qmlc
+eecf3000-eecf4000 rw-p 00000000 00:00 0 
+eecf4000-eecf5000 ---p 00000000 00:00 0 
+eecf5000-ef574000 rw-p 00000000 00:00 0 
+ef574000-ef579000 r--s 00000000 00:2d 138846                             /usr/share/fontconfig/cache/94322f4d3cdf1bd54794b691285ca062-le32d8.cache-9
+ef579000-ef57a000 rw-s 101000000 00:06 1359                              /dev/mali0
+ef57a000-ef5f9000 rw-p 00000000 00:00 0 
+ef5f9000-ef5fa000 ---p 00000000 00:00 0 
+ef5fa000-efdfa000 rw-p 00000000 00:00 0 
+efdfa000-efdfb000 ---p 00000000 00:00 0 
+efdfb000-f05fb000 rw-p 00000000 00:00 0 
+f05fb000-f05fc000 ---p 00000000 00:00 0 
+f05fc000-f0dfc000 rw-p 00000000 00:00 0 
+f0dfc000-f0dfd000 ---p 00000000 00:00 0 
+f0dfd000-f15fd000 rw-p 00000000 00:00 0 
+f15fd000-f15fe000 ---p 00000000 00:00 0 
+f15fe000-f1dfe000 rw-p 00000000 00:00 0 
+f1dfe000-f1dff000 ---p 00000000 00:00 0 
+f1dff000-f25ff000 rw-p 00000000 00:00 0 
+f25ff000-f2600000 ---p 00000000 00:00 0 
+f2600000-f2e4b000 rw-p 00000000 00:00 0 
+f2e4b000-f2e57000 r-xp 00000000 07:05 53861                              /usr/lib/libpbnjson_cpp.so.2.15.0
+f2e57000-f2e58000 r--p 0000c000 07:05 53861                              /usr/lib/libpbnjson_cpp.so.2.15.0
+f2e58000-f2e59000 rw-p 0000d000 07:05 53861                              /usr/lib/libpbnjson_cpp.so.2.15.0
+f2e59000-f2e70000 r-xp 00000000 07:05 53276                              /usr/lib/libexpat.so.1.10.0
+f2e70000-f2e72000 r--p 00017000 07:05 53276                              /usr/lib/libexpat.so.1.10.0
+f2e72000-f2e73000 rw-p 00019000 07:05 53276                              /usr/lib/libexpat.so.1.10.0
+f2e73000-f2e7d000 r-xp 00000000 07:05 53541                              /usr/lib/libjson-c.so.5.3.0
+f2e7d000-f2e7e000 r--p 0000a000 07:05 53541                              /usr/lib/libjson-c.so.5.3.0
+f2e7e000-f2e7f000 rw-p 0000b000 07:05 53541                              /usr/lib/libjson-c.so.5.3.0
+f2e7f000-f2f17000 r-xp 00000000 07:05 53715                              /usr/lib/libnyx.so.7.5.0
+f2f17000-f2f1c000 r--p 00098000 07:05 53715                              /usr/lib/libnyx.so.7.5.0
+f2f1c000-f2f1d000 rw-p 0009d000 07:05 53715                              /usr/lib/libnyx.so.7.5.0
+f2f1d000-f2f1f000 rw-p 00000000 00:00 0 
+f2f1f000-f2f2b000 r-xp 00000000 07:05 53206                              /usr/lib/libdrm.so.2.4.0
+f2f2b000-f2f2c000 r--p 0000b000 07:05 53206                              /usr/lib/libdrm.so.2.4.0
+f2f2c000-f2f2d000 rw-p 0000c000 07:05 53206                              /usr/lib/libdrm.so.2.4.0
+f2f2d000-f2f5c000 r-xp 00000000 07:05 53307                              /usr/lib/libfontconfig.so.1.12.1
+f2f5c000-f2f5d000 r--p 0002f000 07:05 53307                              /usr/lib/libfontconfig.so.1.12.1
+f2f5d000-f2f5e000 rw-p 00030000 07:05 53307                              /usr/lib/libfontconfig.so.1.12.1
+f2f5e000-f2f66000 r-xp 00000000 07:05 53152                              /usr/lib/libdile_boardinfo.so.1.0.15
+f2f66000-f2f67000 r--p 00007000 07:05 53152                              /usr/lib/libdile_boardinfo.so.1.0.15
+f2f67000-f2f68000 rw-p 00008000 07:05 53152                              /usr/lib/libdile_boardinfo.so.1.0.15
+f2f68000-f2f69000 rw-p 00000000 00:00 0 
+f2f69000-f2f9f000 r-xp 00000000 07:05 53603                              /usr/lib/libluna-service2.so.3.21.2
+f2f9f000-f2fa0000 r--p 00035000 07:05 53603                              /usr/lib/libluna-service2.so.3.21.2
+f2fa0000-f2fa1000 rw-p 00036000 07:05 53603                              /usr/lib/libluna-service2.so.3.21.2
+f2fa1000-f2fc1000 r-xp 00000000 07:05 53523                              /usr/lib/libim.so.1.0.0
+f2fc1000-f2fc2000 r--p 00020000 07:05 53523                              /usr/lib/libim.so.1.0.0
+f2fc2000-f2fc3000 rw-p 00021000 07:05 53523                              /usr/lib/libim.so.1.0.0
+f2fc3000-f2fcd000 rw-p 00000000 00:00 0 
+f2fcd000-f2fce000 -w-s 102020000 00:06 1359                              /dev/mali0
+f2fce000-f2fcf000 rw-s f2fce000 00:06 1359                               /dev/mali0
+f2fcf000-f2fd0000 rw-s f2fcf000 00:06 1359                               /dev/mali0
+f2fd0000-f2fe0000 rwxp 00000000 00:00 0 
+f2fe0000-f3034000 r-xp 00000000 b3:1b 12333                              /mnt/c1lib/plugins/platforms/libqstarfishegl.so
+f3034000-f3044000 ---p 00054000 b3:1b 12333                              /mnt/c1lib/plugins/platforms/libqstarfishegl.so
+f3044000-f3046000 r--p 00054000 b3:1b 12333                              /mnt/c1lib/plugins/platforms/libqstarfishegl.so
+f3046000-f3047000 rw-p 00056000 b3:1b 12333                              /mnt/c1lib/plugins/platforms/libqstarfishegl.so
+f3047000-f3048000 rw-s f3047000 00:06 1359                               /dev/mali0
+f3048000-f304d000 r-xp 00000000 07:05 53182                              /usr/lib/libdile_tvregion.so.1.0.0
+f304d000-f304e000 r--p 00004000 07:05 53182                              /usr/lib/libdile_tvregion.so.1.0.0
+f304e000-f304f000 rw-p 00005000 07:05 53182                              /usr/lib/libdile_tvregion.so.1.0.0
+f304f000-f3053000 r-xp 00000000 07:05 54019                              /usr/lib/libsnapshot-boot.so.1.2.0
+f3053000-f3054000 r--p 00003000 07:05 54019                              /usr/lib/libsnapshot-boot.so.1.2.0
+f3054000-f3055000 rw-p 00004000 07:05 54019                              /usr/lib/libsnapshot-boot.so.1.2.0
+f3055000-f315c000 rw-p 00000000 00:00 0 
+f315c000-f3182000 r-xp 00000000 07:05 53355                              /usr/lib/libgmp.so.3.4.1
+f3182000-f3183000 r--p 00025000 07:05 53355                              /usr/lib/libgmp.so.3.4.1
+f3183000-f3184000 rw-p 00026000 07:05 53355                              /usr/lib/libgmp.so.3.4.1
+f3184000-f3191000 r-xp 00000000 07:05 54139                              /usr/lib/liburiparser.so.1.0.31
+f3191000-f3192000 r--p 0000c000 07:05 54139                              /usr/lib/liburiparser.so.1.0.31
+f3192000-f3193000 rw-p 0000d000 07:05 54139                              /usr/lib/liburiparser.so.1.0.31
+f3193000-f3198000 r-xp 00000000 07:05 54261                              /usr/lib/libyajl.so.2.1.0
+f3198000-f3199000 r--p 00004000 07:05 54261                              /usr/lib/libyajl.so.2.1.0
+f3199000-f319a000 rw-p 00005000 07:05 54261                              /usr/lib/libyajl.so.2.1.0
+f319a000-f31b9000 r-xp 00000000 07:05 53859                              /usr/lib/libpbnjson_c.so.2.15.0
+f31b9000-f31ba000 r--p 0001f000 07:05 53859                              /usr/lib/libpbnjson_c.so.2.15.0
+f31ba000-f31bc000 rw-p 00020000 07:05 53859                              /usr/lib/libpbnjson_c.so.2.15.0
+f31bc000-f31c3000 rw-p 00000000 00:00 0 
+f31c3000-f31c8000 r-xp 00000000 07:05 52624                              /usr/lib/libPmLogLib.so.3.3.0
+f31c8000-f31c9000 r--p 00004000 07:05 52624                              /usr/lib/libPmLogLib.so.3.3.0
+f31c9000-f31dc000 rw-p 00005000 07:05 52624                              /usr/lib/libPmLogLib.so.3.3.0
+f31dc000-f31dd000 rw-p 00000000 00:00 0 
+f31dd000-f31e2000 r-xp 00000000 07:05 53286                              /usr/lib/libffi.so.8.1.4
+f31e2000-f31e3000 r--p 00005000 07:05 53286                              /usr/lib/libffi.so.8.1.4
+f31e3000-f31e4000 rw-p 00006000 07:05 53286                              /usr/lib/libffi.so.8.1.4
+f31e4000-f322e000 r-xp 00000000 07:05 53865                              /usr/lib/libpcre2-8.so.0.12.0
+f322e000-f322f000 r--p 00049000 07:05 53865                              /usr/lib/libpcre2-8.so.0.12.0
+f322f000-f3230000 rw-p 0004a000 07:05 53865                              /usr/lib/libpcre2-8.so.0.12.0
+f3230000-f4f8c000 r-xp 00000000 07:05 53509                              /usr/lib/libicudata.so.74.2
+f4f8c000-f4f8d000 r--p 01d5b000 07:05 53509                              /usr/lib/libicudata.so.74.2
+f4f8d000-f4f8e000 rw-p 01d5c000 07:05 53509                              /usr/lib/libicudata.so.74.2
+f4f8e000-f4ff5000 r-xp 00000000 07:05 53318                              /usr/lib/libfreetype.so.6.20.1
+f4ff5000-f4ff9000 r--p 00067000 07:05 53318                              /usr/lib/libfreetype.so.6.20.1
+f4ff9000-f4ffa000 rw-p 0006b000 07:05 53318                              /usr/lib/libfreetype.so.6.20.1
+f4ffa000-f5002000 r-xp 00000000 07:05 54188                              /usr/lib/libwayland-client.so.0.22.0
+f5002000-f5003000 r--p 00008000 07:05 54188                              /usr/lib/libwayland-client.so.0.22.0
+f5003000-f5004000 rw-p 00009000 07:05 54188                              /usr/lib/libwayland-client.so.0.22.0
+f5004000-f500f000 r-xp 00000000 07:05 54199                              /usr/lib/libwayland-server.so.0.22.0
+f500f000-f5010000 r--p 0000b000 07:05 54199                              /usr/lib/libwayland-server.so.0.22.0
+f5010000-f5011000 rw-p 0000c000 07:05 54199                              /usr/lib/libwayland-server.so.0.22.0
+f5011000-f5012000 r-xp 00000000 07:05 53972                              /usr/lib/librt.so.1
+f5012000-f5013000 r--p 00000000 07:05 53972                              /usr/lib/librt.so.1
+f5013000-f5014000 rw-p 00001000 07:05 53972                              /usr/lib/librt.so.1
+f5014000-f501c000 r-xp 00000000 07:05 54137                              /usr/lib/libunwind.so.8.0.1
+f501c000-f501d000 r--p 00008000 07:05 54137                              /usr/lib/libunwind.so.8.0.1
+f501d000-f501e000 rw-p 00009000 07:05 54137                              /usr/lib/libunwind.so.8.0.1
+f501e000-f5037000 rw-p 00000000 00:00 0 
+f5037000-f5124000 r-xp 00000000 07:05 53343                              /usr/lib/libglib-2.0.so.0.7800.6
+f5124000-f5125000 r--p 000ec000 07:05 53343                              /usr/lib/libglib-2.0.so.0.7800.6
+f5125000-f5126000 rw-p 000ed000 07:05 53343                              /usr/lib/libglib-2.0.so.0.7800.6
+f5126000-f5264000 r-xp 00000000 07:05 53519                              /usr/lib/libicuuc.so.74.2
+f5264000-f526f000 r--p 0013d000 07:05 53519                              /usr/lib/libicuuc.so.74.2
+f526f000-f5270000 rw-p 00148000 07:05 53519                              /usr/lib/libicuuc.so.74.2
+f5270000-f5271000 rw-p 00000000 00:00 0 
+f5271000-f5454000 r-xp 00000000 07:05 53511                              /usr/lib/libicui18n.so.74.2
+f5454000-f545e000 r--p 001e3000 07:05 53511                              /usr/lib/libicui18n.so.74.2
+f545e000-f545f000 rw-p 001ed000 07:05 53511                              /usr/lib/libicui18n.so.74.2
+f545f000-f552a000 r-xp 00000000 07:05 53492                              /usr/lib/libharfbuzz.so.0.60830.0
+f552a000-f552b000 r--p 000ca000 07:05 53492                              /usr/lib/libharfbuzz.so.0.60830.0
+f552b000-f552c000 rw-p 000cb000 07:05 53492                              /usr/lib/libharfbuzz.so.0.60830.0
+f552c000-f553b000 r-xp 00000000 07:05 54263                              /usr/lib/libz.so.1.3.1
+f553b000-f553c000 r--p 0000e000 07:05 54263                              /usr/lib/libz.so.1.3.1
+f553c000-f553d000 rw-p 0000f000 07:05 54263                              /usr/lib/libz.so.1.3.1
+f553d000-f555e000 r-xp 00000000 07:05 53898                              /usr/lib/libpng16.so.16.41.0
+f555e000-f555f000 r--p 00020000 07:05 53898                              /usr/lib/libpng16.so.16.41.0
+f555f000-f5560000 rw-p 00021000 07:05 53898                              /usr/lib/libpng16.so.16.41.0
+f5560000-f62db000 r-xp 00000000 b3:1c 352                                /mnt/c1lib/libmali.so.0.1
+f62db000-f62ea000 ---p 00d7b000 b3:1c 352                                /mnt/c1lib/libmali.so.0.1
+f62ea000-f6337000 r--p 00d7a000 b3:1c 352                                /mnt/c1lib/libmali.so.0.1
+f6337000-f6342000 rw-p 00dc7000 b3:1c 352                                /mnt/c1lib/libmali.so.0.1
+f6342000-f6359000 rw-p 00000000 00:00 0 
+f6359000-f635a000 r-xp 00000000 07:05 53197                              /usr/lib/libdl.so.2
+f635a000-f635b000 r--p 00000000 07:05 53197                              /usr/lib/libdl.so.2
+f635b000-f635c000 rw-p 00001000 07:05 53197                              /usr/lib/libdl.so.2
+f635c000-f635d000 r-xp 00000000 07:05 53922                              /usr/lib/libpthread.so.0
+f635d000-f635e000 r--p 00000000 07:05 53922                              /usr/lib/libpthread.so.0
+f635e000-f635f000 rw-p 00001000 07:05 53922                              /usr/lib/libpthread.so.0
+f635f000-f6361000 rw-p 00000000 00:00 0 
+f6361000-f63a9000 r-xp 00000000 07:05 53609                              /usr/lib/libm.so.6
+f63a9000-f63aa000 r--p 00048000 07:05 53609                              /usr/lib/libm.so.6
+f63aa000-f63ab000 rw-p 00049000 07:05 53609                              /usr/lib/libm.so.6
+f63ab000-f6535000 r-xp 00000000 07:05 54054                              /usr/lib/libstdc++.so.6.0.32
+f6535000-f653c000 r--p 0018a000 07:05 54054                              /usr/lib/libstdc++.so.6.0.32
+f653c000-f653d000 rw-p 00191000 07:05 54054                              /usr/lib/libstdc++.so.6.0.32
+f653d000-f6541000 rw-p 00000000 00:00 0 
+f6541000-f665b000 r-xp 00000000 07:05 52657                              /usr/lib/libQt5Network.so.5.12.12
+f665b000-f6660000 r--p 00119000 07:05 52657                              /usr/lib/libQt5Network.so.5.12.12
+f6660000-f6661000 rw-p 0011e000 07:05 52657                              /usr/lib/libQt5Network.so.5.12.12
+f6661000-f694e000 r-xp 00000000 07:05 52660                              /usr/lib/libQt5Qml.so.5.12.12
+f694e000-f6961000 r--p 002ec000 07:05 52660                              /usr/lib/libQt5Qml.so.5.12.12
+f6961000-f6962000 rw-p 002ff000 07:05 52660                              /usr/lib/libQt5Qml.so.5.12.12
+f6962000-f6963000 rw-p 00000000 00:00 0 
+f6963000-f697b000 r-xp 00000000 07:05 53324                              /usr/lib/libgcc_s.so.1
+f697b000-f697c000 r--p 00017000 07:05 53324                              /usr/lib/libgcc_s.so.1
+f697c000-f697d000 rw-p 00018000 07:05 53324                              /usr/lib/libgcc_s.so.1
+f697d000-f6988000 r-xp 00000000 07:05 54129                              /usr/lib/libunwind-arm.so.8.0.1
+f6988000-f6989000 r--p 0000a000 07:05 54129                              /usr/lib/libunwind-arm.so.8.0.1
+f6989000-f698a000 rw-p 0000b000 07:05 54129                              /usr/lib/libunwind-arm.so.8.0.1
+f698a000-f69a3000 rw-p 00000000 00:00 0 
+f69a3000-f6b0d000 r-xp 00000000 07:05 53086                              /usr/lib/libc.so.6
+f6b0d000-f6b0f000 r--p 0016a000 07:05 53086                              /usr/lib/libc.so.6
+f6b0f000-f6b10000 rw-p 0016c000 07:05 53086                              /usr/lib/libc.so.6
+f6b10000-f6b15000 rw-p 00000000 00:00 0 
+f6b15000-f6f28000 r-xp 00000000 07:05 52636                              /usr/lib/libQt5Core.so.5.12.12
+f6f28000-f6f33000 r--p 00412000 07:05 52636                              /usr/lib/libQt5Core.so.5.12.12
+f6f33000-f6f34000 rw-p 0041d000 07:05 52636                              /usr/lib/libQt5Core.so.5.12.12
+f6f34000-f6f37000 rw-p 00000000 00:00 0 
+f6f37000-f731d000 r-xp 00000000 07:05 52648                              /usr/lib/libQt5Gui.so.5.12.12
+f731d000-f732a000 r--p 003e6000 07:05 52648                              /usr/lib/libQt5Gui.so.5.12.12
+f732a000-f732d000 rw-p 003f3000 07:05 52648                              /usr/lib/libQt5Gui.so.5.12.12
+f732d000-f7330000 rw-p 00000000 00:00 0 
+f7330000-f7610000 r-xp 00000000 07:05 52663                              /usr/lib/libQt5Quick.so.5.12.12
+f7610000-f7629000 r--p 002df000 07:05 52663                              /usr/lib/libQt5Quick.so.5.12.12
+f7629000-f762a000 rw-p 002f8000 07:05 52663                              /usr/lib/libQt5Quick.so.5.12.12
+f762a000-f762b000 rw-p 00000000 00:00 0 
+f762b000-f763e000 rw-s 00000000 00:05 1146905                            /SYSV4105cd90 (deleted)
+f763e000-f7641000 r-xp 00000000 07:05 52728                              /usr/lib/libSegFault.so
+f7641000-f7642000 r--p 00002000 07:05 52728                              /usr/lib/libSegFault.so
+f7642000-f7643000 rw-p 00003000 07:05 52728                              /usr/lib/libSegFault.so
+f7643000-f7644000 ---s 00003000 00:06 1359                               /dev/mali0
+f7644000-f7646000 r-xp 00000000 00:2d 136685                             /usr/lib/libw26c1shim.so
+f7646000-f7647000 r--p 00001000 00:2d 136685                             /usr/lib/libw26c1shim.so
+f7647000-f7648000 rw-p 00002000 00:2d 136685                             /usr/lib/libw26c1shim.so
+f7648000-f764a000 rw-p 00000000 00:00 0 
+f764a000-f764b000 r--p 00000000 00:00 0                                  [vvar]
+f764b000-f764c000 r-xp 00000000 00:00 0                                  [vdso]
+f764c000-f7671000 r-xp 00000000 07:05 52481                              /usr/lib/ld-linux.so.3
+f7671000-f7673000 r--p 00024000 07:05 52481                              /usr/lib/ld-linux.so.3
+f7673000-f7674000 rw-p 00026000 07:05 52481                              /usr/lib/ld-linux.so.3
+ff7fd000-ff81e000 rw-p 00000000 00:00 0                                  [stack]
+ffff0000-ffff1000 r-xp 00000000 00:00 0                                  [kuserhelpers]
+
+/proc/{pid}/status:
+Name:	qmltest
+State:	R (running)
+Tgid:	12382
+Ngid:	0
+Pid:	12382
+PPid:	12242
+TracerPid:	0
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+FDSize:	64
+Groups:	0 10 506 509 777 
+NStgid:	12382
+NSpid:	12382
+NSpgid:	12240
+NSsid:	12240
+VmPeak:	  154748 kB
+VmSize:	  154748 kB
+VmLck:	       0 kB
+VmPin:	       0 kB
+VmHWM:	   16592 kB
+VmRSS:	   16592 kB
+RssAnon:	    4584 kB
+RssFile:	   11968 kB
+RssShmem:	      40 kB
+VmData:	   81936 kB
+VmStk:	     132 kB
+VmExe:	       4 kB
+VmLib:	   70872 kB
+VmPTE:	     164 kB
+VmPMD:	       8 kB
+VmSwap:	       0 kB
+Threads:	9
+SigQ:	2/5597
+SigPnd:	0000000000000000
+ShdPnd:	0000000000000000
+SigBlk:	000000000000c4e8
+SigIgn:	000000000000c4ee
+SigCgt:	0000000100002000
+CapInh:	0000000000000000
+CapPrm:	0000003fffffffff
+CapEff:	0000003fffffffff
+CapBnd:	0000003fffffffff
+CapAmb:	0000000000000000
+Cpus_allowed:	f
+Cpus_allowed_list:	0-3
+Mems_allowed:	1
+Mems_allowed_list:	0
+voluntary_ctxt_switches:	4
+nonvoluntary_ctxt_switches:	121
+
+Meminfo:
+MemTotal:        2678680 kB
+MemFree:          202608 kB
+MemAvailable:     798596 kB
+Buffers:          107852 kB
+Cached:           445660 kB
+SwapCached:        14496 kB
+Active:           393172 kB
+Inactive:         516760 kB
+Active(anon):     171216 kB
+Inactive(anon):   203464 kB
+Active(file):     221956 kB
+Inactive(file):   313296 kB
+Unevictable:        1956 kB
+Mlocked:              12 kB
+SwapTotal:        614396 kB
+SwapFree:         373700 kB
+Dirty:                16 kB
+Writeback:             0 kB
+AnonPages:        353940 kB
+Mapped:           101996 kB
+Shmem:             16316 kB
+Slab:             186644 kB
+SReclaimable:     121860 kB
+SUnreclaim:        64784 kB
+KernelStack:       19840 kB
+PageTables:        17872 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:     1953736 kB
+Committed_AS:    9193724 kB
+VmallocTotal:   258998208 kB
+VmallocUsed:           0 kB
+VmallocChunk:          0 kB
+CmaTotal:        1245184 kB
+CmaFree:           71160 kB
+CmaDeviceAlloc:   933536 kB
+GPUTotal:         187624 kB
+GPUCached:             0 kB
+GPUReclaimable:     3776 kB
+
+
+PC: /lib/libQt5Gui.so.5(_ZN11QFontEngine11boundingBoxEjRK10QTransform+0x3) [0xf70a759c]
+LR: /lib/libQt5Gui.so.5(_ZNK11QTextEngine10fontEngineERK11QScriptItemP6QFixedS4_S4_+0x198) [0xf70c515d]
+
+Backtrace:
+/lib/libQt5Gui.so.5(_ZN11QFontEngine11boundingBoxEjRK10QTransform+0x3) [0xf70a759c]
+/lib/libQt5Gui.so.5(_ZNK11QTextEngine10fontEngineERK11QScriptItemP6QFixedS4_S4_+0x198) [0xf70c515d]
+/lib/libQt5Gui.so.5(_ZNK11QTextEngine9shapeTextEi+0x102) [0xf70c69c7]
+/lib/libQt5Gui.so.5(_ZN9QTextLine13layout_helperEi+0xac2) [0xf70d348b]
+/lib/libQt5Quick.so.5(_ZN17QQuickTextPrivate15setLineGeometryER9QTextLinedRd+0x22) [0xf74d898f]
+/lib/libQt5Quick.so.5(_ZN17QQuickTextPrivate15setupTextLayoutEPd+0x386) [0xf74d91ab]
+/lib/libQt5Quick.so.5(_ZN17QQuickTextPrivate10updateSizeEv+0xa8) [0xf74da795]
+/lib/libQt5Quick.so.5(_ZN17QQuickTextPrivate12updateLayoutEv+0x11a) [0xf74db7b3]
+/lib/libQt5Qml.so.5(_ZN17QQmlObjectCreator8finalizeER26QQmlInstantiationInterrupt+0x2ee) [0xf686e04f]
+/lib/libQt5Qml.so.5(_ZN20QQmlComponentPrivate8completeEP17QQmlEnginePrivatePNS_17ConstructionStateE+0x32) [0xf681cd77]
+/lib/libQt5Qml.so.5(_ZN20QQmlComponentPrivate14completeCreateEv+0x32) [0xf681ce2f]
+/lib/libQt5Qml.so.5(_ZN13QQmlComponent6createEP11QQmlContext+0xe2) [0xf681e7db]
+/lib/libQt5Quick.so.5(_ZN10QQuickView15continueExecuteEv+0x38) [0xf7512cbd]
+/lib/libQt5Quick.so.5(_ZN17QQuickViewPrivate7executeEv+0x1be) [0xf751311f]
+/usr/bin/qmltest() [0x10b68]
+
+Thread Info: 
+Tid: 12382
+Comm: qmltest
+
+*** End of info

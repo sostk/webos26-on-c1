@@ -1,0 +1,54 @@
+{ "id":1, "type":"weston_output", "name":"wayland-fullscreen" }
+{ "T":[5327, 480928460], "N":"core_repaint_begin", "wo":1 }
+{ "id":2, "type":"weston_surface", "desc":"WebOSSurface(0x12d9468)@com.example.w26probe, type: _WEBOS_WINDOW_TYPE_CARD, punch: 0, z: 0, key_index: 0, focusMask: All/(layer:All), parent: (nil) focused: primary" }
+{ "T":[5327, 481106340], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[5327, 481507720], "N":"core_repaint_posted", "wo":1 }
+{ "T":[5327, 784440980], "N":"core_commit_damage", "ws":2 }
+{ "T":[5327, 784566740], "N":"core_repaint_req", "wo":1 }
+{ "T":[5327, 784650820], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[5327, 784647680] }
+{ "T":[5327, 885043780], "N":"core_repaint_begin", "wo":1 }
+{ "T":[5327, 885161020], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[5327, 885513840], "N":"core_repaint_posted", "wo":1 }
+{ "T":[5328, 189622920], "N":"core_commit_damage", "ws":2 }
+{ "T":[5328, 189740840], "N":"core_repaint_req", "wo":1 }
+{ "T":[5328, 189813560], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[5328, 189810720] }
+{ "T":[5328, 290226660], "N":"core_repaint_begin", "wo":1 }
+{ "T":[5328, 290341880], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[5328, 290691460], "N":"core_repaint_posted", "wo":1 }
+{ "T":[5328, 593583300], "N":"core_commit_damage", "ws":2 }
+{ "T":[5328, 593704340], "N":"core_repaint_req", "wo":1 }
+{ "T":[5328, 593771400], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[5328, 593768500] }
+{ "T":[5328, 694302980], "N":"core_repaint_begin", "wo":1 }
+{ "T":[5328, 694431000], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[5328, 694773280], "N":"core_repaint_posted", "wo":1 }
+{ "T":[5328, 997685240], "N":"core_commit_damage", "ws":2 }
+{ "T":[5328, 997816680], "N":"core_repaint_req", "wo":1 }
+{ "T":[5328, 997893060], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[5328, 997889660] }
+{ "T":[5329, 98272420], "N":"core_repaint_begin", "wo":1 }
+{ "T":[5329, 98388200], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[5329, 98746940], "N":"core_repaint_posted", "wo":1 }
+{ "T":[5329, 403441860], "N":"core_commit_damage", "ws":2 }
+{ "T":[5329, 403565700], "N":"core_repaint_req", "wo":1 }
+{ "T":[5329, 403650000], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[5329, 403646420] }
+{ "T":[5329, 504404040], "N":"core_repaint_begin", "wo":1 }
+{ "T":[5329, 504519620], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[5329, 507100440], "N":"core_repaint_posted", "wo":1 }
+{ "T":[5329, 810091400], "N":"core_commit_damage", "ws":2 }
+{ "T":[5329, 810223100], "N":"core_repaint_req", "wo":1 }
+{ "T":[5329, 810294260], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[5329, 810290660] }
+{ "T":[5329, 910686220], "N":"core_repaint_begin", "wo":1 }
+{ "T":[5329, 910805220], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[5329, 911248080], "N":"core_repaint_posted", "wo":1 }
+{ "T":[5330, 215849180], "N":"core_commit_damage", "ws":2 }
+{ "T":[5330, 215967540], "N":"core_repaint_req", "wo":1 }
+{ "T":[5330, 216035400], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[5330, 216032420] }
+{ "T":[5330, 316675820], "N":"core_repaint_begin", "wo":1 }
+{ "T":[5330, 316795880], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[5330, 317232560], "N":"core_repaint_posted", "wo":1 }
+{ "T":[5330, 623027440], "N":"core_commit_damage", "ws":2 }
+{ "T":[5330, 623257480], "N":"core_repaint_req", "wo":1 }
+{ "T":[5330, 623338440], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[5330, 623335140] }
+{ "T":[5330, 724029580], "N":"core_repaint_begin", "wo":1 }
+{ "T":[5330, 724145820], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[5330, 724504060], "N":"core_repaint_posted", "wo":1 }
+Terminated

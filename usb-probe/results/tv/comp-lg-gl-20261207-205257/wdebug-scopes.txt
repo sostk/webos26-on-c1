@@ -1,0 +1,17 @@
+ERROR: ld.so: object '/usr/lib/libw26c1shim.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
+Available debug streams:
+    log [will not bind]
+        Weston and Wayland log
+
+    scene-graph [will not bind]
+        Scene graph details
+
+    timeline [will not bind]
+        Timeline event points
+
+    proto [will not bind]
+        Wayland protocol dump for all clients.
+
+    gl-shader-generator [will not bind]
+        GL renderer shader compilation and cache.
+

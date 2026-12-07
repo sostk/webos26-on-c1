@@ -1,0 +1,17 @@
+ldso-version|PASS
+busybox-echo|NOT-FOUND/EXEC-FAIL
+env-true|NOT-FOUND/EXEC-FAIL
+cat-release|NOT-FOUND/EXEC-FAIL
+date|NOT-FOUND/EXEC-FAIL
+sleep-1|NOT-FOUND/EXEC-FAIL
+usleep|NOT-FOUND/EXEC-FAIL
+coreutils-date|NOT-FOUND/EXEC-FAIL
+coreutils-sleep|NOT-FOUND/EXEC-FAIL
+python-version|NOT-FOUND/EXEC-FAIL
+python-time|NOT-FOUND/EXEC-FAIL
+python-thread|NOT-FOUND/EXEC-FAIL
+python-lock-timeout|NOT-FOUND/EXEC-FAIL
+node-version|NOT-FOUND/EXEC-FAIL
+node-timer|NOT-FOUND/EXEC-FAIL
+node-worker|NOT-FOUND/EXEC-FAIL
+systemd-version|NOT-FOUND/EXEC-FAIL

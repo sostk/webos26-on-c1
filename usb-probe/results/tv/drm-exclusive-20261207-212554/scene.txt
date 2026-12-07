@@ -1,0 +1,35 @@
+Weston scene graph at 592.794689620:
+
+Output 0 (TV-1):
+	position: (0, 0) -> (1920, 1080)
+	mode: 1920x1080@60.000Hz
+	scale: 1
+	repaint status: awaiting completion
+	Head 0 (TV-1): connected
+
+Layer 0 (pos 0xffffffff):
+	[no views]
+
+Layer 1 (pos 0xfffffffe):
+	[no views]
+
+Layer 2 (pos 0x50000001):
+	[no views]
+
+Layer 3 (pos 0x50000001):
+	[no views]
+
+Layer 4 (pos 0x50000000):
+	View 0 (role wl_shell_surface, PID 2626, surface ID 29, WebOSSurface(0xd55ee8)@com.example.w26probe, type: _WEBOS_WINDOW_TYPE_CARD, punch: 0, z: 0, key_index: 0, focusMask: All/(layer:All), parent: (nil) focused: primary, 0xd4b240):
+		position: (0, 0) -> (1920, 1080)
+		[not opaque]
+		outputs: 0 (TV-1) (primary)
+		EGL buffer
+
+Layer 5 (pos 0x2):
+	View 0 (role webos-shell-background, PID 0, surface ID 0, webos shell background surface, has punchthrough: 0, is opaque: 0, 0xc8fcd0):
+		position: (0, 0) -> (1920, 1080)
+		[fully opaque]
+		outputs: 0 (TV-1) (primary)
+		[buffer not available]
+

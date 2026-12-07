@@ -1,0 +1,25 @@
+Date: 2026-12-07 UTC
+[10:20:46.989] weston 10.0.2
+               https://wayland.freedesktop.org
+               Bug reports to: https://gitlab.freedesktop.org/wayland/weston/issues/
+               Build: 10.0.2
+[10:20:46.989] Command line: /usr/bin/surface-manager --backend=drm-backend.so --socket=wayland-0 -c/tmp/weston-drm.ini --tty=1 --log=/tmp/var/log/weston.log --debug
+[10:20:46.989] OS: Linux, 4.4.84-229.kcl4tv.6, #1 SMP PREEMPT Sat Sep 13 08:10:48 UTC 2025, aarch64
+[10:20:46.989] Flight recorder: enabled
+[10:20:46.989] Using config file '/tmp/weston-drm.ini'
+[10:20:46.990] override-output-from-env is enabled
+[10:20:46.990] [config] load_output_from_compositor_geometry
+[10:20:46.990] mode is 1920x1080 from WEBOS_COMPOSITOR_GEOMETRY
+[10:20:46.990] [config] add output section for TV-1
+[10:20:46.990] [config] add name for output TV-1
+[10:20:46.990] [config] add mode(1920x1080) for output TV-1
+[10:20:46.990] [config] add buffer_size(1920x1080) for TV-1
+[10:20:46.990] [config] extra_windows: 
+[10:20:46.990] fail to extract buffer_size from output(TV-2)
+[10:20:46.990] execute init callback for weston_compositor
+[10:20:46.992] Output repaint window is 7 ms maximum.
+[10:20:47.059] Loading module '/usr/lib/libweston-10/drm-backend.so'
+[10:20:47.099] initializing drm backend
+[10:20:47.100] Trying weston_launch launcher...
+[10:20:47.100] could not get launcher fd from env
+[10:20:47.100] Trying direct launcher...

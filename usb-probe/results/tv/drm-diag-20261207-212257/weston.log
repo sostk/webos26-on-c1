@@ -1,0 +1,154 @@
+Date: 2026-12-07 UTC
+[10:23:01.180] weston 10.0.2
+               https://wayland.freedesktop.org
+               Bug reports to: https://gitlab.freedesktop.org/wayland/weston/issues/
+               Build: 10.0.2
+[10:23:01.180] Command line: /usr/bin/surface-manager --backend=drm-backend.so --socket=wayland-0 -c/tmp/weston-drm.ini --tty=1 --log=/tmp/var/log/weston.log --debug
+[10:23:01.180] OS: Linux, 4.4.84-229.kcl4tv.6, #1 SMP PREEMPT Sat Sep 13 08:10:48 UTC 2025, aarch64
+[10:23:01.181] Flight recorder: enabled
+[10:23:01.181] Using config file '/tmp/weston-drm.ini'
+[10:23:01.181] override-output-from-env is enabled
+[10:23:01.181] [config] load_output_from_compositor_geometry
+[10:23:01.181] mode is 1920x1080 from WEBOS_COMPOSITOR_GEOMETRY
+[10:23:01.181] [config] add output section for TV-1
+[10:23:01.181] [config] add name for output TV-1
+[10:23:01.181] [config] add mode(1920x1080) for output TV-1
+[10:23:01.181] [config] add buffer_size(1920x1080) for TV-1
+[10:23:01.181] [config] extra_windows: 
+[10:23:01.181] fail to extract buffer_size from output(TV-2)
+[10:23:01.181] execute init callback for weston_compositor
+[10:23:01.184] Output repaint window is 7 ms maximum.
+[10:23:01.186] Loading module '/usr/lib/libweston-10/drm-backend.so'
+[10:23:01.191] initializing drm backend
+[10:23:01.192] Trying weston_launch launcher...
+[10:23:01.192] could not get launcher fd from env
+[10:23:01.192] Trying direct launcher...
+[10:23:01.192] /dev/tty1 is already in graphics mode, is another display server running?
+[10:23:01.193] using /dev/dri/card0
+[10:23:01.193] DRM: does not support atomic modesetting
+[10:23:01.193] DRM: does not support GBM modifiers
+[10:23:01.193] DRM: supports picture aspect ratio
+[10:23:01.194] Loading module '/usr/lib/libweston-10/gl-renderer.so'
+[10:23:01.197] EGL client extensions: EGL_EXT_client_extensions
+               EGL_KHR_client_get_all_proc_addresses
+[10:23:01.197] warning: EGL_EXT_platform_base not supported.
+[10:23:01.197] warning: either no EGL_EXT_platform_base support or specific platform support; falling back to eglGetDisplay.
+[10:23:01.207] EGL version: 1.4 Bifrost-"r9p0-01rel0"
+[10:23:01.207] EGL vendor: ARM
+[10:23:01.207] EGL client APIs: OpenGL_ES
+[10:23:01.208] EGL extensions: EGL_KHR_config_attribs EGL_KHR_image
+               EGL_KHR_image_base EGL_KHR_fence_sync EGL_KHR_wait_sync
+               EGL_KHR_gl_colorspace EGL_KHR_get_all_proc_addresses
+               EGL_IMG_context_priority EGL_KHR_no_config_context
+               EGL_ARM_pixmap_multisample_discard EGL_WL_bind_wayland_display
+               EGL_ARM_implicit_external_sync EGL_KHR_gl_texture_2D_image
+               EGL_KHR_gl_renderbuffer_image EGL_KHR_create_context
+               EGL_KHR_surfaceless_context EGL_KHR_gl_texture_cubemap_image
+               EGL_EXT_create_context_robustness
+[10:23:01.208] warning: Disabling render GPU timeline and explicit synchronization due to missing EGL_ANDROID_native_fence_sync extension
+[10:23:01.208] EGL_KHR_surfaceless_context available
+[10:23:01.210] GL version: OpenGL ES 3.2 v1.r9p0-01rel0.5fa3737ac24396a69b1d512b70e9e31d
+[10:23:01.210] GLSL version: OpenGL ES GLSL ES 3.20
+[10:23:01.210] GL vendor: ARM
+[10:23:01.210] GL renderer: Mali-G51
+[10:23:01.210] GL extensions: GL_ARM_rgba8 GL_ARM_mali_shader_binary
+               GL_OES_depth24 GL_OES_depth_texture
+               GL_OES_depth_texture_cube_map GL_OES_packed_depth_stencil
+               GL_OES_rgb8_rgba8 GL_EXT_read_format_bgra
+               GL_OES_compressed_paletted_texture
+               GL_OES_compressed_ETC1_RGB8_texture GL_OES_standard_derivatives
+               GL_OES_EGL_image GL_OES_EGL_image_external
+               GL_OES_EGL_image_external_essl3 GL_OES_EGL_sync
+               GL_OES_texture_npot GL_OES_vertex_half_float
+               GL_OES_required_internalformat GL_OES_vertex_array_object
+               GL_OES_mapbuffer GL_EXT_texture_format_BGRA8888
+               GL_EXT_texture_rg GL_EXT_texture_type_2_10_10_10_REV
+               GL_OES_fbo_render_mipmap GL_OES_element_index_uint
+               GL_EXT_shadow_samplers GL_OES_texture_compression_astc
+               GL_KHR_texture_compression_astc_ldr
+               GL_KHR_texture_compression_astc_hdr
+               GL_KHR_texture_compression_astc_sliced_3d
+               GL_EXT_texture_compression_astc_decode_mode GL_KHR_debug
+               GL_EXT_occlusion_query_boolean GL_EXT_disjoint_timer_query
+               GL_EXT_blend_minmax GL_EXT_discard_framebuffer
+               GL_OES_get_program_binary GL_OES_texture_3D
+               GL_EXT_texture_storage GL_EXT_multisampled_render_to_texture
+               GL_OES_surfaceless_context GL_OES_texture_stencil8
+               GL_EXT_shader_pixel_local_storage
+               GL_ARM_shader_framebuffer_fetch
+               GL_ARM_shader_framebuffer_fetch_depth_stencil
+               GL_ARM_mali_program_binary GL_EXT_sRGB
+               GL_EXT_sRGB_write_control GL_EXT_texture_sRGB_decode
+               GL_EXT_texture_sRGB_R8 GL_EXT_texture_sRGB_RG8
+               GL_KHR_blend_equation_advanced
+               GL_KHR_blend_equation_advanced_coherent
+               GL_OES_texture_storage_multisample_2d_array
+               GL_OES_shader_image_atomic GL_EXT_robustness
+               GL_EXT_draw_buffers_indexed GL_OES_draw_buffers_indexed
+               GL_EXT_texture_border_clamp GL_OES_texture_border_clamp
+               GL_EXT_texture_cube_map_array GL_OES_texture_cube_map_array
+               GL_OES_sample_variables GL_OES_sample_shading
+               GL_OES_shader_multisample_interpolation GL_EXT_shader_io_blocks
+               GL_OES_shader_io_blocks GL_EXT_tessellation_shader
+               GL_OES_tessellation_shader GL_EXT_primitive_bounding_box
+               GL_OES_primitive_bounding_box GL_EXT_geometry_shader
+               GL_OES_geometry_shader GL_ANDROID_extension_pack_es31a
+               GL_EXT_gpu_shader5 GL_OES_gpu_shader5 GL_EXT_texture_buffer
+               GL_OES_texture_buffer GL_EXT_copy_image GL_OES_copy_image
+               GL_EXT_shader_non_constant_global_initializers
+               GL_EXT_color_buffer_half_float GL_EXT_color_buffer_float
+               GL_EXT_YUV_target GL_OVR_multiview GL_OVR_multiview2
+               GL_OVR_multiview_multisampled_render_to_texture
+               GL_KHR_robustness GL_KHR_robust_buffer_access_behavior
+               GL_EXT_draw_elements_base_vertex
+               GL_OES_draw_elements_base_vertex
+               GL_EXT_texture_filter_anisotropic
+[10:23:01.283] GL ES 3.2 - renderer features:
+               read-back format: BGRA
+               EGL Wayland extension: yes
+[10:23:01.283] DRM: head 'TV-1' updated, connector 33 is connected, EDID make 'unknown', model 'unknown', serial 'unknown'
+[10:23:01.283] DRM: head 'TV-1' found, connector 33 is connected, EDID make 'unknown', model 'unknown', serial 'unknown'
+[10:23:01.285] Registered plugin API 'weston_drm_output_api_v1' of size 12
+[10:23:01.285] Registered plugin API 'weston_drm_get_device_fd_crtc_id_api_v1' of size 8
+[10:23:01.285] Color manager: no-op
+[10:23:01.285] Output 'TV-1' using color profile: built-in default sRGB SDR profile
+[10:23:01.286] Chosen EGL config details: id:   1 rgba: 8 8 8 8 buf: 32 dep:  0 stcl: 0 int: 0-1 type: win|pix|pbf|swap_preserved vis_id: ABGR8888 (0x34324241)
+[10:23:01.291] Output TV-1 (crtc 31) video modes:
+               1920x1080@60.0, preferred, current, 148.5 MHz
+[10:23:01.291] Output 'TV-1' enabled with head(s) TV-1
+[10:23:01.291] Compositor capabilities:
+               arbitrary surface rotation: yes
+               screen capture uses y-flip: yes
+               cursor planes: yes
+               arbitrary resolutions: no
+               view mask clipping: yes
+               explicit sync: no
+               color operations: no
+               presentation clock: CLOCK_MONOTONIC, id 1
+               presentation clock resolution: 0.000000001 s
+[10:23:01.291] couldn't set chown for /tmp/xdg/wayland-0
+[10:23:01.293] Loading module '/usr/lib/weston/webos-shell-starfish.so'
+[10:23:01.367] Warning: support for deprecated wl_shell interface is enabled. Please migrate legacy clients to xdg-shell.
+[10:23:01.368] Loading module '/usr/lib/weston/starfish-multiview.so'
+[10:23:01.389] Loading module '/usr/lib/weston/starfish-magicnumber.so'
+[10:23:01.400] Loading module '/usr/lib/weston/starfish-floating-module.so'
+[10:23:01.404] Loading module '/usr/lib/weston/starfish-close-extension.so'
+[10:23:01.408] Loading module '/usr/lib/weston/webosseat.so'
+[10:23:01.412] Loading module '/usr/lib/weston/starfish-input.so'
+[10:23:01.417] Loading module '/usr/lib/weston/starfish-snapshot.so'
+[10:23:01.490] Loading module '/usr/lib/weston/starfish-keyfilters.so'
+[10:23:01.533] Loading module '/usr/lib/weston/webos-surface-group.so'
+[10:23:01.538] Loading module '/usr/lib/weston/webos-foreign.so'
+[10:23:01.548] Loading module '/usr/lib/weston/vkb-support.so'
+[10:23:01.553] Loading module '/usr/lib/weston/webosxinput.so'
+[10:23:01.556] Loading module '/usr/lib/weston/starfish-servicebridge.so'
+[10:23:01.571] Loading module '/usr/lib/weston/starfish-touch.so'
+[10:23:01.577] Loading module '/usr/lib/weston/starfish-system-ui.so'
+[10:23:01.593] Loading module '/usr/lib/weston/starfish_services.so'
+[10:23:01.619] Loading module '/usr/lib/weston/base_services.so'
+[10:23:01.634] Loading module '/usr/lib/weston/ui.so'
+[10:23:01.648] Loading module '/usr/lib/weston/starfish-extension.so'
+[10:23:01.654] Loading module '/usr/lib/weston/zoom.so'
+[10:23:01.657] Loading module '/usr/lib/weston/screenzoom.so'
+[10:23:01.706] unknown child process exited
+[10:23:11.975] #RG surface_set_buffer_transform 0 -> 0

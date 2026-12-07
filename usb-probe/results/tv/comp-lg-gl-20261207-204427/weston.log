@@ -1,0 +1,61 @@
+Date: 2026-12-07 UTC
+[09:44:31.109] weston 10.0.2
+               https://wayland.freedesktop.org
+               Bug reports to: https://gitlab.freedesktop.org/wayland/weston/issues/
+               Build: 10.0.2
+[09:44:31.109] Command line: /usr/bin/surface-manager --backend=wayland-backend.so --socket=wayland-0 -c/tmp/weston-nested.ini --width=1920 --height=1080 --fullscreen --log=/tmp/var/log/weston.log --debug
+[09:44:31.109] OS: Linux, 4.4.84-229.kcl4tv.6, #1 SMP PREEMPT Sat Sep 13 08:10:48 UTC 2025, aarch64
+[09:44:31.109] Flight recorder: enabled
+[09:44:31.109] Using config file '/tmp/weston-nested.ini'
+[09:44:31.109] override-output-from-env is enabled
+[09:44:31.109] [config] load_output_from_compositor_geometry
+[09:44:31.109] mode is 1920x1080 from WEBOS_COMPOSITOR_GEOMETRY
+[09:44:31.109] [config] add output section for TV-1
+[09:44:31.109] [config] add name for output TV-1
+[09:44:31.109] [config] add mode(1920x1080) for output TV-1
+[09:44:31.109] [config] add buffer_size(1920x1080) for TV-1
+[09:44:31.110] [config] extra_windows: 
+[09:44:31.110] fail to extract buffer_size from output(TV-2)
+[09:44:31.110] execute init callback for weston_compositor
+[09:44:31.113] Output repaint window is 7 ms maximum.
+[09:44:31.115] Loading module '/usr/lib/libweston-10/wayland-backend.so'
+[09:44:31.190] Loading module '/usr/lib/libweston-10/gl-renderer.so'
+[09:44:31.191] EGL client extensions: EGL_EXT_client_extensions
+               EGL_EXT_platform_base EGL_KHR_client_get_all_proc_addresses
+[09:44:31.191] Failed to initialize the GL renderer; falling back to pixman.
+[09:44:31.191] Color manager: no-op
+[09:44:31.192] wayland-backend: Using wl_shell
+[09:44:31.194] Output 'wayland-fullscreen' using color profile: built-in default sRGB SDR profile
+[09:44:31.194] Creating 1920x1080 wayland output at (0, 0)
+[09:44:31.194] Output 'wayland-fullscreen' enabled with head(s) wayland-fullscreen
+[09:44:31.194] Compositor capabilities:
+               arbitrary surface rotation: yes
+               screen capture uses y-flip: no
+               cursor planes: no
+               arbitrary resolutions: no
+               view mask clipping: yes
+               explicit sync: no
+               color operations: no
+               presentation clock: CLOCK_MONOTONIC_RAW, id 4
+               presentation clock resolution: 0.000000001 s
+[09:44:31.194] couldn't set chown for /tmp/xdg/wayland-0
+[09:44:31.197] Loading module '/usr/lib/weston/webos-shell-starfish.so'
+[09:44:31.269] Warning: support for deprecated wl_shell interface is enabled. Please migrate legacy clients to xdg-shell.
+[09:44:31.271] Loading module '/usr/lib/weston/starfish-multiview.so'
+[09:44:31.294] Loading module '/usr/lib/weston/starfish-magicnumber.so'
+[09:44:31.302] Loading module '/usr/lib/weston/starfish-floating-module.so'
+[09:44:31.309] Loading module '/usr/lib/weston/starfish-close-extension.so'
+[09:44:31.314] Loading module '/usr/lib/weston/webosseat.so'
+[09:44:31.317] Loading module '/usr/lib/weston/starfish-input.so'
+[09:44:31.326] Loading module '/usr/lib/weston/starfish-snapshot.so'
+[09:44:31.402] Loading module '/usr/lib/weston/starfish-keyfilters.so'
+[09:44:31.408] Loading module '/usr/lib/weston/webos-surface-group.so'
+[09:44:31.413] Loading module '/usr/lib/weston/webos-foreign.so'
+[09:44:31.419] Loading module '/usr/lib/weston/vkb-support.so'
+[09:44:31.426] Loading module '/usr/lib/weston/webosxinput.so'
+[09:44:31.429] Loading module '/usr/lib/weston/starfish-servicebridge.so'
+[09:44:31.445] Loading module '/usr/lib/weston/starfish-touch.so'
+[09:44:31.450] Loading module '/usr/lib/weston/starfish-system-ui.so'
+[09:44:31.464] Loading module '/usr/lib/weston/starfish_services.so'
+[09:44:31.525] Loading module '/usr/lib/weston/base_services.so'
+[09:44:31.535] Loading module '/usr/lib/weston/ui.so'

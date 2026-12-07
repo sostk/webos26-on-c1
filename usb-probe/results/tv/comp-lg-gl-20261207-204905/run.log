@@ -1,0 +1,261 @@
+### compositor test variant=lg-gl Mon Dec  7 20:49:05 AEDT 2026
+up: chroot ls-hubd pid 8081
+--- weston.ini used:
+[core]
+backend=wayland-backend.so
+shell=webos-shell-starfish.so
+xwayland=false
+idle-time=0
+modules=starfish-multiview.so,starfish-magicnumber.so,starfish-floating-module.so,starfish-close-extension.so,webosseat.so,starfish-input.so,starfish-snapshot.so,starfish-keyfilters.so,webos-surface-group.so,webos-foreign.so,vkb-support.so,webosxinput.so,starfish-servicebridge.so,starfish-touch.so,starfish-system-ui.so,starfish_services.so,base_services.so,ui.so,starfish-extension.so,zoom.so,screenzoom.so
+gbm-format=abgr8888
+log-level=4
+override-output-from-env=true
+
+[keyboard]
+keymap_rules=evdev
+keymap_model=lgwebostv
+keymap_layout=us
+--- preload: /usr/lib/libw26c1shim.so /usr/lib/libeglcompat.so /mnt/c1lib/libwayland-egl.so.0 /usr/lib/libnullsafe.so
+--- args: --backend=wayland-backend.so --socket=wayland-0 -c/tmp/weston-nested.ini --width=1920 --height=1080 --fullscreen  --log=/tmp/var/log/weston.log --debug
+surface-manager alive at 12s: yes
+--- clients/sockets in chroot XDG:
+total 0
+drwx------    2 root     root           100 Dec  7 20:49 .
+drwxrwxrwt    6 root     root           180 Dec  7 20:49 ..
+srw-rw----    1 root     root             0 Dec  7 20:49 wayland-0
+-rw-r-----    1 root     root             0 Dec  7 20:49 wayland-0.lock
+prw-------    1 root     root             0 Dec  7 20:49 wayland_debug
+nested compositor globals: 35
+--- client phase: qml
+client rc=143
+--- client output (tail):
+qt.qpa.wayland.backingstore: handleUpdate QThread(0xefb50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0xefb50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0xefb50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0xefb50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0xefb50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0xefb50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0xefb50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0xefb50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0xefb50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0xefb50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0xefb50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0xefb50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0xefb50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0xefb50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0xefb50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0xefb50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0xefb50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0xefb50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0xefb50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0xefb50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0xefb50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0xefb50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0xefb50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0xefb50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0xefb50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0xefb50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0xefb50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0xefb50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0xefb50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0xefb50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+--- compositor alive after client: yes
+surface-manager rc=143
+--- surface-manager stdout/stderr (tail):
+ERROR: ld.so: object '/usr/lib/libw26c1shim.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
+WARNING: debug protocol has been enabled. This is a potential denial-of-service attack vector and information leak.
+eglcompat: hiding EGL_EXT_platform_base from client extensions
+nullsafe: strlen(NULL) from 0x00b4dd2d
+*** BUG ***
+In pixman_region32_init_rect: Invalid rectangle passed
+Set a breakpoint on '_pixman_log_error' to debug
+
+*** BUG ***
+In pixman_region32_init_rect: Invalid rectangle passed
+Set a breakpoint on '_pixman_log_error' to debug
+
+*** BUG ***
+In pixman_region32_init_rect: Invalid rectangle passed
+Set a breakpoint on '_pixman_log_error' to debug
+
+*** BUG ***
+In pixman_region32_init_rect: Invalid rectangle passed
+Set a breakpoint on '_pixman_log_error' to debug
+
+*** BUG ***
+In pixman_region32_init_rect: Invalid rectangle passed
+Set a breakpoint on '_pixman_log_error' to debug
+
+*** BUG ***
+In pixman_region32_init_rect: Invalid rectangle passed
+Set a breakpoint on '_pixman_log_error' to debug
+
+*** BUG ***
+In pixman_region32_init_rect: Invalid rectangle passed
+Set a breakpoint on '_pixman_log_error' to debug
+
+*** BUG ***
+In pixman_region32_init_rect: Invalid rectangle passed
+Set a breakpoint on '_pixman_log_error' to debug
+
+*** BUG ***
+In pixman_region32_init_rect: Invalid rectangle passed
+Set a breakpoint on '_pixman_log_error' to debug
+
+*** BUG ***
+In pixman_region32_init_rect: Invalid rectangle passed
+Set a breakpoint on '_pixman_log_error' to debug
+
+--- weston.log (tail):
+               GL_ARM_shader_framebuffer_fetch
+               GL_ARM_shader_framebuffer_fetch_depth_stencil
+               GL_ARM_mali_program_binary GL_EXT_sRGB
+               GL_EXT_sRGB_write_control GL_EXT_texture_sRGB_decode
+               GL_EXT_texture_sRGB_R8 GL_EXT_texture_sRGB_RG8
+               GL_KHR_blend_equation_advanced
+               GL_KHR_blend_equation_advanced_coherent
+               GL_OES_texture_storage_multisample_2d_array
+               GL_OES_shader_image_atomic GL_EXT_robustness
+               GL_EXT_draw_buffers_indexed GL_OES_draw_buffers_indexed
+               GL_EXT_texture_border_clamp GL_OES_texture_border_clamp
+               GL_EXT_texture_cube_map_array GL_OES_texture_cube_map_array
+               GL_OES_sample_variables GL_OES_sample_shading
+               GL_OES_shader_multisample_interpolation GL_EXT_shader_io_blocks
+               GL_OES_shader_io_blocks GL_EXT_tessellation_shader
+               GL_OES_tessellation_shader GL_EXT_primitive_bounding_box
+               GL_OES_primitive_bounding_box GL_EXT_geometry_shader
+               GL_OES_geometry_shader GL_ANDROID_extension_pack_es31a
+               GL_EXT_gpu_shader5 GL_OES_gpu_shader5 GL_EXT_texture_buffer
+               GL_OES_texture_buffer GL_EXT_copy_image GL_OES_copy_image
+               GL_EXT_shader_non_constant_global_initializers
+               GL_EXT_color_buffer_half_float GL_EXT_color_buffer_float
+               GL_EXT_YUV_target GL_OVR_multiview GL_OVR_multiview2
+               GL_OVR_multiview_multisampled_render_to_texture
+               GL_KHR_robustness GL_KHR_robust_buffer_access_behavior
+               GL_EXT_draw_elements_base_vertex
+               GL_OES_draw_elements_base_vertex
+               GL_EXT_texture_filter_anisotropic
+[09:49:08.872] GL ES 3.2 - renderer features:
+               read-back format: BGRA
+               EGL Wayland extension: yes
+[09:49:08.872] Color manager: no-op
+[09:49:08.872] wayland-backend: Using wl_shell
+[09:49:08.972] Output 'wayland-fullscreen' using color profile: built-in default sRGB SDR profile
+[09:49:08.973] Creating 1920x1080 wayland output at (0, 0)
+[09:49:08.973] Chosen EGL config details: id:   1 rgba: 8 8 8 8 buf: 32 dep:  0 stcl: 0 int: 0-0 type: win|pix|pbf|swap_preserved vis_id: 0
+[09:49:08.988] Output 'wayland-fullscreen' enabled with head(s) wayland-fullscreen
+[09:49:08.988] Compositor capabilities:
+               arbitrary surface rotation: yes
+               screen capture uses y-flip: yes
+               cursor planes: no
+               arbitrary resolutions: no
+               view mask clipping: yes
+               explicit sync: no
+               color operations: no
+               presentation clock: CLOCK_MONOTONIC_RAW, id 4
+               presentation clock resolution: 0.000000001 s
+[09:49:08.988] couldn't set chown for /tmp/xdg/wayland-0
+[09:49:08.989] Loading module '/usr/lib/weston/webos-shell-starfish.so'
+[09:49:09.058] Warning: support for deprecated wl_shell interface is enabled. Please migrate legacy clients to xdg-shell.
+[09:49:09.059] Loading module '/usr/lib/weston/starfish-multiview.so'
+[09:49:09.077] Loading module '/usr/lib/weston/starfish-magicnumber.so'
+[09:49:09.084] Loading module '/usr/lib/weston/starfish-floating-module.so'
+[09:49:09.089] Loading module '/usr/lib/weston/starfish-close-extension.so'
+[09:49:09.095] Loading module '/usr/lib/weston/webosseat.so'
+[09:49:09.098] Loading module '/usr/lib/weston/starfish-input.so'
+[09:49:09.104] Loading module '/usr/lib/weston/starfish-snapshot.so'
+[09:49:09.184] Loading module '/usr/lib/weston/starfish-keyfilters.so'
+[09:49:09.194] Loading module '/usr/lib/weston/webos-surface-group.so'
+[09:49:09.199] Loading module '/usr/lib/weston/webos-foreign.so'
+[09:49:09.207] Loading module '/usr/lib/weston/vkb-support.so'
+[09:49:09.212] Loading module '/usr/lib/weston/webosxinput.so'
+[09:49:09.215] Loading module '/usr/lib/weston/starfish-servicebridge.so'
+[09:49:09.233] Loading module '/usr/lib/weston/starfish-touch.so'
+[09:49:09.238] Loading module '/usr/lib/weston/starfish-system-ui.so'
+[09:49:09.284] Loading module '/usr/lib/weston/starfish_services.so'
+[09:49:09.302] Loading module '/usr/lib/weston/base_services.so'
+[09:49:09.315] Loading module '/usr/lib/weston/ui.so'
+[09:49:09.325] Loading module '/usr/lib/weston/starfish-extension.so'
+[09:49:09.330] Loading module '/usr/lib/weston/zoom.so'
+[09:49:09.333] Loading module '/usr/lib/weston/screenzoom.so'
+[09:49:09.354] unknown child process exited
+[09:49:22.814] #RG surface_set_buffer_transform 0 -> 0
+[09:49:23.321] failed to create img for plane 0
+[09:49:23.321] failed to create img for plane 0
+[09:49:23.830] failed to create img for plane 0
+[09:49:24.232] failed to create img for plane 0
+[09:49:24.634] failed to create img for plane 0
+[09:49:25.036] failed to create img for plane 0
+[09:49:25.438] failed to create img for plane 0
+[09:49:25.840] failed to create img for plane 0
+[09:49:26.242] failed to create img for plane 0
+[09:49:26.645] failed to create img for plane 0
+[09:49:27.047] failed to create img for plane 0
+[09:49:27.449] failed to create img for plane 0
+[09:49:27.851] failed to create img for plane 0
+[09:49:28.253] failed to create img for plane 0
+[09:49:28.655] failed to create img for plane 0
+[09:49:29.058] failed to create img for plane 0
+[09:49:29.460] failed to create img for plane 0
+[09:49:29.862] failed to create img for plane 0
+[09:49:30.265] failed to create img for plane 0
+[09:49:30.667] failed to create img for plane 0
+[09:49:31.069] failed to create img for plane 0
+[09:49:31.471] failed to create img for plane 0
+[09:49:31.873] failed to create img for plane 0
+[09:49:32.276] failed to create img for plane 0
+[09:49:32.678] failed to create img for plane 0
+[09:49:33.080] failed to create img for plane 0
+[09:49:33.483] failed to create img for plane 0
+[09:49:33.885] failed to create img for plane 0
+[09:49:34.287] failed to create img for plane 0
+[09:49:34.689] failed to create img for plane 0
+[09:49:35.091] failed to create img for plane 0
+[09:49:35.494] failed to create img for plane 0
+[09:49:35.896] failed to create img for plane 0
+[09:49:36.298] failed to create img for plane 0
+[09:49:36.700] failed to create img for plane 0
+[09:49:37.102] failed to create img for plane 0
+[09:49:37.504] failed to create img for plane 0
+[09:49:37.907] failed to create img for plane 0
+[09:49:38.309] failed to create img for plane 0
+[09:49:38.711] failed to create img for plane 0
+[09:49:39.113] failed to create img for plane 0
+[09:49:39.515] failed to create img for plane 0
+[09:49:39.918] failed to create img for plane 0
+[09:49:40.320] failed to create img for plane 0
+[09:49:40.722] failed to create img for plane 0
+[09:49:41.124] failed to create img for plane 0
+[09:49:41.526] failed to create img for plane 0
+down: all unmounted
+### done

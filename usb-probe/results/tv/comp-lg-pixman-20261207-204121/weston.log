@@ -1,0 +1,17 @@
+Date: 2026-12-07 UTC
+[09:41:24.676] weston 10.0.2
+               https://wayland.freedesktop.org
+               Bug reports to: https://gitlab.freedesktop.org/wayland/weston/issues/
+               Build: 10.0.2
+[09:41:24.676] Command line: /usr/bin/surface-manager --backend=wayland-backend.so --socket=wayland-0 -c/tmp/weston-nested.ini --width=1920 --height=1080 --fullscreen --use-pixman --log=/tmp/var/log/weston.log --debug
+[09:41:24.676] OS: Linux, 4.4.84-229.kcl4tv.6, #1 SMP PREEMPT Sat Sep 13 08:10:48 UTC 2025, aarch64
+[09:41:24.676] Flight recorder: enabled
+[09:41:24.677] Using config file '/tmp/weston-nested.ini'
+[09:41:24.677] override-output-from-env is enabled
+[09:41:24.677] [config] load_output_from_compositor_geometry
+[09:41:24.677] mode is 1920x1080 from WEBOS_COMPOSITOR_GEOMETRY
+[09:41:24.677] [config] add output section for TV-1
+[09:41:24.677] [config] add name for output TV-1
+[09:41:24.677] [config] add mode(1920x1080) for output TV-1
+[09:41:24.677] [config] add buffer_size(1920x1080) for TV-1
+[09:41:24.677] [config] extra_windows: (null)

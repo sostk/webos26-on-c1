@@ -1,0 +1,30 @@
+Weston scene graph at 5426.102515100:
+
+Output 0 (wayland-fullscreen):
+	position: (0, 0) -> (-1, -1)
+	mode: 1920x1080@60.000Hz
+	scale: 1
+	repaint status: no repaint
+	Head 0 (wayland-fullscreen): connected
+
+Layer 0 (pos 0xffffffff):
+	[no views]
+
+Layer 1 (pos 0xfffffffe):
+	[no views]
+
+Layer 2 (pos 0xb0000000):
+	[no views]
+
+Layer 3 (pos 0x80000000):
+	[no views]
+
+Layer 4 (pos 0x50000001):
+	[no views]
+
+Layer 5 (pos 0x50000000):
+	[no views]
+
+Layer 6 (pos 0x2):
+	[no views]
+

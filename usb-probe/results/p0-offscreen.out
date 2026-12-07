@@ -1,0 +1,9 @@
+qmltest: creating QGuiApplication (QT_QPA_PLATFORM=offscreen)
+Library qttestability load failed!
+qmltest: QGuiApplication OK
+qmltest: QQuickView OK
+qmltest: setSource status=1 (1=Ready 3=Error)
+qmltest: shown fullscreen, entering event loop for 6 s
+LUNASERVICE ERROR -1027: Invalid permissions for com.lge.accessibility-12287 (_LSTransportRequestName @ transport.c:2167)
+No TTS manager or it's not connected.
+qmltest: time limit reached, exiting

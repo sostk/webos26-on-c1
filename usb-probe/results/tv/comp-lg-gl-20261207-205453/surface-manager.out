@@ -1,0 +1,554 @@
+WARNING: debug protocol has been enabled. This is a potential denial-of-service attack vector and information leak.
+eglcompat: hiding EGL_EXT_platform_base from client extensions
+eglcompat: wrapping eglCreateImageKHR
+nullsafe: strlen(NULL) from 0x00641d2d
+*** BUG ***
+In pixman_region32_init_rect: Invalid rectangle passed
+Set a breakpoint on '_pixman_log_error' to debug
+
+*** BUG ***
+In pixman_region32_init_rect: Invalid rectangle passed
+Set a breakpoint on '_pixman_log_error' to debug
+
+*** BUG ***
+In pixman_region32_init_rect: Invalid rectangle passed
+Set a breakpoint on '_pixman_log_error' to debug
+
+*** BUG ***
+In pixman_region32_init_rect: Invalid rectangle passed
+Set a breakpoint on '_pixman_log_error' to debug
+
+*** BUG ***
+In pixman_region32_init_rect: Invalid rectangle passed
+Set a breakpoint on '_pixman_log_error' to debug
+
+*** BUG ***
+In pixman_region32_init_rect: Invalid rectangle passed
+Set a breakpoint on '_pixman_log_error' to debug
+
+*** BUG ***
+In pixman_region32_init_rect: Invalid rectangle passed
+Set a breakpoint on '_pixman_log_error' to debug
+
+*** BUG ***
+In pixman_region32_init_rect: Invalid rectangle passed
+Set a breakpoint on '_pixman_log_error' to debug
+
+*** BUG ***
+In pixman_region32_init_rect: Invalid rectangle passed
+Set a breakpoint on '_pixman_log_error' to debug
+
+*** BUG ***
+In pixman_region32_init_rect: Invalid rectangle passed
+Set a breakpoint on '_pixman_log_error' to debug
+
+eglcompat: eglCreateImageKHR(target=0x31d5) failed err=0x300c attribs: 0x31d6=0 0x30d2=1
+eglcompat:   retry without PLANE_WL -> OK (err=0x0)
+eglcompat: eglCreateImageKHR(target=0x31d5) failed err=0x300c attribs: 0x31d6=0 0x30d2=1
+eglcompat:   retry without PLANE_WL -> OK (err=0x0)
+eglcompat: eglCreateImageKHR(target=0x31d5) failed err=0x300c attribs: 0x31d6=0 0x30d2=1
+eglcompat:   retry without PLANE_WL -> OK (err=0x0)
+eglcompat: eglCreateImageKHR(target=0x31d5) failed err=0x300c attribs: 0x31d6=0 0x30d2=1
+eglcompat:   retry without PLANE_WL -> OK (err=0x0)
+eglcompat: eglCreateImageKHR(target=0x31d5) failed err=0x300c attribs: 0x31d6=0 0x30d2=1
+eglcompat:   retry without PLANE_WL -> OK (err=0x0)
+eglcompat: eglCreateImageKHR(target=0x31d5) failed err=0x300c attribs: 0x31d6=0 0x30d2=1
+eglcompat:   retry without PLANE_WL -> OK (err=0x0)
+open: Bad file descriptor
+*** Segmentation fault
+Comm: surface-manager
+Cmdline: /usr/bin/surface-manager
+Pid: 11554
+Signal: 11
+SignalCode: 1
+FaultAddress: 0x0
+
+Register dump:
+r0: 0x007fb1c0  r1: 0x00869e00  r2: 0x00000000  r3: 0x00000000
+r4: 0xffa3a828  r5: 0xf0cb3b31  r6: 0x00869e00  r7: 0x00869e00
+r8: 0xffa3a828  r9: 0xffa3a9b8  r10: 0x0000007d  fp: 0xffffffff
+ip: 0xf0dd6f78  sp: 0xffa3a780  lr: 0xf0d05a29  pc: 0x00000000
+cpsr: 0x00000010  trap: 0x00000000  error: 0x00000000
+oldMask: 0x00014206  addr: 0x00000000
+
+Stack dump:
+0xffa3a780(0000): 00000006 f0d8ab10 00869e00 00000000  ................
+0xffa3a790(0010): 00643c8c f0d8ab16 f0d8ab16 00000002  .d<.............
+0xffa3a7a0(0020): 00000001 ffffffff ffa3a7b0 00000000  ................
+0xffa3a7b0(0030): 00000041 00000000 ffa3a788 00000000  ...A............
+0xffa3a7c0(0040): ffa3a9b8 00000000 f0dd6604 ffa3a8f8  ..........f.....
+0xffa3a7d0(0050): 00000070 f0cd603b 00000000 00000000  ...p..`;........
+0xffa3a7e0(0060): 00000000 00000000 00000000 00869e00  ................
+0xffa3a7f0(0070): 00000000 00000000 00000006 f0d8ab10  ................
+0xffa3a800(0080): 00000000 00000000 00000000 00000000  ................
+0xffa3a810(0090): 00000000 00000000 00000000 00000000  ................
+0xffa3a820(00a0): 00000000 00000000 00000000 00000000  ................
+0xffa3a830(00b0): 00000000 00000000 00000000 00000000  ................
+0xffa3a840(00c0): 00000000 00001ad2 0000001f ffa3a8d8  ................
+0xffa3a850(00d0): 0000001e f0da1d9e f0da1d92 00641e0d  .............d..
+0xffa3a860(00e0): 0000001e ffa3a8d8 ffa3ab78 f0cd5f35  ...........x.._5
+0xffa3a870(00f0): 0000000d ffa3a8d8 ffa3ab78 f0cd5f35  ...........x.._5
+
+Memory map:
+00637000-00643000 r-xp 00000000 07:06 51626                              /usr/bin/surface-manager
+00643000-00644000 r--p 0000c000 07:06 51626                              /usr/bin/surface-manager
+00644000-00645000 rw-p 0000d000 07:06 51626                              /usr/bin/surface-manager
+00673000-00977000 rw-p 00000000 00:00 0                                  [heap]
+e8fd3000-e9015000 r-xp 00000000 07:06 67099                              /usr/lib/weston/screenzoom.so
+e9015000-e9017000 r--p 00041000 07:06 67099                              /usr/lib/weston/screenzoom.so
+e9017000-e9018000 rw-p 00043000 07:06 67099                              /usr/lib/weston/screenzoom.so
+e9018000-e9031000 r-xp 00000000 07:06 67120                              /usr/lib/weston/zoom.so
+e9031000-e9032000 r--p 00019000 07:06 67120                              /usr/lib/weston/zoom.so
+e9032000-e9033000 rw-p 0001a000 07:06 67120                              /usr/lib/weston/zoom.so
+e9033000-e9090000 r-xp 00000000 07:06 67112                              /usr/lib/weston/ui.so
+e9090000-e9092000 r--p 0005c000 07:06 67112                              /usr/lib/weston/ui.so
+e9092000-e9093000 rw-p 0005e000 07:06 67112                              /usr/lib/weston/ui.so
+e9093000-e9094000 ---p 00000000 00:00 0 
+e9094000-e9894000 rw-p 00000000 00:00 0 
+e9894000-e9895000 ---p 00000000 00:00 0 
+e9895000-ea095000 rw-p 00000000 00:00 0 
+ea095000-ea0f0000 r-xp 00000000 07:06 67063                              /usr/lib/weston/base_services.so
+ea0f0000-ea0f2000 r--p 0005a000 07:06 67063                              /usr/lib/weston/base_services.so
+ea0f2000-ea0f3000 rw-p 0005c000 07:06 67063                              /usr/lib/weston/base_services.so
+ea0f3000-ea0f4000 ---p 00000000 00:00 0 
+ea0f4000-ea8f4000 rw-p 00000000 00:00 0 
+ea8f4000-ea8f5000 ---p 00000000 00:00 0 
+ea8f5000-eb0f5000 rw-p 00000000 00:00 0 
+eb0f5000-eb0f6000 ---p 00000000 00:00 0 
+eb0f6000-eb8f6000 rw-p 00000000 00:00 0 
+eb8f6000-eb955000 r-xp 00000000 07:06 67111                              /usr/lib/weston/starfish_services.so
+eb955000-eb957000 r--p 0005e000 07:06 67111                              /usr/lib/weston/starfish_services.so
+eb957000-eb958000 rw-p 00060000 07:06 67111                              /usr/lib/weston/starfish_services.so
+eb958000-eb959000 ---p 00000000 00:00 0 
+eb959000-ec159000 rw-p 00000000 00:00 0 
+ec159000-ec1bb000 r-xp 00000000 07:06 67109                              /usr/lib/weston/starfish-system-ui.so
+ec1bb000-ec1bd000 r--p 00061000 07:06 67109                              /usr/lib/weston/starfish-system-ui.so
+ec1bd000-ec1be000 rw-p 00063000 07:06 67109                              /usr/lib/weston/starfish-system-ui.so
+ec1be000-ec1fc000 r-xp 00000000 07:06 67110                              /usr/lib/weston/starfish-touch.so
+ec1fc000-ec1fd000 r--p 0003e000 07:06 67110                              /usr/lib/weston/starfish-touch.so
+ec1fd000-ec1fe000 rw-p 0003f000 07:06 67110                              /usr/lib/weston/starfish-touch.so
+ec1fe000-ec1ff000 ---p 00000000 00:00 0 
+ec1ff000-ec9ff000 rw-p 00000000 00:00 0 
+ec9ff000-eca00000 ---p 00000000 00:00 0 
+eca00000-ed221000 rw-p 00000000 00:00 0 
+ed221000-ed300000 ---p 00000000 00:00 0 
+ed314000-ed324000 r-xp 00000000 07:06 67101                              /usr/lib/weston/starfish-extension.so
+ed324000-ed325000 r--p 0000f000 07:06 67101                              /usr/lib/weston/starfish-extension.so
+ed325000-ed326000 rw-p 00010000 07:06 67101                              /usr/lib/weston/starfish-extension.so
+ed326000-ed3d8000 r-xp 00000000 07:06 67107                              /usr/lib/weston/starfish-servicebridge.so
+ed3d8000-ed3da000 r--p 000b1000 07:06 67107                              /usr/lib/weston/starfish-servicebridge.so
+ed3da000-ed3dc000 rw-p 000b3000 07:06 67107                              /usr/lib/weston/starfish-servicebridge.so
+ed3dc000-ed3dd000 rw-p 00000000 00:00 0 
+ed3dd000-ed3fb000 r-xp 00000000 07:06 67119                              /usr/lib/weston/webosxinput.so
+ed3fb000-ed3fc000 r--p 0001e000 07:06 67119                              /usr/lib/weston/webosxinput.so
+ed3fc000-ed3fd000 rw-p 0001f000 07:06 67119                              /usr/lib/weston/webosxinput.so
+ed3fd000-ed3fe000 ---p 00000000 00:00 0 
+ed3fe000-edbfe000 rw-p 00000000 00:00 0 
+edbfe000-edbff000 ---p 00000000 00:00 0 
+edbff000-ee3ff000 rw-p 00000000 00:00 0 
+ee3ff000-ee400000 ---p 00000000 00:00 0 
+ee400000-eec21000 rw-p 00000000 00:00 0 
+eec21000-eed00000 ---p 00000000 00:00 0 
+eed0c000-eed34000 r-xp 00000000 07:06 67113                              /usr/lib/weston/vkb-support.so
+eed34000-eed35000 r--p 00028000 07:06 67113                              /usr/lib/weston/vkb-support.so
+eed35000-eed36000 rw-p 00029000 07:06 67113                              /usr/lib/weston/vkb-support.so
+eed36000-eed37000 ---p 00000000 00:00 0 
+eed37000-ef621000 rw-p 00000000 00:00 0 
+ef621000-ef700000 ---p 00000000 00:00 0 
+ef70e000-ef758000 r-xp 00000000 07:06 67114                              /usr/lib/weston/webos-foreign.so
+ef758000-ef759000 r--p 00049000 07:06 67114                              /usr/lib/weston/webos-foreign.so
+ef759000-ef75a000 rw-p 0004a000 07:06 67114                              /usr/lib/weston/webos-foreign.so
+ef75a000-ef780000 r-xp 00000000 07:06 67117                              /usr/lib/weston/webos-surface-group.so
+ef780000-ef781000 r--p 00026000 07:06 67117                              /usr/lib/weston/webos-surface-group.so
+ef781000-ef782000 rw-p 00027000 07:06 67117                              /usr/lib/weston/webos-surface-group.so
+ef782000-ef7c5000 r-xp 00000000 07:06 67103                              /usr/lib/weston/starfish-input.so
+ef7c5000-ef7c7000 r--p 00042000 07:06 67103                              /usr/lib/weston/starfish-input.so
+ef7c7000-ef7c8000 rw-p 00044000 07:06 67103                              /usr/lib/weston/starfish-input.so
+ef7c8000-ef7c9000 rw-p 00000000 00:00 0 
+ef7c9000-ef7ca000 ---p 00000000 00:00 0 
+ef7ca000-effca000 rw-p 00000000 00:00 0 
+effca000-efffe000 r-xp 00000000 07:06 67102                              /usr/lib/weston/starfish-floating-module.so
+efffe000-effff000 r--p 00034000 07:06 67102                              /usr/lib/weston/starfish-floating-module.so
+effff000-f0000000 rw-p 00035000 07:06 67102                              /usr/lib/weston/starfish-floating-module.so
+f0000000-f0021000 rw-p 00000000 00:00 0 
+f0021000-f0100000 ---p 00000000 00:00 0 
+f0108000-f012b000 r-xp 00000000 07:06 67108                              /usr/lib/weston/starfish-snapshot.so
+f012b000-f012c000 r--p 00023000 07:06 67108                              /usr/lib/weston/starfish-snapshot.so
+f012c000-f012d000 rw-p 00024000 07:06 67108                              /usr/lib/weston/starfish-snapshot.so
+f012d000-f012e000 ---p 00000000 00:00 0 
+f012e000-f092e000 rw-p 00000000 00:00 0 
+f092e000-f0974000 r-xp 00000000 07:06 67098                              /usr/lib/weston/lsmw-ui.so
+f0974000-f0976000 r--p 00045000 07:06 67098                              /usr/lib/weston/lsmw-ui.so
+f0976000-f0977000 rw-p 00047000 07:06 67098                              /usr/lib/weston/lsmw-ui.so
+f0977000-f09fd000 r-xp 00000000 07:06 67106                              /usr/lib/weston/starfish-multiview.so
+f09fd000-f09ff000 r--p 00086000 07:06 67106                              /usr/lib/weston/starfish-multiview.so
+f09ff000-f0a00000 rw-p 00088000 07:06 67106                              /usr/lib/weston/starfish-multiview.so
+f0a00000-f0a22000 rw-p 00000000 00:00 0 
+f0a22000-f0b00000 ---p 00000000 00:00 0 
+f0b0a000-f0b18000 r-xp 00000000 07:06 67104                              /usr/lib/weston/starfish-keyfilters.so
+f0b18000-f0b19000 r--p 0000d000 07:06 67104                              /usr/lib/weston/starfish-keyfilters.so
+f0b19000-f0b1a000 rw-p 0000e000 07:06 67104                              /usr/lib/weston/starfish-keyfilters.so
+f0b1a000-f0b2f000 r-xp 00000000 07:06 67118                              /usr/lib/weston/webosseat.so
+f0b2f000-f0b30000 r--p 00014000 07:06 67118                              /usr/lib/weston/webosseat.so
+f0b30000-f0b31000 rw-p 00015000 07:06 67118                              /usr/lib/weston/webosseat.so
+f0b31000-f0bc9000 r-xp 00000000 07:06 53715                              /usr/lib/libnyx.so.7.5.0
+f0bc9000-f0bce000 r--p 00098000 07:06 53715                              /usr/lib/libnyx.so.7.5.0
+f0bce000-f0bcf000 rw-p 0009d000 07:06 53715                              /usr/lib/libnyx.so.7.5.0
+f0bcf000-f0bd1000 rw-p 00000000 00:00 0 
+f0bd1000-f0c07000 r-xp 00000000 07:06 53603                              /usr/lib/libluna-service2.so.3.21.2
+f0c07000-f0c08000 r--p 00035000 07:06 53603                              /usr/lib/libluna-service2.so.3.21.2
+f0c08000-f0c09000 rw-p 00036000 07:06 53603                              /usr/lib/libluna-service2.so.3.21.2
+f0c09000-f0c3d000 r-xp 00000000 07:06 54222                              /usr/lib/libwebosi18n.so.1.0.1
+f0c3d000-f0c3e000 r--p 00033000 07:06 54222                              /usr/lib/libwebosi18n.so.1.0.1
+f0c3e000-f0c3f000 rw-p 00034000 07:06 54222                              /usr/lib/libwebosi18n.so.1.0.1
+f0c3f000-f0c5f000 r-xp 00000000 07:06 53523                              /usr/lib/libim.so.1.0.0
+f0c5f000-f0c60000 r--p 00020000 07:06 53523                              /usr/lib/libim.so.1.0.0
+f0c60000-f0c61000 rw-p 00021000 07:06 53523                              /usr/lib/libim.so.1.0.0
+f0c61000-f0c6b000 rw-p 00000000 00:00 0 
+f0c6b000-f0dd4000 r-xp 00000000 07:06 67097                              /usr/lib/weston/libweboscompositor.so
+f0dd4000-f0dd8000 r--p 00169000 07:06 67097                              /usr/lib/weston/libweboscompositor.so
+f0dd8000-f0dda000 rw-p 0016d000 07:06 67097                              /usr/lib/weston/libweboscompositor.so
+f0dda000-f0ddc000 rw-p 00000000 00:00 0 
+f0ddc000-f0e34000 r-xp 00000000 07:06 67116                              /usr/lib/weston/webos-shell-starfish.so
+f0e34000-f0e36000 r--p 00058000 07:06 67116                              /usr/lib/weston/webos-shell-starfish.so
+f0e36000-f0e37000 rw-p 0005a000 07:06 67116                              /usr/lib/weston/webos-shell-starfish.so
+f0e37000-f0f21000 rw-p 00000000 00:00 0 
+f0f21000-f1000000 ---p 00000000 00:00 0 
+f1002000-f1006000 r-xp 00000000 07:06 54019                              /usr/lib/libsnapshot-boot.so.1.2.0
+f1006000-f1007000 r--p 00003000 07:06 54019                              /usr/lib/libsnapshot-boot.so.1.2.0
+f1007000-f1008000 rw-p 00004000 07:06 54019                              /usr/lib/libsnapshot-boot.so.1.2.0
+f1008000-f1016000 r-xp 00000000 07:06 67100                              /usr/lib/weston/starfish-close-extension.so
+f1016000-f1017000 r--p 0000e000 07:06 67100                              /usr/lib/weston/starfish-close-extension.so
+f1017000-f1018000 rw-p 0000f000 07:06 67100                              /usr/lib/weston/starfish-close-extension.so
+f1018000-f1035000 r-xp 00000000 07:06 67105                              /usr/lib/weston/starfish-magicnumber.so
+f1035000-f1036000 r--p 0001c000 07:06 67105                              /usr/lib/weston/starfish-magicnumber.so
+f1036000-f1037000 rw-p 0001d000 07:06 67105                              /usr/lib/weston/starfish-magicnumber.so
+f1037000-f118f000 rw-p 00000000 00:00 0 
+f118f000-f1200000 ---p 00000000 00:00 0 
+f1204000-f12cd000 rw-p 00000000 00:00 0 
+f12ce000-f12cf000 r-xp 00000000 07:06 54203                              /usr/lib/libwayland-starfish-server.so.1.0.0
+f12cf000-f12d0000 r--p 00000000 07:06 54203                              /usr/lib/libwayland-starfish-server.so.1.0.0
+f12d0000-f12d1000 rw-p 00001000 07:06 54203                              /usr/lib/libwayland-starfish-server.so.1.0.0
+f12d1000-f12db000 r-xp 00000000 07:06 53541                              /usr/lib/libjson-c.so.5.3.0
+f12db000-f12dc000 r--p 0000a000 07:06 53541                              /usr/lib/libjson-c.so.5.3.0
+f12dc000-f12dd000 rw-p 0000b000 07:06 53541                              /usr/lib/libjson-c.so.5.3.0
+f12dd000-f12fc000 r-xp 00000000 07:06 67093                              /usr/lib/weston/libServices.so
+f12fc000-f12fd000 r--p 0001e000 07:06 67093                              /usr/lib/weston/libServices.so
+f12fd000-f12fe000 rw-p 0001f000 07:06 67093                              /usr/lib/weston/libServices.so
+f12fe000-f12ff000 ---p 00000000 00:00 0 
+f12ff000-f1b7e000 rw-p 00000000 00:00 0 
+f1b7e000-f1b7f000 ---p 00000000 00:00 0 
+f1b7f000-f237f000 rw-p 00000000 00:00 0 
+f237f000-f2380000 ---p 00000000 00:00 0 
+f2380000-f2b80000 rw-p 00000000 00:00 0 
+f2b80000-f2b81000 ---p 00000000 00:00 0 
+f2b81000-f3381000 rw-p 00000000 00:00 0 
+f3381000-f3382000 ---p 00000000 00:00 0 
+f3382000-f3b82000 rw-p 00000000 00:00 0 
+f3b82000-f3b83000 ---p 00000000 00:00 0 
+f3b83000-f4383000 rw-p 00000000 00:00 0 
+f4383000-f4384000 ---p 00000000 00:00 0 
+f4384000-f4b84000 rw-p 00000000 00:00 0 
+f4b84000-f4b85000 ---p 00000000 00:00 0 
+f4b85000-f53d0000 rw-p 00000000 00:00 0 
+f53d0000-f53de000 r-xp 00000000 07:06 54232                              /usr/lib/libweston-10/gl-renderer.so
+f53de000-f53df000 r--p 0000e000 07:06 54232                              /usr/lib/libweston-10/gl-renderer.so
+f53df000-f53e0000 rw-p 0000f000 07:06 54232                              /usr/lib/libweston-10/gl-renderer.so
+f53e0000-f5415000 r-xp 00000000 07:06 53058                              /usr/lib/libblkid.so.1.1.0
+f5415000-f5419000 r--p 00034000 07:06 53058                              /usr/lib/libblkid.so.1.1.0
+f5419000-f541a000 rw-p 00038000 07:06 53058                              /usr/lib/libblkid.so.1.1.0
+f541a000-f545e000 r-xp 00000000 07:06 53661                              /usr/lib/libmount.so.1.1.0
+f545e000-f5460000 r--p 00043000 07:06 53661                              /usr/lib/libmount.so.1.1.0
+f5460000-f5461000 rw-p 00045000 07:06 53661                              /usr/lib/libmount.so.1.1.0
+f5461000-f5463000 r-xp 00000000 07:06 53353                              /usr/lib/libgmodule-2.0.so.0.7800.6
+f5463000-f5464000 r--p 00001000 07:06 53353                              /usr/lib/libgmodule-2.0.so.0.7800.6
+f5464000-f5465000 rw-p 00002000 07:06 53353                              /usr/lib/libgmodule-2.0.so.0.7800.6
+f5465000-f547c000 r-xp 00000000 07:06 53276                              /usr/lib/libexpat.so.1.10.0
+f547c000-f547e000 r--p 00017000 07:06 53276                              /usr/lib/libexpat.so.1.10.0
+f547e000-f547f000 rw-p 00019000 07:06 53276                              /usr/lib/libexpat.so.1.10.0
+f547f000-f548d000 r-xp 00000000 07:06 53857                              /usr/lib/libpangoft2-1.0.so.0.5200.1
+f548d000-f548e000 r--p 0000e000 07:06 53857                              /usr/lib/libpangoft2-1.0.so.0.5200.1
+f548e000-f548f000 rw-p 0000f000 07:06 53857                              /usr/lib/libpangoft2-1.0.so.0.5200.1
+f548f000-f555a000 r-xp 00000000 07:06 53492                              /usr/lib/libharfbuzz.so.0.60830.0
+f555a000-f555b000 r--p 000ca000 07:06 53492                              /usr/lib/libharfbuzz.so.0.60830.0
+f555b000-f555c000 rw-p 000cb000 07:06 53492                              /usr/lib/libharfbuzz.so.0.60830.0
+f555c000-f5574000 r-xp 00000000 07:06 53320                              /usr/lib/libfribidi.so.0.4.0
+f5574000-f5575000 r--p 00017000 07:06 53320                              /usr/lib/libfribidi.so.0.4.0
+f5575000-f5576000 rw-p 00018000 07:06 53320                              /usr/lib/libfribidi.so.0.4.0
+f5576000-f569f000 r-xp 00000000 07:06 53339                              /usr/lib/libgio-2.0.so.0.7800.6
+f569f000-f56a3000 r--p 00129000 07:06 53339                              /usr/lib/libgio-2.0.so.0.7800.6
+f56a3000-f56a4000 rw-p 0012d000 07:06 53339                              /usr/lib/libgio-2.0.so.0.7800.6
+f56a4000-f56a5000 rw-p 00000000 00:00 0 
+f56a5000-f56e2000 r-xp 00000000 07:06 53359                              /usr/lib/libgobject-2.0.so.0.7800.6
+f56e2000-f56e4000 r--p 0003c000 07:06 53359                              /usr/lib/libgobject-2.0.so.0.7800.6
+f56e4000-f56e5000 rw-p 0003e000 07:06 53359                              /usr/lib/libgobject-2.0.so.0.7800.6
+f56e5000-f574c000 r-xp 00000000 07:06 53318                              /usr/lib/libfreetype.so.6.20.1
+f574c000-f5750000 r--p 00067000 07:06 53318                              /usr/lib/libfreetype.so.6.20.1
+f5750000-f5751000 rw-p 0006b000 07:06 53318                              /usr/lib/libfreetype.so.6.20.1
+f5751000-f5780000 r-xp 00000000 07:06 53307                              /usr/lib/libfontconfig.so.1.12.1
+f5780000-f5781000 r--p 0002f000 07:06 53307                              /usr/lib/libfontconfig.so.1.12.1
+f5781000-f5782000 rw-p 00030000 07:06 53307                              /usr/lib/libfontconfig.so.1.12.1
+f5782000-f5791000 r-xp 00000000 07:06 54263                              /usr/lib/libz.so.1.3.1
+f5791000-f5792000 r--p 0000e000 07:06 54263                              /usr/lib/libz.so.1.3.1
+f5792000-f5793000 rw-p 0000f000 07:06 54263                              /usr/lib/libz.so.1.3.1
+f5793000-f5794000 r-xp 00000000 07:06 54194                              /usr/lib/libwayland-egl.so.1.22.0
+f5794000-f5795000 r--p 00000000 07:06 54194                              /usr/lib/libwayland-egl.so.1.22.0
+f5795000-f5796000 rw-p 00001000 07:06 54194                              /usr/lib/libwayland-egl.so.1.22.0
+f5796000-f579f000 r-xp 00000000 07:06 53855                              /usr/lib/libpangocairo-1.0.so.0.5200.1
+f579f000-f57a0000 r--p 00008000 07:06 53855                              /usr/lib/libpangocairo-1.0.so.0.5200.1
+f57a0000-f57a1000 rw-p 00009000 07:06 53855                              /usr/lib/libpangocairo-1.0.so.0.5200.1
+f57a1000-f57e4000 r-xp 00000000 07:06 53853                              /usr/lib/libpango-1.0.so.0.5200.1
+f57e4000-f57e6000 r--p 00043000 07:06 53853                              /usr/lib/libpango-1.0.so.0.5200.1
+f57e6000-f57e7000 rw-p 00045000 07:06 53853                              /usr/lib/libpango-1.0.so.0.5200.1
+f57e7000-f5808000 r-xp 00000000 07:06 53898                              /usr/lib/libpng16.so.16.41.0
+f5808000-f5809000 r--p 00020000 07:06 53898                              /usr/lib/libpng16.so.16.41.0
+f5809000-f580a000 rw-p 00021000 07:06 53898                              /usr/lib/libpng16.so.16.41.0
+f580a000-f58b1000 r-xp 00000000 07:06 53088                              /usr/lib/libcairo.so.2.11800.0
+f58b1000-f58b3000 r--p 000a7000 07:06 53088                              /usr/lib/libcairo.so.2.11800.0
+f58b3000-f58b4000 rw-p 000a9000 07:06 53088                              /usr/lib/libcairo.so.2.11800.0
+f58b4000-f58b5000 rw-p 00000000 00:00 0 
+f58b5000-f58b8000 r-xp 00000000 07:06 54191                              /usr/lib/libwayland-cursor.so.0.22.0
+f58b8000-f58b9000 r--p 00002000 07:06 54191                              /usr/lib/libwayland-cursor.so.0.22.0
+f58b9000-f58bd000 rw-p 00003000 07:06 54191                              /usr/lib/libwayland-cursor.so.0.22.0
+f58be000-f58bf000 rw-s 00000000 00:06 126880                             /dev/shm/ls2.monitor.shm
+f58bf000-f58c2000 r-xp 00000000 07:06 54207                              /usr/lib/libwayland-webos-server.so.1.0.0
+f58c2000-f58c3000 r--p 00002000 07:06 54207                              /usr/lib/libwayland-webos-server.so.1.0.0
+f58c3000-f58c4000 rw-p 00003000 07:06 54207                              /usr/lib/libwayland-webos-server.so.1.0.0
+f58c4000-f58c6000 rw-s f58c4000 00:06 1359                               /dev/mali0
+f58c6000-f58c7000 rw-s f58c6000 00:06 1359                               /dev/mali0
+f58c9000-f58ca000 rw-s f58c9000 00:06 1359                               /dev/mali0
+f58ca000-f58cb000 rw-s f58ca000 00:06 1359                               /dev/mali0
+f58cb000-f58d0000 rw-s 00000000 00:05 220934                             /memfd:wayland-cursor (deleted)
+f58d0000-f58dc000 r-xp 00000000 07:06 54233                              /usr/lib/libweston-10/wayland-backend.so
+f58dc000-f58dd000 r--p 0000c000 07:06 54233                              /usr/lib/libweston-10/wayland-backend.so
+f58dd000-f58de000 rw-p 0000d000 07:06 54233                              /usr/lib/libweston-10/wayland-backend.so
+f58de000-f5ee4000 rw-p 00000000 00:00 0 
+f5ee4000-f5f2e000 r-xp 00000000 07:06 53865                              /usr/lib/libpcre2-8.so.0.12.0
+f5f2e000-f5f2f000 r--p 00049000 07:06 53865                              /usr/lib/libpcre2-8.so.0.12.0
+f5f2f000-f5f30000 rw-p 0004a000 07:06 53865                              /usr/lib/libpcre2-8.so.0.12.0
+f5f30000-f5f56000 r-xp 00000000 07:06 53355                              /usr/lib/libgmp.so.3.4.1
+f5f56000-f5f57000 r--p 00025000 07:06 53355                              /usr/lib/libgmp.so.3.4.1
+f5f57000-f5f58000 rw-p 00026000 07:06 53355                              /usr/lib/libgmp.so.3.4.1
+f5f58000-f5f65000 r-xp 00000000 07:06 54139                              /usr/lib/liburiparser.so.1.0.31
+f5f65000-f5f66000 r--p 0000c000 07:06 54139                              /usr/lib/liburiparser.so.1.0.31
+f5f66000-f5f67000 rw-p 0000d000 07:06 54139                              /usr/lib/liburiparser.so.1.0.31
+f5f67000-f5f69000 rw-p 00000000 00:00 0 
+f5f69000-f5f6e000 r-xp 00000000 07:06 54261                              /usr/lib/libyajl.so.2.1.0
+f5f6e000-f5f6f000 r--p 00004000 07:06 54261                              /usr/lib/libyajl.so.2.1.0
+f5f6f000-f5f70000 rw-p 00005000 07:06 54261                              /usr/lib/libyajl.so.2.1.0
+f5f70000-f5f78000 r-xp 00000000 07:06 54137                              /usr/lib/libunwind.so.8.0.1
+f5f78000-f5f79000 r--p 00008000 07:06 54137                              /usr/lib/libunwind.so.8.0.1
+f5f79000-f5f7a000 rw-p 00009000 07:06 54137                              /usr/lib/libunwind.so.8.0.1
+f5f7a000-f5f93000 rw-p 00000000 00:00 0 
+f5f93000-f6080000 r-xp 00000000 07:06 53343                              /usr/lib/libglib-2.0.so.0.7800.6
+f6080000-f6081000 r--p 000ec000 07:06 53343                              /usr/lib/libglib-2.0.so.0.7800.6
+f6081000-f6082000 rw-p 000ed000 07:06 53343                              /usr/lib/libglib-2.0.so.0.7800.6
+f6082000-f60a1000 r-xp 00000000 07:06 53859                              /usr/lib/libpbnjson_c.so.2.15.0
+f60a1000-f60a2000 r--p 0001f000 07:06 53859                              /usr/lib/libpbnjson_c.so.2.15.0
+f60a2000-f60a4000 rw-p 00020000 07:06 53859                              /usr/lib/libpbnjson_c.so.2.15.0
+f60a4000-f60a9000 rw-p 00000000 00:00 0 
+f60a9000-f60b5000 r-xp 00000000 07:06 53861                              /usr/lib/libpbnjson_cpp.so.2.15.0
+f60b5000-f60b6000 r--p 0000c000 07:06 53861                              /usr/lib/libpbnjson_cpp.so.2.15.0
+f60b6000-f60b7000 rw-p 0000d000 07:06 53861                              /usr/lib/libpbnjson_cpp.so.2.15.0
+f60b7000-f60c0000 r-xp 00000000 07:06 54237                              /usr/lib/libweston-desktop-10.so.0.0.2
+f60c0000-f60c1000 r--p 00008000 07:06 54237                              /usr/lib/libweston-desktop-10.so.0.0.2
+f60c1000-f60c2000 rw-p 00009000 07:06 54237                              /usr/lib/libweston-desktop-10.so.0.0.2
+f60c2000-f60c7000 r-xp 00000000 07:06 53286                              /usr/lib/libffi.so.8.1.4
+f60c7000-f60c8000 r--p 00005000 07:06 53286                              /usr/lib/libffi.so.8.1.4
+f60c8000-f60c9000 rw-p 00006000 07:06 53286                              /usr/lib/libffi.so.8.1.4
+f60c9000-f60fd000 r-xp 00000000 07:06 54253                              /usr/lib/libxkbcommon.so.0.0.0
+f60fd000-f60fe000 r--p 00034000 07:06 54253                              /usr/lib/libxkbcommon.so.0.0.0
+f60fe000-f60ff000 rw-p 00035000 07:06 54253                              /usr/lib/libxkbcommon.so.0.0.0
+f60ff000-f610b000 r-xp 00000000 07:06 53206                              /usr/lib/libdrm.so.2.4.0
+f610b000-f610c000 r--p 0000b000 07:06 53206                              /usr/lib/libdrm.so.2.4.0
+f610c000-f610d000 rw-p 0000c000 07:06 53206                              /usr/lib/libdrm.so.2.4.0
+f610d000-f6184000 r-xp 00000000 07:06 53887                              /usr/lib/libpixman-1.so.0.42.2
+f6184000-f618a000 r--p 00076000 07:06 53887                              /usr/lib/libpixman-1.so.0.42.2
+f618a000-f618b000 rw-p 0007c000 07:06 53887                              /usr/lib/libpixman-1.so.0.42.2
+f618b000-f618d000 rw-p 00000000 00:00 0 
+f618d000-f6198000 r-xp 00000000 07:06 54129                              /usr/lib/libunwind-arm.so.8.0.1
+f6198000-f6199000 r--p 0000a000 07:06 54129                              /usr/lib/libunwind-arm.so.8.0.1
+f6199000-f619a000 rw-p 0000b000 07:06 54129                              /usr/lib/libunwind-arm.so.8.0.1
+f619a000-f61b3000 rw-p 00000000 00:00 0 
+f61b3000-f61bb000 r-xp 00000000 07:06 54188                              /usr/lib/libwayland-client.so.0.22.0
+f61bb000-f61bc000 r--p 00008000 07:06 54188                              /usr/lib/libwayland-client.so.0.22.0
+f61bc000-f61bd000 rw-p 00009000 07:06 54188                              /usr/lib/libwayland-client.so.0.22.0
+f61bd000-f61be000 r-xp 00000000 07:06 53972                              /usr/lib/librt.so.1
+f61be000-f61bf000 r--p 00000000 07:06 53972                              /usr/lib/librt.so.1
+f61bf000-f61c0000 rw-p 00001000 07:06 53972                              /usr/lib/librt.so.1
+f61c0000-f61c1000 r-xp 00000000 07:06 53197                              /usr/lib/libdl.so.2
+f61c1000-f61c2000 r--p 00000000 07:06 53197                              /usr/lib/libdl.so.2
+f61c2000-f61c3000 rw-p 00001000 07:06 53197                              /usr/lib/libdl.so.2
+f61c3000-f61c4000 r-xp 00000000 07:06 53922                              /usr/lib/libpthread.so.0
+f61c4000-f61c5000 r--p 00000000 07:06 53922                              /usr/lib/libpthread.so.0
+f61c5000-f61c6000 rw-p 00001000 07:06 53922                              /usr/lib/libpthread.so.0
+f61c6000-f6330000 r-xp 00000000 07:06 53086                              /usr/lib/libc.so.6
+f6330000-f6332000 r--p 0016a000 07:06 53086                              /usr/lib/libc.so.6
+f6332000-f6333000 rw-p 0016c000 07:06 53086                              /usr/lib/libc.so.6
+f6333000-f6338000 rw-p 00000000 00:00 0 
+f6338000-f6350000 r-xp 00000000 07:06 53324                              /usr/lib/libgcc_s.so.1
+f6350000-f6351000 r--p 00017000 07:06 53324                              /usr/lib/libgcc_s.so.1
+f6351000-f6352000 rw-p 00018000 07:06 53324                              /usr/lib/libgcc_s.so.1
+f6352000-f639a000 r-xp 00000000 07:06 53609                              /usr/lib/libm.so.6
+f639a000-f639b000 r--p 00048000 07:06 53609                              /usr/lib/libm.so.6
+f639b000-f639c000 rw-p 00049000 07:06 53609                              /usr/lib/libm.so.6
+f639c000-f6526000 r-xp 00000000 07:06 54054                              /usr/lib/libstdc++.so.6.0.32
+f6526000-f652d000 r--p 0018a000 07:06 54054                              /usr/lib/libstdc++.so.6.0.32
+f652d000-f652e000 rw-p 00191000 07:06 54054                              /usr/lib/libstdc++.so.6.0.32
+f652e000-f6530000 rw-p 00000000 00:00 0 
+f6530000-f72ab000 r-xp 00000000 b3:1c 352                                /mnt/c1lib/libmali.so.0.1
+f72ab000-f72ba000 ---p 00d7b000 b3:1c 352                                /mnt/c1lib/libmali.so.0.1
+f72ba000-f7307000 r--p 00d7a000 b3:1c 352                                /mnt/c1lib/libmali.so.0.1
+f7307000-f7312000 rw-p 00dc7000 b3:1c 352                                /mnt/c1lib/libmali.so.0.1
+f7312000-f7329000 rw-p 00000000 00:00 0 
+f7329000-f732a000 rw-s f7329000 00:06 1359                               /dev/mali0
+f732a000-f732f000 r-xp 00000000 07:06 52624                              /usr/lib/libPmLogLib.so.3.3.0
+f732f000-f7330000 r--p 00004000 07:06 52624                              /usr/lib/libPmLogLib.so.3.3.0
+f7330000-f7343000 rw-p 00005000 07:06 52624                              /usr/lib/libPmLogLib.so.3.3.0
+f7343000-f7344000 rw-p 00000000 00:00 0 
+f7344000-f7360000 r-xp 00000000 07:06 67096                              /usr/lib/weston/liblsmw-shared.so
+f7360000-f7361000 r--p 0001c000 07:06 67096                              /usr/lib/weston/liblsmw-shared.so
+f7361000-f7362000 rw-p 0001d000 07:06 67096                              /usr/lib/weston/liblsmw-shared.so
+f7362000-f736d000 r-xp 00000000 07:06 54199                              /usr/lib/libwayland-server.so.0.22.0
+f736d000-f736e000 r--p 0000b000 07:06 54199                              /usr/lib/libwayland-server.so.0.22.0
+f736e000-f736f000 rw-p 0000c000 07:06 54199                              /usr/lib/libwayland-server.so.0.22.0
+f736f000-f7399000 r-xp 00000000 07:06 54235                              /usr/lib/libweston-10.so.0.0.2
+f7399000-f739c000 r--p 00029000 07:06 54235                              /usr/lib/libweston-10.so.0.0.2
+f739c000-f739d000 rw-p 0002c000 07:06 54235                              /usr/lib/libweston-10.so.0.0.2
+f739d000-f73b0000 rw-s 00000000 00:05 1179674                            /SYSV4106cd90 (deleted)
+f73b0000-f73be000 r-xp 00000000 07:06 67095                              /usr/lib/weston/libexec_weston.so.0.0.0
+f73be000-f73bf000 r--p 0000e000 07:06 67095                              /usr/lib/weston/libexec_weston.so.0.0.0
+f73bf000-f73c0000 rw-p 0000f000 07:06 67095                              /usr/lib/weston/libexec_weston.so.0.0.0
+f73c0000-f73c1000 r-xp 00000000 b3:1c 361                                /mnt/c1lib/libwayland-egl.so.0.1
+f73c1000-f73d0000 ---p 00001000 b3:1c 361                                /mnt/c1lib/libwayland-egl.so.0.1
+f73d0000-f73d1000 r--p 00000000 b3:1c 361                                /mnt/c1lib/libwayland-egl.so.0.1
+f73d1000-f73d2000 rw-p 00001000 b3:1c 361                                /mnt/c1lib/libwayland-egl.so.0.1
+f73d2000-f73d4000 rw-p 00000000 00:00 0 
+f73d4000-f73d7000 r-xp 00000000 07:06 52728                              /usr/lib/libSegFault.so
+f73d7000-f73d8000 r--p 00002000 07:06 52728                              /usr/lib/libSegFault.so
+f73d8000-f73d9000 rw-p 00003000 07:06 52728                              /usr/lib/libSegFault.so
+f73d9000-f73da000 ---s 00003000 00:06 1359                               /dev/mali0
+f73da000-f73db000 r-xp 00000000 00:2e 218276                             /usr/lib/libnullsafe.so
+f73db000-f73dc000 r--p 00000000 00:2e 218276                             /usr/lib/libnullsafe.so
+f73dc000-f73dd000 rw-p 00001000 00:2e 218276                             /usr/lib/libnullsafe.so
+f73dd000-f73de000 r-xp 00000000 00:2e 217496                             /usr/lib/libeglcompat.so
+f73de000-f73df000 r--p 00000000 00:2e 217496                             /usr/lib/libeglcompat.so
+f73df000-f73e0000 rw-p 00001000 00:2e 217496                             /usr/lib/libeglcompat.so
+f73e0000-f73e2000 r-xp 00000000 00:2e 217498                             /usr/lib/libw26c1shim.so
+f73e2000-f73e3000 r--p 00001000 00:2e 217498                             /usr/lib/libw26c1shim.so
+f73e3000-f73e4000 rw-p 00002000 00:2e 217498                             /usr/lib/libw26c1shim.so
+f73e4000-f73e6000 rw-p 00000000 00:00 0 
+f73e6000-f73e7000 r--p 00000000 00:00 0                                  [vvar]
+f73e7000-f73e8000 r-xp 00000000 00:00 0                                  [vdso]
+f73e8000-f740d000 r-xp 00000000 07:06 52481                              /usr/lib/ld-linux.so.3
+f740d000-f740f000 r--p 00024000 07:06 52481                              /usr/lib/ld-linux.so.3
+f740f000-f7410000 rw-p 00026000 07:06 52481                              /usr/lib/ld-linux.so.3
+ffa1b000-ffa3c000 rw-p 00000000 00:00 0                                  [stack]
+ffff0000-ffff1000 r-xp 00000000 00:00 0                                  [kuserhelpers]
+
+/proc/{pid}/status:
+Name:	surface-manager
+State:	R (running)
+Tgid:	11554
+Ngid:	0
+Pid:	11554
+PPid:	1
+TracerPid:	0
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+FDSize:	128
+Groups:	0 10 506 509 777 
+NStgid:	11554
+NSpid:	11554
+NSpgid:	11492
+NSsid:	11492
+VmPeak:	  253564 kB
+VmSize:	  236700 kB
+VmLck:	       4 kB
+VmPin:	       0 kB
+VmHWM:	   37884 kB
+VmRSS:	   30748 kB
+RssAnon:	   13908 kB
+RssFile:	   16816 kB
+RssShmem:	      24 kB
+VmData:	  201220 kB
+VmStk:	     132 kB
+VmExe:	      48 kB
+VmLib:	   33724 kB
+VmPTE:	     212 kB
+VmPMD:	       8 kB
+VmSwap:	       0 kB
+Threads:	23
+SigQ:	2/5597
+SigPnd:	0000000000000000
+ShdPnd:	0000000000000000
+SigBlk:	000000000001c6ee
+SigIgn:	000000000000d4ee
+SigCgt:	0000000100000000
+CapInh:	0000000000000000
+CapPrm:	0000003fffffffff
+CapEff:	0000003fffffffff
+CapBnd:	0000003fffffffff
+CapAmb:	0000000000000000
+Cpus_allowed:	f
+Cpus_allowed_list:	0-3
+Mems_allowed:	1
+Mems_allowed_list:	0
+voluntary_ctxt_switches:	1825
+nonvoluntary_ctxt_switches:	494
+
+Meminfo:
+MemTotal:        2678680 kB
+MemFree:           77288 kB
+MemAvailable:     877940 kB
+Buffers:          191672 kB
+Cached:           546200 kB
+SwapCached:        10808 kB
+Active:           638120 kB
+Inactive:         554344 kB
+Active(anon):     246884 kB
+Inactive(anon):   225356 kB
+Active(file):     391236 kB
+Inactive(file):   328988 kB
+Unevictable:        1220 kB
+Mlocked:              16 kB
+SwapTotal:        614396 kB
+SwapFree:         468064 kB
+Dirty:                 0 kB
+Writeback:             0 kB
+AnonPages:        454244 kB
+Mapped:           159700 kB
+Shmem:             16444 kB
+Slab:             206816 kB
+SReclaimable:     141552 kB
+SUnreclaim:        65264 kB
+KernelStack:       19920 kB
+PageTables:        15740 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:     1953736 kB
+Committed_AS:    9006328 kB
+VmallocTotal:   258998208 kB
+VmallocUsed:           0 kB
+VmallocChunk:          0 kB
+CmaTotal:        1245184 kB
+CmaFree:            9200 kB
+CmaDeviceAlloc:   933116 kB
+GPUTotal:          84220 kB
+GPUCached:             0 kB
+GPUReclaimable:    42036 kB
+
+
+PC: [(nil)]
+LR: /usr/lib/weston/libweboscompositor.so(_Z8toStringB5cxx11RK12WebOSSurface+0x100) [0xf0d05a29]
+
+Backtrace:
+[0x0]
+/usr/lib/weston/libweboscompositor.so(_Z8toStringB5cxx11RK12WebOSSurface+0x100) [0xf0d05a29]
+
+Thread Info: 
+Tid: 11554
+Comm: surface-manager
+
+*** End of info

@@ -1,0 +1,30 @@
+qmltest: creating QGuiApplication (QT_QPA_PLATFORM=wayland-egl)
+Use default devicePixelRatio 1
+Adding screen 0x13b0c8 for wl_output 12 with displayId of "" details: "display_id=0&name=unknown" false
+Using Wayland-EGL
+Library qttestability load failed!
+qmltest: QGuiApplication OK
+[Client:WebOSPlatform] WebOSInputManager created: WebOSInputManager(0x199e68)
+[Client:WebOSPlatform] WebOSSurfaceGroupCompositor created: WebOSSurfaceGroupCompositor(0x19acb8)
+[Client:WebOSForeignPrivate] constructed: WebOSForeignPrivate(0x19a1f8)
+[Client:WebOSForeign] constructed: WebOSForeign(0x19afd0)
+[Client:WebOSPlatform] WebOSForeign created: WebOSForeign(0x19afd0)
+Using the 'webos' shell integration
+Window not ready, setting as pending property "appId" "qmltest"
+Updating pending properties
+Received XKB keymap, QtWaylandClient::QWaylandInputDevice::Keyboard(0x13ce18) fd: 10 size: 66180
+Received XKB keymap, QtWaylandClient::QWaylandInputDevice::Keyboard(0x13cf90) fd: 11 size: 66180
+Received XKB keymap, QtWaylandClient::QWaylandInputDevice::Keyboard(0x13d098) fd: 12 size: 66180
+Deprecated: the property Window.appId will become read-only. Use QGuiApplication.applicationName instead.
+qmltest: QQmlApplicationEngine loaded, entering event loop for 52 s
+egl_unified_query 94 : status 0
+egl_unified_query 94 : status 0
+egl_unified_query 94 : status 0
+egl_unified_query 94 : status 0
+XKB keymap created fd: 10 size: 66180 mapped: "/memfd:weston-shared (deleted)"
+Using shared XKB keymap, QtWaylandClient::QWaylandInputDevice::Keyboard(0x13ce18) fd: 10 size: 66180
+Found XKB keymap for "/memfd:weston-shared (deleted)" fd: 11 size: 66180
+Using shared XKB keymap, QtWaylandClient::QWaylandInputDevice::Keyboard(0x13cf90) fd: 11 size: 66180
+Found XKB keymap for "/memfd:weston-shared (deleted)" fd: 12 size: 66180
+Using shared XKB keymap, QtWaylandClient::QWaylandInputDevice::Keyboard(0x13d098) fd: 12 size: 66180
+qmltest: time limit reached, exiting

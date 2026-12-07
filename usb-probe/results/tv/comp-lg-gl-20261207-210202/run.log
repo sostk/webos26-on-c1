@@ -1,0 +1,29 @@
+### compositor test variant=lg-gl Mon Dec  7 21:02:02 AEDT 2026
+up: chroot ls-hubd pid 15837
+--- weston.ini used:
+[core]
+backend=wayland-backend.so
+shell=webos-shell-starfish.so
+xwayland=false
+idle-time=0
+modules=starfish-multiview.so,starfish-magicnumber.so,starfish-floating-module.so,starfish-close-extension.so,webosseat.so,starfish-input.so,starfish-snapshot.so,starfish-keyfilters.so,webos-surface-group.so,webos-foreign.so,vkb-support.so,webosxinput.so,starfish-servicebridge.so,starfish-touch.so,starfish-system-ui.so,starfish_services.so,base_services.so,ui.so,starfish-extension.so,zoom.so,screenzoom.so
+gbm-format=abgr8888
+log-level=4
+override-output-from-env=true
+
+[keyboard]
+keymap_rules=evdev
+keymap_model=lgwebostv
+keymap_layout=us
+--- preload: /usr/lib/libw26c1shim.so /usr/lib/libeglcompat.so /mnt/c1lib/libwayland-egl.so.0 /usr/lib/libnullsafe.so
+--- args: --backend=wayland-backend.so --socket=wayland-0 -c/tmp/weston-nested.ini --width=1920 --height=1080 --fullscreen  --log=/tmp/var/log/weston.log --debug
+surface-manager alive at 12s: yes
+--- clients/sockets in chroot XDG:
+total 0
+drwx------    2 root     root           100 Dec  7 21:02 .
+drwxrwxrwt    6 root     root           180 Dec  7 21:02 ..
+srw-rw----    1 root     root             0 Dec  7 21:02 wayland-0
+-rw-r-----    1 root     root             0 Dec  7 21:02 wayland-0.lock
+prw-------    1 root     root             0 Dec  7 21:02 wayland_debug
+nested compositor globals: 35
+--- client phase: types

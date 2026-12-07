@@ -1,0 +1,38 @@
+diff -ruN glibc-2.39/malloc/Makefile glibc-2.39/malloc/Makefile
+--- glibc-2.39/malloc/Makefile	2024-01-31 11:34:58.000000000 +1100
++++ glibc-2.39/malloc/Makefile	2026-12-07 20:16:52.053469707 +1100
+@@ -134,7 +134,7 @@
+ tests-mcheck = $(filter-out $(tests-exclude-mcheck) $(tests-static), $(tests))
+ endif
+ 
+-routines = malloc mcheck mtrace obstack reallocarray \
++routines = malloc lg-compat mcheck mtrace obstack reallocarray \
+   scratch_buffer_grow scratch_buffer_grow_preserve \
+   scratch_buffer_set_array_size \
+   dynarray_at_failure \
+diff -ruN glibc-2.39/malloc/Versions glibc-2.39/malloc/Versions
+--- glibc-2.39/malloc/Versions	2024-01-31 11:34:58.000000000 +1100
++++ glibc-2.39/malloc/Versions	2026-12-07 20:17:01.923317852 +1100
+@@ -60,6 +60,9 @@
+   }
+   GLIBC_2.16 {
+     aligned_alloc;
++    # LG webOS malloc extensions (stubs, see lg-compat.c)
++    malloc_info_fragmentation; malloc_info_trace;
++    get_arena_ptr; put_arena_ptr; get_heap_info; get_heap_info_next;
+   }
+   GLIBC_2.26 {
+     reallocarray;
+diff -ruN glibc-2.39/malloc/lg-compat.c glibc-2.39/malloc/lg-compat.c
+--- glibc-2.39/malloc/lg-compat.c	1970-01-01 11:00:00.000000000 +1100
++++ glibc-2.39/malloc/lg-compat.c	2026-12-07 20:16:45.603483030 +1100
+@@ -0,0 +1,9 @@
++/* Stubs for LG webOS malloc extensions (exported by LG's glibc as GLIBC_2.16).
++   Used via LD_PRELOAD'd libsystrim. They report "no data" / success and do nothing. */
++#include <stddef.h>
++int malloc_info_fragmentation (int options, void *fp) { (void) options; (void) fp; return 0; }
++int malloc_info_trace (int options, void *fp) { (void) options; (void) fp; return 0; }
++void *get_arena_ptr (void) { return NULL; }
++void put_arena_ptr (void *p) { (void) p; }
++void *get_heap_info (void *a) { (void) a; return NULL; }
++void *get_heap_info_next (void *h) { (void) h; return NULL; }

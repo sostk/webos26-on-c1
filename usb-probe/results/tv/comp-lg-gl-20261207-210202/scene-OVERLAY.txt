@@ -1,0 +1,36 @@
+Weston scene graph at 5509.611139160:
+
+Output 0 (wayland-fullscreen):
+	position: (0, 0) -> (-1, -1)
+	mode: 1920x1080@60.000Hz
+	scale: 1
+	repaint status: repaint scheduled
+	next repaint: 5509.520354326
+	Head 0 (wayland-fullscreen): connected
+
+Layer 0 (pos 0xffffffff):
+	[no views]
+
+Layer 1 (pos 0xfffffffe):
+	[no views]
+
+Layer 2 (pos 0x50000007):
+	View 0 (role wl_shell_surface, PID 15922, surface ID 47, WebOSSurface(0x12364f0)@com.example.w26probe, type: _WEBOS_WINDOW_TYPE_OVERLAY, punch: 0, z: 0, key_index: 0, focusMask: All/(layer:All), parent: (nil) focused: primary, 0x1239560):
+		position: (-1, -1) -> (0, 0)
+		[not opaque]
+		outputs: 0 (wayland-fullscreen) (primary)
+		EGL buffer
+
+Layer 3 (pos 0x50000001):
+	[no views]
+
+Layer 4 (pos 0x50000001):
+	[no views]
+
+Layer 5 (pos 0x2):
+	View 0 (role webos-shell-background, PID 0, surface ID 0, webos shell background surface, has punchthrough: 0, is opaque: 0, 0x11b96a8):
+		position: (0, 0) -> (0, 0)
+		[fully opaque]
+		outputs: 0 (wayland-fullscreen) (primary)
+		[buffer not available]
+

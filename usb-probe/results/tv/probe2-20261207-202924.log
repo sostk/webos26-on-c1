@@ -1,0 +1,85 @@
+### webOS 26 probe stage 2  Mon Dec  7 20:29:24 AEDT 2026
+
+================ setup: overlay root (squashfs + tmpfs) ================
+/tmp/usb/sda/sda1/webos26-probe/webos26-rootfs-k44.sqfs on /tmp/w26lo type squashfs (ro,relatime)
+tmpfs on /tmp/w26ov type tmpfs (rw,relatime,size=262144k)
+overlay on /tmp/w26 type overlay (rw,relatime,lowerdir=/tmp/w26lo,upperdir=/tmp/w26ov/up,workdir=/tmp/w26ov/wk)
+proc on /tmp/w26/proc type proc (rw,relatime)
+sysfs on /tmp/w26/sys type sysfs (rw,relatime)
+devtmpfs on /tmp/w26/dev type devtmpfs (rw,relatime,size=716512k,nr_inodes=179128,mode=755)
+tmpfs on /tmp/w26/tmp type tmpfs (rw,relatime)
+tmpfs on /tmp/w26/run type tmpfs (rw,relatime)
+overlay on /tmp/w26/mnt/c1lib type overlay (ro,relatime,lowerdir=/overlay/bsppart/bsp/usr:/usr)
+crw-rw----    1 root     composit   29,   0 Jan  1  1970 /dev/fb0
+lrwxrwxrwx    1 root     root            12 Jan  1  2021 /dev/gfx -> /dev/lg/gfx0
+crw-rw-rw-    1 root     root       10,  60 Jan  1  1970 /dev/mali0
+
+================ G: GPU offscreen with C1 libmali (no screen output) ================
+
+--- TEST: gpu-egl-pbuffer
+    cmd: /usr/bin/gfxtest egl /usr/lib/libmali.so.0
+OK   dlopen /usr/lib/libmali.so.0
+OK   eglInitialize EGL 1.4
+     vendor=ARM version=1.4 Bifrost-"r9p0-01rel0" apis=OpenGL_ES
+     extensions=EGL_KHR_config_attribs EGL_KHR_image EGL_KHR_image_base EGL_KHR_fence_sync EGL_KHR_wait_sync EGL_KHR_gl_colorspace EGL_KHR_get_all_proc_addresses EGL_IMG_context_priority EGL_KHR_no_config_context EGL_ARM_pixmap_multisample_discard EGL_WL_bind_wayland_display EGL_ARM_implicit_external_sync EGL_KHR_gl_texture_2D_image EGL_KHR_gl_renderbuffer_image EGL_KHR_create_context EGL_KHR_surfaceless_context EGL_KHR_gl_texture_cubemap_image EGL_EXT_create_context_robustness
+OK   GLES context: vendor=ARM renderer=Mali-G51 version=OpenGL ES 3.2 v1.r9p0-01rel0.5fa3737ac24396a69b1d512b70e9e31d
+     readback rgba=0,255,0,255
+OK   GPU render offscreen
+    RESULT: gpu-egl-pbuffer => PASS
+
+================ Q: C1 display plugin inside webOS 26 Qt 5.12.12 (load only) ================
+
+--- TEST: qpa-plugin-lazy
+    cmd: /usr/bin/gfxtest dlopen /mnt/c1lib/plugins/platforms/libqstarfishegl.so lazy
+FAIL dlopen(/mnt/c1lib/plugins/platforms/libqstarfishegl.so, lazy): /lib/libim.so.1: undefined symbol: gbm_bo_get_stride
+    RESULT: qpa-plugin-lazy => FAIL rc=2
+
+--- TEST: qpa-plugin-now
+    cmd: /usr/bin/gfxtest dlopen /mnt/c1lib/plugins/platforms/libqstarfishegl.so now
+FAIL dlopen(/mnt/c1lib/plugins/platforms/libqstarfishegl.so, now): /lib/libim.so.1: undefined symbol: gbm_bo_get_stride
+    RESULT: qpa-plugin-now => FAIL rc=2
+
+================ L: luna bus (ls-hubd inside chroot, isolated socket dir) ================
+ls-hubd running (pid 11634)
+--- ls-hubd output:
+/tmp/w26/tmp/var/run/ls2:
+total 4
+drwxr-xr-x    2 root     root            60 Dec  7 20:29 .
+drwxr-xr-x    4 root     root            80 Dec  7 20:29 ..
+-rw-r--r--    1 root     root             6 Dec  7 20:29 ls-hubd.pid
+
+/tmp/w26/tmp/var/run/luna-service2:
+total 0
+drwxr-xr-x    2 root     root            60 Dec  7 20:29 .
+drwxr-xr-x    4 root     root            80 Dec  7 20:29 ..
+srw-rw-rw-    1 root     root             0 Dec  7 20:29 com.palm.hub
+
+--- TEST: luna-send-hub
+    cmd: /usr/bin/luna-send -n 1 -w 5000 -f luna://com.webos.service.bus/isCallAllowed {"uri":"luna://com.webos.service.bus/isCallAllowed","requester":"com.webos.lunasend"}
+{
+    "returnValue": true,
+    "allowed": false
+}
+    RESULT: luna-send-hub => PASS
+
+--- TEST: ls-monitor-list
+    cmd: /usr/sbin/ls-monitor -l
+HUB CLIENTS:
+PID       	SERVICE NAME                  	EXE                                	TYPE                	UNIQUE NAME         
+11652     	com.webos.monitor11652        	/usr/sbin/ls-monitor               	unknown/client only 	S6YnMFBr            
+
+    RESULT: ls-monitor-list => PASS
+
+================ kernel messages during tests ================
+
+================ summary ================
+gpu-egl-pbuffer|PASS
+qpa-plugin-lazy|FAIL rc=2
+qpa-plugin-now|FAIL rc=2
+ls-hubd-start|PASS
+luna-send-hub|PASS
+ls-monitor-list|PASS
+
+================ cleanup ================
+all unmounted
+### done

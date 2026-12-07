@@ -1,0 +1,17 @@
+qmltest: creating QGuiApplication (QT_QPA_PLATFORM=wayland-egl)
+Use default devicePixelRatio 1
+Adding screen 0x392278 for wl_output 15 with displayId of "" details: "display_id=0&name=none" false
+Using Wayland-EGL
+qt.qpa.fonts: default fonts: system QFont( "Sans Serif,9,-1,5,50,0,0,0,0,0" ) fixed QFont( "monospace,9,-1,2,50,0,0,0,0,0" )
+Library qttestability load failed!
+qmltest: QGuiApplication OK
+qmltest: QQuickView OK
+qmltest: setSource status=1 (1=Ready 3=Error)
+Using the 'webos' shell integration
+Could not create a shell surface object.
+Received XKB keymap, QtWaylandClient::QWaylandInputDevice::Keyboard(0x38d7f8) fd: 10 size: 63127
+Received XKB keymap, QtWaylandClient::QWaylandInputDevice::Keyboard(0x393a50) fd: 11 size: 63127
+Received XKB keymap, QtWaylandClient::QWaylandInputDevice::Keyboard(0x393b58) fd: 12 size: 63127
+qt.qpa.wayland: Wayland does not support QWindow::requestActivate()
+qmltest: shown fullscreen, entering event loop for 20 s
+qmltest: time limit reached, exiting

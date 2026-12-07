@@ -1,0 +1,81 @@
+WARNING: debug protocol has been enabled. This is a potential denial-of-service attack vector and information leak.
+eglcompat: hiding EGL_EXT_platform_base from client extensions
+eglcompat: wrapping eglCreateImageKHR
+eglcompat: wrapping eglQueryWaylandBufferWL
+nullsafe: strlen(NULL) from 0x00b89d2d
+*** BUG ***
+In pixman_region32_init_rect: Invalid rectangle passed
+Set a breakpoint on '_pixman_log_error' to debug
+
+*** BUG ***
+In pixman_region32_init_rect: Invalid rectangle passed
+Set a breakpoint on '_pixman_log_error' to debug
+
+*** BUG ***
+In pixman_region32_init_rect: Invalid rectangle passed
+Set a breakpoint on '_pixman_log_error' to debug
+
+*** BUG ***
+In pixman_region32_init_rect: Invalid rectangle passed
+Set a breakpoint on '_pixman_log_error' to debug
+
+*** BUG ***
+In pixman_region32_init_rect: Invalid rectangle passed
+Set a breakpoint on '_pixman_log_error' to debug
+
+*** BUG ***
+In pixman_region32_init_rect: Invalid rectangle passed
+Set a breakpoint on '_pixman_log_error' to debug
+
+*** BUG ***
+In pixman_region32_init_rect: Invalid rectangle passed
+Set a breakpoint on '_pixman_log_error' to debug
+
+*** BUG ***
+In pixman_region32_init_rect: Invalid rectangle passed
+Set a breakpoint on '_pixman_log_error' to debug
+
+*** BUG ***
+In pixman_region32_init_rect: Invalid rectangle passed
+Set a breakpoint on '_pixman_log_error' to debug
+
+*** BUG ***
+In pixman_region32_init_rect: Invalid rectangle passed
+Set a breakpoint on '_pixman_log_error' to debug
+
+eglcompat: eglQueryWaylandBufferWL(attr=0x3080) -> 1 val=12382 err=0x0
+eglcompat: eglQueryWaylandBufferWL(attr=0x3057) -> 1 val=1920 err=0x0
+eglcompat: eglQueryWaylandBufferWL(attr=0x3056) -> 1 val=1080 err=0x0
+eglcompat: eglQueryWaylandBufferWL(attr=0x31db) -> 0 val=1 err=0x3004
+eglcompat: eglCreateImageKHR(target=0x31d5) failed err=0x300c attribs: 0x31d6=0 0x30d2=1
+eglcompat:   retry without PLANE_WL -> OK (err=0x0)
+eglcompat: eglQueryWaylandBufferWL(attr=0x3080) -> 1 val=12382 err=0x0
+eglcompat: eglQueryWaylandBufferWL(attr=0x3057) -> 1 val=1920 err=0x0
+eglcompat: eglQueryWaylandBufferWL(attr=0x3056) -> 1 val=1080 err=0x0
+eglcompat: eglQueryWaylandBufferWL(attr=0x31db) -> 0 val=1 err=0x3004
+eglcompat: eglCreateImageKHR(target=0x31d5) failed err=0x300c attribs: 0x31d6=0 0x30d2=1
+eglcompat:   retry without PLANE_WL -> OK (err=0x0)
+eglcompat: eglQueryWaylandBufferWL(attr=0x3080) -> 1 val=12382 err=0x0
+eglcompat: eglQueryWaylandBufferWL(attr=0x3057) -> 1 val=1920 err=0x0
+eglcompat: eglQueryWaylandBufferWL(attr=0x3056) -> 1 val=1080 err=0x0
+eglcompat: eglQueryWaylandBufferWL(attr=0x31db) -> 0 val=1 err=0x3004
+eglcompat: eglCreateImageKHR(target=0x31d5) failed err=0x300c attribs: 0x31d6=0 0x30d2=1
+eglcompat:   retry without PLANE_WL -> OK (err=0x0)
+eglcompat: eglQueryWaylandBufferWL(attr=0x3080) -> 1 val=12382 err=0x0
+eglcompat: eglQueryWaylandBufferWL(attr=0x3057) -> 1 val=1920 err=0x0
+eglcompat: eglQueryWaylandBufferWL(attr=0x3056) -> 1 val=1080 err=0x0
+eglcompat: eglQueryWaylandBufferWL(attr=0x31db) -> 0 val=1 err=0x3004
+eglcompat: eglCreateImageKHR(target=0x31d5) failed err=0x300c attribs: 0x31d6=0 0x30d2=1
+eglcompat:   retry without PLANE_WL -> OK (err=0x0)
+eglcompat: eglQueryWaylandBufferWL(attr=0x3080) -> 1 val=12382 err=0x0
+eglcompat: eglQueryWaylandBufferWL(attr=0x3057) -> 1 val=1920 err=0x0
+eglcompat: eglQueryWaylandBufferWL(attr=0x3056) -> 1 val=1080 err=0x0
+eglcompat: eglQueryWaylandBufferWL(attr=0x31db) -> 0 val=1 err=0x3004
+eglcompat: eglCreateImageKHR(target=0x31d5) failed err=0x300c attribs: 0x31d6=0 0x30d2=1
+eglcompat:   retry without PLANE_WL -> OK (err=0x0)
+eglcompat: eglQueryWaylandBufferWL(attr=0x3080) -> 1 val=12382 err=0x0
+eglcompat: eglQueryWaylandBufferWL(attr=0x3057) -> 1 val=1920 err=0x0
+eglcompat: eglQueryWaylandBufferWL(attr=0x3056) -> 1 val=1080 err=0x0
+eglcompat: eglQueryWaylandBufferWL(attr=0x31db) -> 0 val=1 err=0x3004
+eglcompat: eglCreateImageKHR(target=0x31d5) failed err=0x300c attribs: 0x31d6=0 0x30d2=1
+eglcompat:   retry without PLANE_WL -> OK (err=0x0)

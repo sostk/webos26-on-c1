@@ -1,0 +1,127 @@
+ERROR: ld.so: object '/usr/lib/libw26c1shim.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
+qmltest: creating QGuiApplication (QT_QPA_PLATFORM=wayland-egl)
+Use default devicePixelRatio 1
+Adding screen 0x4e8278 for wl_output 15 with displayId of "" details: "display_id=0&name=none" false
+Using Wayland-EGL
+qt.qpa.fonts: default fonts: system QFont( "Sans Serif,9,-1,5,50,0,0,0,0,0" ) fixed QFont( "monospace,9,-1,2,50,0,0,0,0,0" )
+Library qttestability load failed!
+qmltest: QGuiApplication OK
+qmltest: QQuickView OK
+qmltest: setSource status=1 (1=Ready 3=Error)
+[Client:WebOSPlatform] WebOSInputManager created: WebOSInputManager(0x5d4750)
+[Client:WebOSPlatform] WebOSSurfaceGroupCompositor created: WebOSSurfaceGroupCompositor(0x5c6570)
+[Client:WebOSForeignPrivate] constructed: WebOSForeignPrivate(0x5c95f0)
+[Client:WebOSForeign] constructed: WebOSForeign(0x5c0ce0)
+[Client:WebOSPlatform] WebOSForeign created: WebOSForeign(0x5c0ce0)
+Using the 'webos' shell integration
+Received XKB keymap, QtWaylandClient::QWaylandInputDevice::Keyboard(0x4e37f8) fd: 10 size: 63127
+Received XKB keymap, QtWaylandClient::QWaylandInputDevice::Keyboard(0x4ea480) fd: 11 size: 63127
+Received XKB keymap, QtWaylandClient::QWaylandInputDevice::Keyboard(0x4ea588) fd: 12 size: 63127
+Received XKB keymap, QtWaylandClient::QWaylandInputDevice::Keyboard(0x4ea958) fd: 13 size: 66180
+Received XKB keymap, QtWaylandClient::QWaylandInputDevice::Keyboard(0x4eaad0) fd: 14 size: 66180
+Received XKB keymap, QtWaylandClient::QWaylandInputDevice::Keyboard(0x4eabd8) fd: 15 size: 66180
+qt.qpa.wayland: Wayland does not support QWindow::requestActivate()
+qmltest: shown fullscreen, entering event loop for 20 s
+egl_unified_query 94 : status 0
+egl_unified_query 94 : status 0
+egl_unified_query 94 : status 0
+egl_unified_query 94 : status 0
+qt.qpa.wayland.backingstore: handleUpdate QThread(0x4c5b50)
+qt.qpa.wayland.backingstore: requestUpdate
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+XKB keymap created fd: 13 size: 66180 mapped: "/memfd:weston-shared (deleted)"
+Using shared XKB keymap, QtWaylandClient::QWaylandInputDevice::Keyboard(0x4ea958) fd: 13 size: 66180
+Found XKB keymap for "/memfd:weston-shared (deleted)" fd: 14 size: 66180
+Using shared XKB keymap, QtWaylandClient::QWaylandInputDevice::Keyboard(0x4eaad0) fd: 14 size: 66180
+Found XKB keymap for "/memfd:weston-shared (deleted)" fd: 15 size: 66180
+Using shared XKB keymap, QtWaylandClient::QWaylandInputDevice::Keyboard(0x4eabd8) fd: 15 size: 66180
+qt.qpa.wayland.backingstore: handleUpdate QThread(0x4c5b50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0x4c5b50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0x4c5b50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0x4c5b50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0x4c5b50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0x4c5b50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0x4c5b50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0x4c5b50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0x4c5b50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0x4c5b50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0x4c5b50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0x4c5b50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0x4c5b50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0x4c5b50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0x4c5b50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0x4c5b50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0x4c5b50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0x4c5b50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0x4c5b50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0x4c5b50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0x4c5b50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0x4c5b50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0x4c5b50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0x4c5b50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0x4c5b50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0x4c5b50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0x4c5b50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0x4c5b50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0x4c5b50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0x4c5b50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0x4c5b50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0x4c5b50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0x4c5b50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0x4c5b50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0x4c5b50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0x4c5b50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0x4c5b50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0x4c5b50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0x4c5b50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0x4c5b50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0x4c5b50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0x4c5b50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0x4c5b50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0x4c5b50)
+qt.qpa.wayland.backingstore: Didn't receive frame callback in time, window should now be inexposed
+qt.qpa.wayland.backingstore: handleUpdate QThread(0x4c5b50)
+qmltest: time limit reached, exiting

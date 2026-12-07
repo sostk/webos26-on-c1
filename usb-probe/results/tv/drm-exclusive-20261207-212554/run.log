@@ -1,0 +1,56 @@
+### fakedrm test mode=exclusive Mon Dec  7 21:25:54 AEDT 2026
+up: chroot ls-hubd pid 2654
+--- weston.ini:
+[core]
+backend=drm-backend.so
+shell=webos-shell-starfish.so
+xwayland=false
+idle-time=0
+modules=starfish-multiview.so,starfish-magicnumber.so,starfish-floating-module.so,starfish-close-extension.so,webosseat.so,starfish-input.so,starfish-snapshot.so,starfish-keyfilters.so,webos-surface-group.so,webos-foreign.so,vkb-support.so,webosxinput.so,starfish-servicebridge.so,starfish-touch.so,starfish-system-ui.so,starfish_services.so,base_services.so,ui.so,starfish-extension.so,zoom.so,screenzoom.so
+gbm-format=abgr8888
+log-level=4
+override-output-from-env=true
+
+[keyboard]
+keymap_rules=evdev
+keymap_model=lgwebostv
+keymap_layout=us
+--- preload: /usr/lib/libfakedrm.so /usr/lib/libeglcompat.so /usr/lib/libw26c1shim.so /usr/lib/libnullsafe.so
+--- args: --backend=drm-backend.so --socket=wayland-0 -c/tmp/weston-drm.ini --tty=1 --log=/tmp/var/log/weston.log --debug
+stopping C1 surface-manager
+C1 surface-manager after stop: inactive
+surface-manager alive at 10s: yes
+total 0
+drwx------    2 root     root           100 Dec  7 21:26 .
+drwxrwxrwt    6 root     root           180 Dec  7 21:26 ..
+srw-rw----    1 root     root             0 Dec  7 21:26 wayland-0
+-rw-r-----    1 root     root             0 Dec  7 21:26 wayland-0.lock
+prw-------    1 root     root             0 Dec  7 21:26 wayland_debug
+globals: 29
+--- starting test app
+repaints in 3s: 180
+surface-manager alive at end: yes
+surface-manager rc=143
+--- fakedrm summary:
+fakedrm: active: 1920x1080@60, fake device /dev/dri/card0
+fakedrm: open(/dev/dri/card0) -> fake fd 21
+fakedrm: GetCap(cursor 8) -> EINVAL
+fakedrm: GetCap(cursor 9) -> EINVAL
+fakedrm: SetClientCap(2=1) -> ok
+fakedrm: SetClientCap(5=1) -> refused
+fakedrm: SetClientCap(4=1) -> ok
+fakedrm: gbm_create_device(fd 21) -> fake 0xb157c0
+fakedrm: eglGetDisplay(gbm device) -> Mali fbdev EGL_DEFAULT_DISPLAY
+fakedrm: gbm_surface_create 1920x1080 fmt AB24 flags 0x5 -> 0xc3f4c8
+fakedrm: eglCreateWindowSurface(gbm surface) -> fbdev native window 0 -> 0xc4a798
+fakedrm: gbm_create_device(fd 21) -> fake 0xca8b10
+fakedrm: gbm_bo_create 90x125 fmt AR24 flags 0xa -> NULL (no standalone bos)
+fakedrm: gbm_bo_create 90x125 fmt AR24 flags 0xa -> NULL (no standalone bos)
+fakedrm: gbm_bo_create 90x125 fmt AR24 flags 0xa -> NULL (no standalone bos)
+fakedrm: SetCrtc crtc 31 fb 1000 connectors 1 mode 1920x1080
+--- flips: 0
+--- crash info:
+down: all unmounted
+restoring C1 surface-manager...
+C1 surface-manager: active pid=3802
+### done

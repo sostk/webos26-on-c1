@@ -1,0 +1,172 @@
+### webOS 26 probe stage 3 (screen)  Mon Dec  7 20:37:36 AEDT 2026
+
+================ setup ================
+C1 fonts bound: 97 entries
+C1 surface-manager: active pid=2187
+
+================ luna bus for the plugin ================
+chroot ls-hubd up
+
+================ phase 0: offscreen (no screen) ================
+
+--- SCENE: p0-offscreen
+qmltest rc=0
+--- output:
+qmltest: creating QGuiApplication (QT_QPA_PLATFORM=offscreen)
+Library qttestability load failed!
+qmltest: QGuiApplication OK
+qmltest: QQuickView OK
+qmltest: setSource status=1 (1=Ready 3=Error)
+qmltest: shown fullscreen, entering event loop for 6 s
+LUNASERVICE ERROR -1027: Invalid permissions for com.lge.accessibility-2896 (_LSTransportRequestName @ transport.c:2167)
+No TTS manager or it's not connected.
+qmltest: time limit reached, exiting
+    RESULT: p0-offscreen => PASS
+MODE=eglfs
+
+================ phase A: eglfs, C1 surface-manager still running ================
+
+--- SCENE: pA-eglfs-alongside
+qmltest rc=0
+--- output:
+qmltest: creating QGuiApplication (QT_QPA_PLATFORM=eglfs)
+Library qttestability load failed!
+qmltest: QGuiApplication OK
+qmltest: QQuickView OK
+qmltest: setSource status=1 (1=Ready 3=Error)
+(W:0 - surface: back) P:56c00000 V:0 P_T:0 V_T:0 W:1920 H:1080 W_T:1920 H_T:1080 PW:1920 PH:1080
+(W:0 - surface: front) P:57418000 V:0 P_T:0 V_T:0 W:1920 H:1080 W_T:1920 H_T:1080 PW:1920 PH:1080
+LUNASERVICE ERROR -1027: Invalid permissions for com.lge.accessibility-2911 (_LSTransportRequestName @ transport.c:2167)
+No TTS manager or it's not connected.
+Created context for format QSurfaceFormat(version 2.0, options QFlags<QSurfaceFormat::FormatOption>(), depthBufferSize 24, redBufferSize -1, greenBufferSize -1, blueBufferSize -1, alphaBufferSize -1, stencilBufferSize 8, samples -1, swapBehavior QSurfaceFormat::DoubleBuffer, swapInterval 1, colorSpace QSurfaceFormat::DefaultColorSpace, profile  QSurfaceFormat::NoProfile) with config:
+	EGL_BUFFER_SIZE: 32
+	EGL_ALPHA_SIZE: 8
+	EGL_BLUE_SIZE: 8
+	EGL_GREEN_SIZE: 8
+	EGL_RED_SIZE: 8
+	EGL_DEPTH_SIZE: 24
+	EGL_STENCIL_SIZE: 8
+	EGL_CONFIG_CAVEAT: 12344
+	EGL_CONFIG_ID: 3
+	EGL_LEVEL: 0
+	EGL_MAX_PBUFFER_HEIGHT: 8192
+	EGL_MAX_PBUFFER_PIXELS: 67108864
+	EGL_MAX_PBUFFER_WIDTH: 8192
+	EGL_NATIVE_RENDERABLE: 0
+	EGL_NATIVE_VISUAL_ID: 0
+	EGL_NATIVE_VISUAL_TYPE: 12344
+	EGL_SAMPLES: 0
+	EGL_SAMPLE_BUFFERS: 0
+	EGL_SURFACE_TYPE: 1031
+	EGL_TRANSPARENT_TYPE: 12344
+	EGL_TRANSPARENT_BLUE_VALUE: 0
+	EGL_TRANSPARENT_GREEN_VALUE: 0
+	EGL_TRANSPARENT_RED_VALUE: 0
+	EGL_BIND_TO_TEXTURE_RGB: 0
+	EGL_BIND_TO_TEXTURE_RGBA: 1
+	EGL_MIN_SWAP_INTERVAL: 0
+	EGL_MAX_SWAP_INTERVAL: 1
+qmltest: shown fullscreen, entering event loop for 20 s
+qmltest: time limit reached, exiting
+    RESULT: pA-eglfs-alongside => PASS
+
+================ phase B: C1 surface-manager stopped ================
+C1 surface-manager after stop: inactive pid=
+
+--- SCENE: pB-eglfs-exclusive
+qmltest rc=0
+--- output:
+qmltest: creating QGuiApplication (QT_QPA_PLATFORM=eglfs)
+Library qttestability load failed!
+qmltest: QGuiApplication OK
+qmltest: QQuickView OK
+qmltest: setSource status=1 (1=Ready 3=Error)
+(W:0 - surface: back) P:56c00000 V:0 P_T:0 V_T:0 W:1920 H:1080 W_T:1920 H_T:1080 PW:1920 PH:1080
+(W:0 - surface: front) P:57418000 V:0 P_T:0 V_T:0 W:1920 H:1080 W_T:1920 H_T:1080 PW:1920 PH:1080
+LUNASERVICE ERROR -1027: Invalid permissions for com.lge.accessibility-3097 (_LSTransportRequestName @ transport.c:2167)
+No TTS manager or it's not connected.
+Created context for format QSurfaceFormat(version 2.0, options QFlags<QSurfaceFormat::FormatOption>(), depthBufferSize 24, redBufferSize -1, greenBufferSize -1, blueBufferSize -1, alphaBufferSize -1, stencilBufferSize 8, samples -1, swapBehavior QSurfaceFormat::DoubleBuffer, swapInterval 1, colorSpace QSurfaceFormat::DefaultColorSpace, profile  QSurfaceFormat::NoProfile) with config:
+	EGL_BUFFER_SIZE: 32
+	EGL_ALPHA_SIZE: 8
+	EGL_BLUE_SIZE: 8
+	EGL_GREEN_SIZE: 8
+	EGL_RED_SIZE: 8
+	EGL_DEPTH_SIZE: 24
+	EGL_STENCIL_SIZE: 8
+	EGL_CONFIG_CAVEAT: 12344
+	EGL_CONFIG_ID: 3
+	EGL_LEVEL: 0
+	EGL_MAX_PBUFFER_HEIGHT: 8192
+	EGL_MAX_PBUFFER_PIXELS: 67108864
+	EGL_MAX_PBUFFER_WIDTH: 8192
+	EGL_NATIVE_RENDERABLE: 0
+	EGL_NATIVE_VISUAL_ID: 0
+	EGL_NATIVE_VISUAL_TYPE: 12344
+	EGL_SAMPLES: 0
+	EGL_SAMPLE_BUFFERS: 0
+	EGL_SURFACE_TYPE: 1031
+	EGL_TRANSPARENT_TYPE: 12344
+	EGL_TRANSPARENT_BLUE_VALUE: 0
+	EGL_TRANSPARENT_GREEN_VALUE: 0
+	EGL_TRANSPARENT_RED_VALUE: 0
+	EGL_BIND_TO_TEXTURE_RGB: 0
+	EGL_BIND_TO_TEXTURE_RGBA: 1
+	EGL_MIN_SWAP_INTERVAL: 0
+	EGL_MAX_SWAP_INTERVAL: 1
+qmltest: shown fullscreen, entering event loop for 20 s
+qmltest: time limit reached, exiting
+    RESULT: pB-eglfs-exclusive => PASS
+restoring C1 surface-manager...
+surface-manager-daemon: active  pid=2277
+
+================ kernel messages (tail) ================
+[ 4077.380980] hal-gal      NOT (02277:02476) GX_SetupCursorScaler      388: cursos pos_scale(100,100), img_scale(200,200)
+[ 4077.438579] [wlan][2139]halRxMonitor:(HAL STATE) halRxMonitor: periodic check
+[ 4077.438592] [wlan][2139]halRxMonitor:(HAL STATE) in_urb_submit#: 312969
+[ 4077.438596] [wlan][2139]halRxMonitor:(HAL STATE) in_urb_complete#: 312965
+[ 4077.438600] [wlan][2139]halRxMonitor:(HAL STATE) in_urb_fail#: 0
+[ 4077.438605] [wlan][2139]halRxMonitor:(HAL STATE) urb in RxDataFreeQ#: 0
+[ 4077.438609] [wlan][2139]halRxMonitor:(HAL STATE) urb in RxDataCompleteQ#: 0
+[ 4077.658452] Sunplus Fast Ethernet Transceiver stmmac-0:01: ADJ_ADC: no link
+[ 4077.658468] Sunplus Fast Ethernet Transceiver stmmac-0:01: ADJ_ADC: schedule
+[ 4078.450600] [4078.442214240][criu:criu_local_restore_child:2532]  enable_zygote:1
+
+[ 4078.450633] [4078.442254000][criu:criu_get_zygote_pid:2443] read zygote_child file(zygote_child_com.webos.app.home)
+[ 4078.451868] [4078.443462260][criu:criu_local_restore_child:2579]  req: CRIU_REQ_TYPE__RESTORE
+
+[ 4078.596435] [4078.588040300][criu:criu_local_restore_child:2587]  received from swrk ret:0
+
+[ 4078.596509] [4078.588101880][criu:criu_local_dump:1462] --------> after restored appid=com.webos.app.home
+
+[ 4078.596590] [4078.588212500][criu:criue_dump:468] criue calls hal_post_restore: com.webos.app.home
+
+[ 4078.658461] Sunplus Fast Ethernet Transceiver stmmac-0:01: ADJ_ADC: no link
+[ 4078.658478] Sunplus Fast Ethernet Transceiver stmmac-0:01: ADJ_ADC: schedule
+[ 4078.865852] de           NOT (02327:02327) v4l2_vsc_vidioc_s_ext_ctrls 1111: vsc:id 0x982911 (V4L2_CID_EXT_VSC_ORBIT_WINDOW)
+[ 4078.865917] de           NOT (02327:02327) vsc_set_orbit_window     1394: win0: vi[0x0(0,0)] oi[1920x1080(0,0)] vo[0x0(0,0)] oo[3860x2170(0,0)]
+[ 4078.865953] de           NOT (02327:02327) v4l2_vsc_vidioc_s_ext_ctrls 1111: vsc:id 0x982912 (V4L2_CID_EXT_VSC_ORBIT_MOVE)
+[ 4078.866015] de           NOT (02327:02327) vsc_set_orbit_move       1437: win0: vi[0x0(0,0)] oi[3840x2160(12,3)] vo[0x0(0,0)] oo[3840x2160(0,0)]
+[ 4079.369251] fbdev        NOT (02277:02277) FBDEV_ioctl              1324: FBEXTIO_PUT_INPUTBUFFER_RESOLUTION size=1920x1080
+[ 4079.658419] Sunplus Fast Ethernet Transceiver stmmac-0:01: ADJ_ADC: no link
+[ 4079.658434] Sunplus Fast Ethernet Transceiver stmmac-0:01: ADJ_ADC: schedule
+[ 4080.658855] Sunplus Fast Ethernet Transceiver stmmac-0:01: ADJ_ADC: no link
+[ 4080.658859] Sunplus Fast Ethernet Transceiver stmmac-0:01: ADJ_ADC: schedule
+[ 4080.756632] [wlan][3042]mtk_p2p_cfg80211_remain_on_channel:(P2P EVENT) [8101] 5180
+[ 4081.587054] LOGM_Open.630: device opened (1810:0)
+[ 4081.587171] kadp         NOT (02234:02234) KADP_InitSystem           258: KAdaptor Init [1] PS cobalt, TID 02234 (Kdriver Adaptation Layer for lg1k)
+[ 4081.590905] kad-pe       NOT (02234:02234) _KADP_PE_ConfigVersionMask  372: rev:0x24B0,kadp_ver:100
+[ 4081.591012] pm           NOT (02234:02234) o20_pm_ioctl_main         294: PM_CHECK_INIT [1]
+[ 4081.591061] kadp         NOT (02234:02234) KADP_InitSystem           275: KAdaptor Init Done. status=0x00000001,0x00000000
+[ 4081.591238] kad-se       NOT (02234:02234) sem_init_with_system_v    149: get (sem_id = 0, val:1)
+[ 4081.658457] Sunplus Fast Ethernet Transceiver stmmac-0:01: ADJ_ADC: no link
+[ 4081.658472] Sunplus Fast Ethernet Transceiver stmmac-0:01: ADJ_ADC: schedule
+
+================ summary ================
+p0-offscreen|PASS
+pA-eglfs-alongside|PASS
+pB-eglfs-exclusive|PASS
+
+================ cleanup ================
+all unmounted
+C1 surface-manager final state: active pid=2277
+### done

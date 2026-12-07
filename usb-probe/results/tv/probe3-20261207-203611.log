@@ -1,0 +1,253 @@
+### webOS 26 probe stage 3 (screen)  Mon Dec  7 20:36:11 AEDT 2026
+
+================ setup ================
+C1 fonts bound: 97 entries
+C1 surface-manager: active pid=12439
+
+================ luna bus for the plugin ================
+chroot ls-hubd up
+
+================ phase 0: offscreen (no screen) ================
+
+--- SCENE: p0-offscreen
+qmltest rc=0
+--- output:
+qmltest: creating QGuiApplication (QT_QPA_PLATFORM=offscreen)
+Library qttestability load failed!
+qmltest: QGuiApplication OK
+qmltest: QQuickView OK
+qmltest: setSource status=1 (1=Ready 3=Error)
+qmltest: shown fullscreen, entering event loop for 6 s
+LUNASERVICE ERROR -1027: Invalid permissions for com.lge.accessibility-2702 (_LSTransportRequestName @ transport.c:2167)
+No TTS manager or it's not connected.
+qmltest: time limit reached, exiting
+    RESULT: p0-offscreen => PASS
+
+================ phase A: C1 plugin, C1 surface-manager still running ================
+
+--- SCENE: pA-starfish-alongside
+qmltest rc=139
+--- output:
+qmltest: creating QGuiApplication (QT_QPA_PLATFORM=starfish)
+open( "/dev/fb0" ), fd =  5
+ioctl(FBEXTIO_PUT_DISPLAYVISIBLE), name =  "/dev/fb0" , fd =  5 , visible =  true
+open( "/dev/fb1" ), fd =  6
+ioctl(FBEXTIO_PUT_DISPLAYVISIBLE), name =  "/dev/fb1" , fd =  6 , visible =  true
+ioctl(FBIOGET_VSCREENINFO), name =  "/dev/fb0" , fd =  5
+ioctl(FBEXTIO_PUT_DISPLAYVISIBLE), name =  "/dev/fb0" , fd =  5 , visible =  true
+created starfish egl screen: name= "fb0" , nativeWindowType= 0x0 , geometry= QRect(0,0 1920x1080) , depth= 32 , format= QImage::Format_RGB32
+ioctl(FBIOGET_VSCREENINFO), name =  "/dev/fb1" , fd =  6
+(W:1 - surface: back) P:57c30000 V:0 P_T:0 V_T:0 W:512 H:2160 W_T:512 H_T:2160 PW:512 PH:2160
+(W:1 - surface: front) P:58079000 V:0 P_T:0 V_T:0 W:512 H:2160 W_T:512 H_T:2160 PW:512 PH:2160
+eglSurface is created: this= 0x4c02c0 , eglDisplay= 0x4a4e20 , nativeWindowType= 0x1
+ioctl(FBEXTIO_PUT_DISPLAYVISIBLE), name =  "/dev/fb1" , fd =  6 , visible =  false
+created starfish egl screen: name= "fb1" , nativeWindowType= 0x1 , geometry= QRect(0,0 512x2160) , depth= 32 , format= QImage::Format_RGB32
+wait for snapshot_boot making ( 1 ), my name is "surface-manager"...
+...complete of snapshot_boot making, my name is "surface-manager"
+QPainter::begin(): QOpenGLPaintDevice's context needs to be current
+QPainter::begin(): Returned false
+QPainter::setCompositionMode: Painter not active
+QPainter::end: Painter not active, aborted
+snapshot profiling: set= 0 ms, render= 0 ms, wait= -1 ms, clear= 22 ms
+...complete of snapshot_boot making, my name is "surface-manager"
+QPainter::begin(): QOpenGLPaintDevice's context needs to be current
+QPainter::begin(): Returned false
+QPainter::setCompositionMode: Painter not active
+QPainter::end: Painter not active, aborted
+snapshot profiling: set= 0 ms, render= 0 ms, wait= -1 ms, clear= 1 ms
+Library qttestability load failed!
+qmltest: QGuiApplication OK
+set WEBOS_DEVICE_PIXEL_RATIO devicePixelRatio as dpr= 1
+qmltest: QQuickView OK
+open: Bad file descriptor
+*** Segmentation fault
+Comm: qmltest
+Cmdline: /usr/bin/qmltest
+Pid: 2716
+Signal: 11
+SignalCode: 1
+FaultAddress: 0x0
+
+Register dump:
+r0: 0x004e68c0  r1: 0x00000000  r2: 0xf6c77599  r3: 0x00000003
+r4: 0x0063f050  r5: 0x004e68c0  r6: 0x00648f90  r7: 0xffd22a50
+r8: 0x00000002  r9: 0x00000000  r10: 0xf6ef4da8  fp: 0x00648fa0
+ip: 0xf6ef66d4  sp: 0xffd22a18  lr: 0xf6c9515d  pc: 0xf6c7759c
+cpsr: 0x200f0030  trap: 0x00000000  error: 0x00000000
+oldMask: 0x00000000  addr: 0x00000000
+
+Stack dump:
+0xffd22a18(0000): 00648fa0 f6c6eb53 04000000 0063f050  .d.....S.....c.P
+0xffd22a28(0010): 00000000 00648f90 0063f050 004e68c0  .....d...c.P.Nh.
+0xffd22a38(0020): 00648f90 f6c9515d 00648df0 00648f9c  .d....Q].d...d..
+0xffd22a48(0030): 00648e98 0063f06c 0063f170 00000002  .d...c.l.c.p....
+0xffd22a58(0040): 00481590 00481590 004815b0 f68b4083  .H...H...H....@.
+0xffd22a68(0050): f66df604 0063f050 f6997044 00000007  .m...c.P..pD....
+0xffd22a78(0060): 00000000 00648f90 00000000 00648f40  .....d.......d.@
+0xffd22a88(0070): 00000000 f6c969c7 00648fa4 00648e98  ......i..d...d..
+0xffd22a98(0080): ffffffff 00000002 006471c8 00000001  .........dq.....
+0xffd22aa8(0090): 00478b50 00649128 00000000 0000002d  .G.P.d.(.......-
+0xffd22ab8(00a0): 00649028 006490a8 006490e8 00649128  .d.(.d...d...d.(
+0xffd22ac8(00b0): f6997044 e0000000 47efffff 00000000  ..pD....G.......
+0xffd22ad8(00c0): 00000000 00648f40 0000005c 00649028  .....d.@...\.d.(
+0xffd22ae8(00d0): 00000010 00000006 00649010 ffd22df0  .........d....-.
+0xffd22af8(00e0): ffd22e78 00000000 40500000 00648f90  ...x....@P...d..
+0xffd22b08(00f0): 00000000 ffd22df0 00000000 00000001  ......-.........
+
+Memory map:
+00010000-00011000 r-xp 00000000 00:2e 150475                             /usr/bin/qmltest
+00011000-00012000 r--p 00001000 00:2e 150475                             /usr/bin/qmltest
+00012000-00013000 rw-p 00002000 00:2e 150475                             /usr/bin/qmltest
+00472000-00676000 rw-p 00000000 00:00 0                                  [heap]
+ed004000-edcc0000 r--p 00000000 b3:1f 23                                 /usr/share/fonts/LG_Display-Regular.ttf
+edcc0000-edd00000 rw-p 00000000 00:00 0 
+edd00000-ee0c0000 ---p 00000000 00:00 0 
+ee0c0000-ee0c1000 ---p 00000000 00:00 0 
+ee0c1000-ee2bf000 rw-p 00000000 00:00 0 
+ee2bf000-ee2c1000 ---p 00000000 00:00 0 
+ee2c1000-ee6ff000 rw-p 00000000 00:00 0 
+ee6ff000-ee700000 ---p 00000000 00:00 0 
+ee700000-ee734000 rw-p 00000000 00:00 0 
+    RESULT: pA-starfish-alongside => FAIL rc=139
+
+================ phase B: C1 surface-manager stopped ================
+C1 surface-manager after stop: inactive pid=
+
+--- SCENE: pB-starfish-exclusive
+qmltest rc=139
+--- output:
+qmltest: creating QGuiApplication (QT_QPA_PLATFORM=starfish)
+open( "/dev/fb0" ), fd =  5
+ioctl(FBEXTIO_PUT_DISPLAYVISIBLE), name =  "/dev/fb0" , fd =  5 , visible =  true
+open( "/dev/fb1" ), fd =  6
+ioctl(FBEXTIO_PUT_DISPLAYVISIBLE), name =  "/dev/fb1" , fd =  6 , visible =  true
+ioctl(FBIOGET_VSCREENINFO), name =  "/dev/fb0" , fd =  5
+ioctl(FBEXTIO_PUT_DISPLAYVISIBLE), name =  "/dev/fb0" , fd =  5 , visible =  true
+created starfish egl screen: name= "fb0" , nativeWindowType= 0x0 , geometry= QRect(0,0 1920x1080) , depth= 32 , format= QImage::Format_RGB32
+ioctl(FBIOGET_VSCREENINFO), name =  "/dev/fb1" , fd =  6
+(W:1 - surface: back) P:57c30000 V:0 P_T:0 V_T:0 W:512 H:2160 W_T:512 H_T:2160 PW:512 PH:2160
+(W:1 - surface: front) P:58079000 V:0 P_T:0 V_T:0 W:512 H:2160 W_T:512 H_T:2160 PW:512 PH:2160
+eglSurface is created: this= 0x70e2c0 , eglDisplay= 0x6f2e20 , nativeWindowType= 0x1
+ioctl(FBEXTIO_PUT_DISPLAYVISIBLE), name =  "/dev/fb1" , fd =  6 , visible =  false
+created starfish egl screen: name= "fb1" , nativeWindowType= 0x1 , geometry= QRect(0,0 512x2160) , depth= 32 , format= QImage::Format_RGB32
+wait for snapshot_boot making ( 1 ), my name is "surface-manager"...
+...complete of snapshot_boot making, my name is "surface-manager"
+QPainter::begin(): QOpenGLPaintDevice's context needs to be current
+QPainter::begin(): Returned false
+QPainter::setCompositionMode: Painter not active
+QPainter::end: Painter not active, aborted
+snapshot profiling: set= 0 ms, render= 0 ms, wait= -1 ms, clear= 23 ms
+...complete of snapshot_boot making, my name is "surface-manager"
+QPainter::begin(): QOpenGLPaintDevice's context needs to be current
+QPainter::begin(): Returned false
+QPainter::setCompositionMode: Painter not active
+QPainter::end: Painter not active, aborted
+snapshot profiling: set= 0 ms, render= 0 ms, wait= -1 ms, clear= 1 ms
+Library qttestability load failed!
+qmltest: QGuiApplication OK
+set WEBOS_DEVICE_PIXEL_RATIO devicePixelRatio as dpr= 1
+qmltest: QQuickView OK
+open: Bad file descriptor
+*** Segmentation fault
+Comm: qmltest
+Cmdline: /usr/bin/qmltest
+Pid: 2816
+Signal: 11
+SignalCode: 1
+FaultAddress: 0x0
+
+Register dump:
+r0: 0x007348c0  r1: 0x00000000  r2: 0xf6c79599  r3: 0x00000003
+r4: 0x0088d058  r5: 0x007348c0  r6: 0x008970a8  r7: 0xffac1040
+r8: 0x00000002  r9: 0x00000000  r10: 0xf6ef6da8  fp: 0x008970b8
+ip: 0xf6ef86d4  sp: 0xffac1008  lr: 0xf6c9715d  pc: 0xf6c7959c
+cpsr: 0x200f0030  trap: 0x00000000  error: 0x00000000
+oldMask: 0x00000000  addr: 0x00000000
+
+Stack dump:
+0xffac1008(0000): 008970b8 f6c70b53 04000000 0088d058  ..p....S.......X
+0xffac1018(0010): 00000000 008970a8 0088d058 007348c0  ......p....X.sH.
+0xffac1028(0020): 008970a8 f6c9715d 00896f08 008970b4  ..p...q]..o...p.
+0xffac1038(0030): 00896fb0 0088d074 0088d178 00000002  ..o....t...x....
+0xffac1048(0040): 006cf590 006cf590 006cf5b0 f68b6083  .l...l...l....`.
+0xffac1058(0050): f66e1604 0088d058 f6999044 00000007  .n.....X...D....
+0xffac1068(0060): 00000000 008970a8 00000000 00897058  ......p.......pX
+0xffac1078(0070): 00000000 f6c989c7 008970bc 00896fb0  ..........p...o.
+0xffac1088(0080): ffffffff 00000002 008951d0 00000001  ..........Q.....
+0xffac1098(0090): 006c6b50 00897240 00000000 0000002d  .lkP..r@.......-
+0xffac10a8(00a0): 00897140 008971c0 00897200 00897240  ..q@..q...r...r@
+0xffac10b8(00b0): f6999044 e0000000 47efffff 00000000  ...D....G.......
+0xffac10c8(00c0): 00000000 00897058 0000005c 00897140  ......pX...\..q@
+0xffac10d8(00d0): 00000010 00000006 00897128 ffac13e0  ..........q(....
+0xffac10e8(00e0): ffac1468 00000000 40500000 008970a8  ...h....@P....p.
+0xffac10f8(00f0): 00000000 ffac13e0 00000000 00000001  ................
+
+Memory map:
+00010000-00011000 r-xp 00000000 00:2e 150475                             /usr/bin/qmltest
+00011000-00012000 r--p 00001000 00:2e 150475                             /usr/bin/qmltest
+00012000-00013000 rw-p 00002000 00:2e 150475                             /usr/bin/qmltest
+006c0000-008c4000 rw-p 00000000 00:00 0                                  [heap]
+ed004000-edcc0000 r--p 00000000 b3:1f 23                                 /usr/share/fonts/LG_Display-Regular.ttf
+edcc0000-edd00000 rw-p 00000000 00:00 0 
+edd00000-ee0c0000 ---p 00000000 00:00 0 
+ee0c0000-ee0c1000 ---p 00000000 00:00 0 
+ee0c1000-ee2bf000 rw-p 00000000 00:00 0 
+ee2bf000-ee2c1000 ---p 00000000 00:00 0 
+ee2c1000-ee6ff000 rw-p 00000000 00:00 0 
+ee6ff000-ee700000 ---p 00000000 00:00 0 
+ee700000-ee734000 rw-p 00000000 00:00 0 
+    RESULT: pB-starfish-exclusive => FAIL rc=139
+restoring C1 surface-manager...
+surface-manager-daemon: active  pid=2187
+
+================ kernel messages (tail) ================
+[ 3968.462444] hal-gal      NOT (02187:02296) HAL_GAL_CreateSurface    2349: surface(0x5891d000) off=0x01d1d000 width=  40, height=  47, pitch=192, length=12288
+[ 3968.462983] dev_attr_show: input_dev_show_modalias+0x0/0x38 returned bad count
+[ 3968.463000] fill_read_buffer: dev_attr_show+0x0/0x68 returned bad count
+[ 3968.463013] hal-gal      NOT (02187:02296) HAL_GAL_CreateSurface    2349: surface(0x58920000) off=0x01d20000 width=  40, height=  47, pitch=192, length=12288
+[ 3968.463552] hal-gal      NOT (02187:02296) HAL_GAL_CreateSurface    2349: surface(0x58923000) off=0x01d23000 width=  40, height=  47, pitch=192, length=12288
+[ 3968.464081] hal-gal      NOT (02187:02296) HAL_GAL_CreateSurface    2349: surface(0x58926000) off=0x01d26000 width=  40, height=  47, pitch=192, length=12288
+[ 3968.464637] hal-gal      NOT (02187:02296) HAL_GAL_CreateSurface    2349: surface(0x58929000) off=0x01d29000 width=  40, height=  47, pitch=192, length=12288
+[ 3968.465182] hal-gal      NOT (02187:02296) HAL_GAL_CreateSurface    2349: surface(0x5892c000) off=0x01d2c000 width=  30, height=  42, pitch=128, length=8192
+[ 3968.465708] hal-gal      NOT (02187:02296) HAL_GAL_CreateSurface    2349: surface(0x5892e000) off=0x01d2e000 width=  30, height=  42, pitch=128, length=8192
+[ 3968.466198] hal-gal      NOT (02187:02296) HAL_GAL_CreateSurface    2349: surface(0x58930000) off=0x01d30000 width=  30, height=  42, pitch=128, length=8192
+[ 3968.466547] hal-gal      NOT (02187:02296) GX_SetupCursorScaler      376: setup cursor scaler @HAL_GAL_SetCursorResolution:2826 img=1920x1080, input=1920x1080, pos=1920x1080, out=3840x2160
+[ 3968.466567] hal-gal      NOT (02187:02296) GX_SetupCursorScaler      388: cursos pos_scale(100,100), img_scale(200,200)
+[ 3968.658444] Sunplus Fast Ethernet Transceiver stmmac-0:01: ADJ_ADC: no link
+[ 3968.658460] Sunplus Fast Ethernet Transceiver stmmac-0:01: ADJ_ADC: schedule
+[ 3969.522679] [3969.514293840][criu:criu_local_restore_child:2532]  enable_zygote:1
+
+[ 3969.522712] [3969.514332720][criu:criu_get_zygote_pid:2443] read zygote_child file(zygote_child_com.webos.app.home)
+[ 3969.523784] [3969.515378800][criu:criu_local_restore_child:2579]  req: CRIU_REQ_TYPE__RESTORE
+
+[ 3969.658516] Sunplus Fast Ethernet Transceiver stmmac-0:01: ADJ_ADC: no link
+[ 3969.658533] Sunplus Fast Ethernet Transceiver stmmac-0:01: ADJ_ADC: schedule
+[ 3969.674055] [3969.665661000][criu:criu_local_restore_child:2587]  received from swrk ret:0
+
+[ 3969.674766] [3969.666354240][criu:criu_local_dump:1462] --------> after restored appid=com.webos.app.home
+
+[ 3969.674845] [3969.666466920][criu:criue_dump:468] criue calls hal_post_restore: com.webos.app.home
+
+[ 3970.003743] de           NOT (02327:02327) v4l2_vsc_vidioc_s_ext_ctrls 1111: vsc:id 0x982911 (V4L2_CID_EXT_VSC_ORBIT_WINDOW)
+[ 3970.003807] de           NOT (02327:02327) vsc_set_orbit_window     1394: win0: vi[0x0(0,0)] oi[1920x1080(0,0)] vo[0x0(0,0)] oo[3860x2170(0,0)]
+[ 3970.003843] de           NOT (02327:02327) v4l2_vsc_vidioc_s_ext_ctrls 1111: vsc:id 0x982912 (V4L2_CID_EXT_VSC_ORBIT_MOVE)
+[ 3970.003875] de           NOT (02327:02327) vsc_set_orbit_move       1437: win0: vi[0x0(0,0)] oi[3840x2160(11,4)] vo[0x0(0,0)] oo[3840x2160(0,0)]
+[ 3970.502966] fbdev        NOT (02187:02187) FBDEV_ioctl              1324: FBEXTIO_PUT_INPUTBUFFER_RESOLUTION size=1920x1080
+[ 3970.568475] hdmi20       NOT (02219:02219) __HDMI21_HAL_Rx_MainThread 8327: Warning [2] : Waited Delta(3G) for [5000] msec(C) TMDS[ 7533] State[0x080] TCS[0][0][0][0]/[0][0][0][0]/[0][0][0][0]/[0][0][0][0]. SCDC[0]
+[ 3970.658450] Sunplus Fast Ethernet Transceiver stmmac-0:01: ADJ_ADC: no link
+[ 3970.658466] Sunplus Fast Ethernet Transceiver stmmac-0:01: ADJ_ADC: schedule
+[ 3970.724349] [wlan][3042]mtk_p2p_cfg80211_remain_on_channel:(P2P EVENT) [7881] 5180
+[ 3971.658428] Sunplus Fast Ethernet Transceiver stmmac-0:01: ADJ_ADC: no link
+[ 3971.658445] Sunplus Fast Ethernet Transceiver stmmac-0:01: ADJ_ADC: schedule
+[ 3972.660633] Sunplus Fast Ethernet Transceiver stmmac-0:01: ADJ_ADC: no link
+[ 3972.660649] Sunplus Fast Ethernet Transceiver stmmac-0:01: ADJ_ADC: schedule
+
+================ summary ================
+p0-offscreen|PASS
+pA-starfish-alongside|FAIL rc=139
+pB-starfish-exclusive|FAIL rc=139
+
+================ cleanup ================
+all unmounted
+C1 surface-manager final state: active pid=2187
+### done

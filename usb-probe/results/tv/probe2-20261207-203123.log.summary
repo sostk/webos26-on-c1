@@ -1,0 +1,10 @@
+gpu-egl-pbuffer|PASS
+qpa-plugin-lazy|FAIL rc=2
+qpa-plugin-now|FAIL rc=2
+shim-plugin-lazy|PASS
+shim-plugin-now|PASS
+shim-plugin-inst|PASS
+shim-gpu-egl|PASS
+ls-hubd-start|PASS
+luna-send-hub|PASS
+ls-monitor-list|PASS

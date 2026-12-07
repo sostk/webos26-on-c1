@@ -1,0 +1,55 @@
+ERROR: ld.so: object '/usr/lib/libw26c1shim.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
+{ "id":1, "type":"weston_surface", "desc":"WebOSSurface(0x12e5148)@no_appId, type: _WEBOS_WINDOW_TYPE_CARD, punch: 0, z: 0, key_index: 0, focusMask: All/(layer:All), parent: (nil) focused: primary" }
+{ "T":[4968, 316933860], "N":"core_commit_damage", "ws":1 }
+{ "id":2, "type":"weston_output", "name":"wayland-fullscreen" }
+{ "T":[4968, 317120980], "N":"core_repaint_req", "wo":2 }
+{ "T":[4968, 317202560], "N":"core_repaint_finished", "wo":2, "vblank_monotonic":[4968, 317199880] }
+{ "T":[4968, 417588060], "N":"core_repaint_begin", "wo":2 }
+{ "T":[4968, 417707260], "N":"core_flush_damage", "ws":1, "wo":2 }
+{ "T":[4968, 418066420], "N":"core_repaint_posted", "wo":2 }
+{ "T":[4968, 720791500], "N":"core_commit_damage", "ws":1 }
+{ "T":[4968, 720914760], "N":"core_repaint_req", "wo":2 }
+{ "T":[4968, 720985820], "N":"core_repaint_finished", "wo":2, "vblank_monotonic":[4968, 720982780] }
+{ "T":[4968, 821373400], "N":"core_repaint_begin", "wo":2 }
+{ "T":[4968, 821490180], "N":"core_flush_damage", "ws":1, "wo":2 }
+{ "T":[4968, 821845020], "N":"core_repaint_posted", "wo":2 }
+{ "T":[4969, 124546220], "N":"core_commit_damage", "ws":1 }
+{ "T":[4969, 124654400], "N":"core_repaint_req", "wo":2 }
+{ "T":[4969, 124720500], "N":"core_repaint_finished", "wo":2, "vblank_monotonic":[4969, 124717520] }
+{ "T":[4969, 225107220], "N":"core_repaint_begin", "wo":2 }
+{ "T":[4969, 225222460], "N":"core_flush_damage", "ws":1, "wo":2 }
+{ "T":[4969, 225570460], "N":"core_repaint_posted", "wo":2 }
+{ "T":[4969, 528285860], "N":"core_commit_damage", "ws":1 }
+{ "T":[4969, 528415280], "N":"core_repaint_req", "wo":2 }
+{ "T":[4969, 528488160], "N":"core_repaint_finished", "wo":2, "vblank_monotonic":[4969, 528484800] }
+{ "T":[4969, 628869660], "N":"core_repaint_begin", "wo":2 }
+{ "T":[4969, 628995560], "N":"core_flush_damage", "ws":1, "wo":2 }
+{ "T":[4969, 629355920], "N":"core_repaint_posted", "wo":2 }
+{ "T":[4969, 932194280], "N":"core_commit_damage", "ws":1 }
+{ "T":[4969, 932315680], "N":"core_repaint_req", "wo":2 }
+{ "T":[4969, 932386680], "N":"core_repaint_finished", "wo":2, "vblank_monotonic":[4969, 932383180] }
+{ "T":[4970, 32830040], "N":"core_repaint_begin", "wo":2 }
+{ "T":[4970, 32950660], "N":"core_flush_damage", "ws":1, "wo":2 }
+{ "T":[4970, 33310640], "N":"core_repaint_posted", "wo":2 }
+{ "T":[4970, 336205220], "N":"core_commit_damage", "ws":1 }
+{ "T":[4970, 336327340], "N":"core_repaint_req", "wo":2 }
+{ "T":[4970, 336404680], "N":"core_repaint_finished", "wo":2, "vblank_monotonic":[4970, 336401100] }
+{ "T":[4970, 436788360], "N":"core_repaint_begin", "wo":2 }
+{ "T":[4970, 436907760], "N":"core_flush_damage", "ws":1, "wo":2 }
+{ "T":[4970, 437262940], "N":"core_repaint_posted", "wo":2 }
+{ "T":[4970, 740086440], "N":"core_commit_damage", "ws":1 }
+{ "T":[4970, 740208920], "N":"core_repaint_req", "wo":2 }
+{ "T":[4970, 740279780], "N":"core_repaint_finished", "wo":2, "vblank_monotonic":[4970, 740276800] }
+{ "T":[4970, 840655920], "N":"core_repaint_begin", "wo":2 }
+{ "T":[4970, 840774840], "N":"core_flush_damage", "ws":1, "wo":2 }
+{ "T":[4970, 841145520], "N":"core_repaint_posted", "wo":2 }
+{ "T":[4971, 143888020], "N":"core_commit_damage", "ws":1 }
+{ "T":[4971, 144004380], "N":"core_repaint_req", "wo":2 }
+{ "T":[4971, 144072200], "N":"core_repaint_finished", "wo":2, "vblank_monotonic":[4971, 144069000] }
+{ "T":[4971, 244446760], "N":"core_repaint_begin", "wo":2 }
+{ "T":[4971, 244565500], "N":"core_flush_damage", "ws":1, "wo":2 }
+{ "T":[4971, 244927140], "N":"core_repaint_posted", "wo":2 }
+Terminated
+{ "T":[4971, 548032220], "N":"core_commit_damage", "ws":1 }
+{ "T":[4971, 548137280], "N":"core_repaint_req", "wo":2 }
+{ "T":[4971, 548209660], "N":"core_repaint_finished", "wo":2, "vblank_monotonic":[4971, 548206860] }

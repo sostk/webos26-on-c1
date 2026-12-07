@@ -1,0 +1,1521 @@
+WARNING: debug protocol has been enabled. This is a potential denial-of-service attack vector and information leak.
+fakedrm: udev drm enumeration -> fake card0
+fakedrm: udev fake card0 property ID_SEAT -> NULL
+fakedrm: active: 1920x1080@60, fake device /dev/dri/card0
+fakedrm: open(/dev/dri/card0) -> fake fd 21
+fakedrm: fstat64(fake fd 21) -> char 226:0
+fakedrm: GetResources
+fakedrm: GetCap(6) -> 1
+fakedrm: GetCap(cursor 8) -> EINVAL
+fakedrm: GetCap(cursor 9) -> EINVAL
+fakedrm: SetClientCap(2=1) -> ok
+fakedrm: GetCap(16) -> 0
+fakedrm: SetClientCap(5=1) -> refused
+fakedrm: SetClientCap(4=1) -> ok
+fakedrm: gbm_create_device(fd 21) -> fake 0x7f37c0
+eglcompat: hiding EGL_EXT_platform_base from client extensions
+fakedrm: eglGetDisplay(gbm device) -> Mali fbdev EGL_DEFAULT_DISPLAY
+eglcompat: wrapping eglCreateImageKHR
+eglcompat: wrapping eglQueryWaylandBufferWL
+fakedrm: GetResources
+fakedrm: ObjectGetProperties(31, 0xcccccccc) -> 0 props
+fakedrm: ObjectGetProperties(30, 0xeeeeeeee) -> 1 props
+fakedrm: GetConnector(33)
+fakedrm: ObjectGetProperties(33, 0xc0c0c0c0) -> 0 props
+fakedrm: gbm_surface_create 1920x1080 fmt AB24 flags 0x5 -> 0x91d4c8
+fakedrm: eglCreateWindowSurface(gbm surface) -> fbdev native window 0 -> 0x928798
+fakedrm: gbm_create_device(fd 21) -> fake 0x986920
+fakedrm: gbm_bo_create 90x125 fmt AR24 flags 0xa -> NULL (no standalone bos)
+fakedrm: gbm_bo_create 90x125 fmt AR24 flags 0xa -> NULL (no standalone bos)
+fakedrm: gbm_bo_create 90x125 fmt AR24 flags 0xa -> NULL (no standalone bos)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: AddFB2 1920x1080 fmt AB24 -> 1000
+fakedrm: SetCrtc crtc 31 fb 1000 connectors 1 mode 1920x1080
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+eglcompat: eglQueryWaylandBufferWL(attr=0x3080) -> 1 val=12382 err=0x0
+eglcompat: eglQueryWaylandBufferWL(attr=0x3057) -> 1 val=1920 err=0x0
+eglcompat: eglQueryWaylandBufferWL(attr=0x3056) -> 1 val=1080 err=0x0
+eglcompat: eglQueryWaylandBufferWL(attr=0x31db) -> 0 val=1 err=0x3004
+eglcompat: eglCreateImageKHR(target=0x31d5) failed err=0x300c attribs: 0x31d6=0 0x30d2=1
+eglcompat:   retry without PLANE_WL -> OK (err=0x0)
+eglcompat: eglQueryWaylandBufferWL(attr=0x3080) -> 1 val=12382 err=0x0
+eglcompat: eglQueryWaylandBufferWL(attr=0x3057) -> 1 val=1920 err=0x0
+eglcompat: eglQueryWaylandBufferWL(attr=0x3056) -> 1 val=1080 err=0x0
+eglcompat: eglQueryWaylandBufferWL(attr=0x31db) -> 0 val=1 err=0x3004
+eglcompat: eglCreateImageKHR(target=0x31d5) failed err=0x300c attribs: 0x31d6=0 0x30d2=1
+eglcompat:   retry without PLANE_WL -> OK (err=0x0)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: AddFB2 1920x1080 fmt AB24 -> 1001
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+eglcompat: eglQueryWaylandBufferWL(attr=0x3080) -> 1 val=12382 err=0x0
+eglcompat: eglQueryWaylandBufferWL(attr=0x3057) -> 1 val=1920 err=0x0
+eglcompat: eglQueryWaylandBufferWL(attr=0x3056) -> 1 val=1080 err=0x0
+eglcompat: eglQueryWaylandBufferWL(attr=0x31db) -> 0 val=1 err=0x3004
+eglcompat: eglCreateImageKHR(target=0x31d5) failed err=0x300c attribs: 0x31d6=0 0x30d2=1
+eglcompat:   retry without PLANE_WL -> OK (err=0x0)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: AddFB2 1920x1080 fmt AB24 -> 1002
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+eglcompat: eglQueryWaylandBufferWL(attr=0x3080) -> 1 val=12382 err=0x0
+eglcompat: eglQueryWaylandBufferWL(attr=0x3057) -> 1 val=1920 err=0x0
+eglcompat: eglQueryWaylandBufferWL(attr=0x3056) -> 1 val=1080 err=0x0
+eglcompat: eglQueryWaylandBufferWL(attr=0x31db) -> 0 val=1 err=0x3004
+eglcompat: eglCreateImageKHR(target=0x31d5) failed err=0x300c attribs: 0x31d6=0 0x30d2=1
+eglcompat:   retry without PLANE_WL -> OK (err=0x0)
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: AddFB2 1920x1080 fmt AB24 -> 1003
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+eglcompat: eglQueryWaylandBufferWL(attr=0x3080) -> 1 val=12382 err=0x0
+eglcompat: eglQueryWaylandBufferWL(attr=0x3057) -> 1 val=1920 err=0x0
+eglcompat: eglQueryWaylandBufferWL(attr=0x3056) -> 1 val=1080 err=0x0
+eglcompat: eglQueryWaylandBufferWL(attr=0x31db) -> 0 val=1 err=0x3004
+eglcompat: eglCreateImageKHR(target=0x31d5) failed err=0x300c attribs: 0x31d6=0 0x30d2=1
+eglcompat:   retry without PLANE_WL -> OK (err=0x0)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+eglcompat: eglQueryWaylandBufferWL(attr=0x3080) -> 1 val=12382 err=0x0
+eglcompat: eglQueryWaylandBufferWL(attr=0x3057) -> 1 val=1920 err=0x0
+eglcompat: eglQueryWaylandBufferWL(attr=0x3056) -> 1 val=1080 err=0x0
+eglcompat: eglQueryWaylandBufferWL(attr=0x31db) -> 0 val=1 err=0x3004
+eglcompat: eglCreateImageKHR(target=0x31d5) failed err=0x300c attribs: 0x31d6=0 0x30d2=1
+eglcompat:   retry without PLANE_WL -> OK (err=0x0)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 1
+fakedrm: PageFlip crtc 31 fb 1001 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 2
+fakedrm: PageFlip crtc 31 fb 1002 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 3
+fakedrm: PageFlip crtc 31 fb 1003 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: lock_front_buffer -> bo 0
+fakedrm: PageFlip crtc 31 fb 1000 flags 0x1
+fakedrm: HandleEvent delivered 1 flip(s)
+fakedrm: RmFB 1000
+fakedrm: RmFB 1001
+fakedrm: RmFB 1002
+fakedrm: RmFB 1003
+open: Bad file descriptor
+*** Segmentation fault
+Comm: surface-manager
+Cmdline: /usr/bin/surface-manager
+Pid: 8242
+Signal: 11
+SignalCode: 1
+FaultAddress: 0x0
+
+Register dump:
+r0: 0x0096da08  r1: 0x00000000  r2: 0x009ceebc  r3: 0x00000001
+r4: 0x00000000  r5: 0x0096dc78  r6: 0x007f08b8  r7: 0x007f0a00
+r8: 0x00000001  r9: 0xffcc9e14  r10: 0x008ca1a8  fp: 0x0093e538
+ip: 0xf76eab7c  sp: 0xffcc9c60  lr: 0xf76cc7e1  pc: 0xf76cc866
+cpsr: 0x00030030  trap: 0x00000000  error: 0x00000000
+oldMask: 0x00014206  addr: 0x00000000
+
+Stack dump:
+0xffcc9c60(0000): 00000001 008ca960 0096dc78 f76d06c7  .......`...x.m..
+0xffcc9c70(0010): 008ca960 008ca960 008ca960 008ca1b4  ...`...`...`....
+0xffcc9c80(0020): 00000000 ffcc9e14 008ca1a8 f76d2d23  .............m-#
+0xffcc9c90(0030): 008ca960 007f2ae0 008ca960 f5c1b9f7  ...`..*....`....
+0xffcc9ca0(0040): f5c1b9b9 0093e54c 008ca1a0 f7706097  .......L.....p`.
+0xffcc9cb0(0050): ffcc9d57 00000000 f74e47e8 008ca1ac  ...W.....NG.....
+0xffcc9cc0(0060): f770dc64 00000000 007ef738 007d4688  .p.d.....~.8.}F.
+0xffcc9cd0(0070): ffcc9d6c ffcc9df4 ffcc9d70 ffcc9e18  ...l.......p....
+0xffcc9ce0(0080): ffcc9db8 ffcc9d5c ffcc9d90 ffcc9d60  .......\.......`
+0xffcc9cf0(0090): ffcc9d68 ffcc9d80 ffcc9dc8 ffcc9da0  ...h............
+0xffcc9d00(00a0): ffcc9da4 ffcc9d78 ffcc9d64 ffcc9d59  .......x...d...Y
+0xffcc9d10(00b0): 00000000 f770b8b4 ffcc9d57 007d4848  .....p.....W.}HH
+0xffcc9d20(00c0): 007d4d30 007d4868 007d5028 007f0ef0  .}M0.}Hh.}P(....
+0xffcc9d30(00d0): 00000000 f7709c88 00000000 0000000c  .....p..........
+0xffcc9d40(00e0): f74e466c 0000001a f7709c88 00000001  .NFl.....p......
+0xffcc9d50(00f0): f74e4654 0000000c 00010000 007eb828  .NFT.........~.(
+
+Memory map:
+005ad000-005b9000 r-xp 00000000 07:06 51626                              /usr/bin/surface-manager
+005b9000-005ba000 r--p 0000c000 07:06 51626                              /usr/bin/surface-manager
+005ba000-005bb000 rw-p 0000d000 07:06 51626                              /usr/bin/surface-manager
+007ca000-00aba000 rw-p 00000000 00:00 0                                  [heap]
+e792f000-e7930000 ---p 00000000 00:00 0 
+e7930000-e8130000 rw-p 00000000 00:00 0 
+e91c0000-e91c1000 ---p 00000000 00:00 0 
+e91c1000-e99c1000 rw-p 00000000 00:00 0 
+e99c1000-e9a03000 r-xp 00000000 07:06 67099                              /usr/lib/weston/screenzoom.so
+e9a03000-e9a05000 r--p 00041000 07:06 67099                              /usr/lib/weston/screenzoom.so
+e9a05000-e9a06000 rw-p 00043000 07:06 67099                              /usr/lib/weston/screenzoom.so
+e9a06000-e9a1f000 r-xp 00000000 07:06 67120                              /usr/lib/weston/zoom.so
+e9a1f000-e9a20000 r--p 00019000 07:06 67120                              /usr/lib/weston/zoom.so
+e9a20000-e9a21000 rw-p 0001a000 07:06 67120                              /usr/lib/weston/zoom.so
+e9a21000-e9a7e000 r-xp 00000000 07:06 67112                              /usr/lib/weston/ui.so
+e9a7e000-e9a80000 r--p 0005c000 07:06 67112                              /usr/lib/weston/ui.so
+e9a80000-e9a81000 rw-p 0005e000 07:06 67112                              /usr/lib/weston/ui.so
+e9a81000-e9a82000 ---p 00000000 00:00 0 
+e9a82000-ea282000 rw-p 00000000 00:00 0 
+ea282000-ea283000 ---p 00000000 00:00 0 
+ea283000-eaa83000 rw-p 00000000 00:00 0 
+eaa83000-eaade000 r-xp 00000000 07:06 67063                              /usr/lib/weston/base_services.so
+eaade000-eaae0000 r--p 0005a000 07:06 67063                              /usr/lib/weston/base_services.so
+eaae0000-eaae1000 rw-p 0005c000 07:06 67063                              /usr/lib/weston/base_services.so
+eaae1000-eaae2000 ---p 00000000 00:00 0 
+eaae2000-eb2e2000 rw-p 00000000 00:00 0 
+eb2e2000-eb2e3000 ---p 00000000 00:00 0 
+eb2e3000-ebae3000 rw-p 00000000 00:00 0 
+ebae3000-ebae4000 ---p 00000000 00:00 0 
+ebae4000-ec2e4000 rw-p 00000000 00:00 0 
+ec2e4000-ec343000 r-xp 00000000 07:06 67111                              /usr/lib/weston/starfish_services.so
+ec343000-ec345000 r--p 0005e000 07:06 67111                              /usr/lib/weston/starfish_services.so
+ec345000-ec346000 rw-p 00060000 07:06 67111                              /usr/lib/weston/starfish_services.so
+ec346000-ec347000 ---p 00000000 00:00 0 
+ec347000-ecb47000 rw-p 00000000 00:00 0 
+ecb47000-ecb48000 ---p 00000000 00:00 0 
+ecb48000-ed348000 rw-p 00000000 00:00 0 
+ed348000-ed3fa000 r-xp 00000000 07:06 67107                              /usr/lib/weston/starfish-servicebridge.so
+ed3fa000-ed3fc000 r--p 000b1000 07:06 67107                              /usr/lib/weston/starfish-servicebridge.so
+ed3fc000-ed3fe000 rw-p 000b3000 07:06 67107                              /usr/lib/weston/starfish-servicebridge.so
+ed3fe000-ed3ff000 rw-p 00000000 00:00 0 
+ed3ff000-ed400000 ---p 00000000 00:00 0 
+ed400000-edc37000 rw-p 00000000 00:00 0 
+edc37000-edd00000 ---p 00000000 00:00 0 
+edd0c000-edd6e000 r-xp 00000000 07:06 67109                              /usr/lib/weston/starfish-system-ui.so
+edd6e000-edd70000 r--p 00061000 07:06 67109                              /usr/lib/weston/starfish-system-ui.so
+edd70000-edd71000 rw-p 00063000 07:06 67109                              /usr/lib/weston/starfish-system-ui.so
+edd71000-eddaf000 r-xp 00000000 07:06 67110                              /usr/lib/weston/starfish-touch.so
+eddaf000-eddb0000 r--p 0003e000 07:06 67110                              /usr/lib/weston/starfish-touch.so
+eddb0000-eddb1000 rw-p 0003f000 07:06 67110                              /usr/lib/weston/starfish-touch.so
+eddb1000-eddfb000 r-xp 00000000 07:06 67114                              /usr/lib/weston/webos-foreign.so
+eddfb000-eddfc000 r--p 00049000 07:06 67114                              /usr/lib/weston/webos-foreign.so
+eddfc000-eddfd000 rw-p 0004a000 07:06 67114                              /usr/lib/weston/webos-foreign.so
+eddfd000-eddfe000 ---p 00000000 00:00 0 
+eddfe000-ee5fe000 rw-p 00000000 00:00 0 
+ee5fe000-ee5ff000 ---p 00000000 00:00 0 
+ee5ff000-eedff000 rw-p 00000000 00:00 0 
+eedff000-eee00000 ---p 00000000 00:00 0 
+eee00000-ef621000 rw-p 00000000 00:00 0 
+ef621000-ef700000 ---p 00000000 00:00 0 
+ef716000-ef734000 r-xp 00000000 07:06 67119                              /usr/lib/weston/webosxinput.so
+ef734000-ef735000 r--p 0001e000 07:06 67119                              /usr/lib/weston/webosxinput.so
+ef735000-ef736000 rw-p 0001f000 07:06 67119                              /usr/lib/weston/webosxinput.so
+ef736000-ef737000 ---p 00000000 00:00 0 
+ef737000-f0021000 rw-p 00000000 00:00 0 
+f0021000-f0100000 ---p 00000000 00:00 0 
+f011a000-f0142000 r-xp 00000000 07:06 67113                              /usr/lib/weston/vkb-support.so
+f0142000-f0143000 r--p 00028000 07:06 67113                              /usr/lib/weston/vkb-support.so
+f0143000-f0144000 rw-p 00029000 07:06 67113                              /usr/lib/weston/vkb-support.so
+f0144000-f016a000 r-xp 00000000 07:06 67117                              /usr/lib/weston/webos-surface-group.so
+f016a000-f016b000 r--p 00026000 07:06 67117                              /usr/lib/weston/webos-surface-group.so
+f016b000-f016c000 rw-p 00027000 07:06 67117                              /usr/lib/weston/webos-surface-group.so
+f016c000-f0193000 rw-p 00000000 00:00 0 
+f0193000-f01b6000 r-xp 00000000 07:06 67108                              /usr/lib/weston/starfish-snapshot.so
+f01b6000-f01b7000 r--p 00023000 07:06 67108                              /usr/lib/weston/starfish-snapshot.so
+f01b7000-f01b8000 rw-p 00024000 07:06 67108                              /usr/lib/weston/starfish-snapshot.so
+f01b8000-f01fb000 r-xp 00000000 07:06 67103                              /usr/lib/weston/starfish-input.so
+f01fb000-f01fd000 r--p 00042000 07:06 67103                              /usr/lib/weston/starfish-input.so
+f01fd000-f01fe000 rw-p 00044000 07:06 67103                              /usr/lib/weston/starfish-input.so
+f01fe000-f01ff000 rw-p 00000000 00:00 0 
+f01ff000-f0200000 ---p 00000000 00:00 0 
+f0200000-f0a21000 rw-p 00000000 00:00 0 
+f0a21000-f0b00000 ---p 00000000 00:00 0 
+f0b09000-f0b19000 r-xp 00000000 07:06 67101                              /usr/lib/weston/starfish-extension.so
+f0b19000-f0b1a000 r--p 0000f000 07:06 67101                              /usr/lib/weston/starfish-extension.so
+f0b1a000-f0b1b000 rw-p 00010000 07:06 67101                              /usr/lib/weston/starfish-extension.so
+f0b1b000-f0b1f000 r-xp 00000000 07:06 54019                              /usr/lib/libsnapshot-boot.so.1.2.0
+f0b1f000-f0b20000 r--p 00003000 07:06 54019                              /usr/lib/libsnapshot-boot.so.1.2.0
+f0b20000-f0b21000 rw-p 00004000 07:06 54019                              /usr/lib/libsnapshot-boot.so.1.2.0
+f0b21000-f0b55000 r-xp 00000000 07:06 67102                              /usr/lib/weston/starfish-floating-module.so
+f0b55000-f0b56000 r--p 00034000 07:06 67102                              /usr/lib/weston/starfish-floating-module.so
+f0b56000-f0b57000 rw-p 00035000 07:06 67102                              /usr/lib/weston/starfish-floating-module.so
+f0b57000-f0b58000 ---p 00000000 00:00 0 
+f0b58000-f1358000 rw-p 00000000 00:00 0 
+f1358000-f1375000 r-xp 00000000 07:06 67105                              /usr/lib/weston/starfish-magicnumber.so
+f1375000-f1376000 r--p 0001c000 07:06 67105                              /usr/lib/weston/starfish-magicnumber.so
+f1376000-f1377000 rw-p 0001d000 07:06 67105                              /usr/lib/weston/starfish-magicnumber.so
+f1377000-f13fd000 r-xp 00000000 07:06 67106                              /usr/lib/weston/starfish-multiview.so
+f13fd000-f13ff000 r--p 00086000 07:06 67106                              /usr/lib/weston/starfish-multiview.so
+f13ff000-f1400000 rw-p 00088000 07:06 67106                              /usr/lib/weston/starfish-multiview.so
+f1400000-f1422000 rw-p 00000000 00:00 0 
+f1422000-f1500000 ---p 00000000 00:00 0 
+f1504000-f1505000 r-xp 00000000 07:06 54203                              /usr/lib/libwayland-starfish-server.so.1.0.0
+f1505000-f1506000 r--p 00000000 07:06 54203                              /usr/lib/libwayland-starfish-server.so.1.0.0
+f1506000-f1507000 rw-p 00001000 07:06 54203                              /usr/lib/libwayland-starfish-server.so.1.0.0
+f1507000-f1515000 r-xp 00000000 07:06 67104                              /usr/lib/weston/starfish-keyfilters.so
+f1515000-f1516000 r--p 0000d000 07:06 67104                              /usr/lib/weston/starfish-keyfilters.so
+f1516000-f1517000 rw-p 0000e000 07:06 67104                              /usr/lib/weston/starfish-keyfilters.so
+f1517000-f155d000 r-xp 00000000 07:06 67098                              /usr/lib/weston/lsmw-ui.so
+f155d000-f155f000 r--p 00045000 07:06 67098                              /usr/lib/weston/lsmw-ui.so
+f155f000-f1560000 rw-p 00047000 07:06 67098                              /usr/lib/weston/lsmw-ui.so
+f1560000-f15f8000 r-xp 00000000 07:06 53715                              /usr/lib/libnyx.so.7.5.0
+f15f8000-f15fd000 r--p 00098000 07:06 53715                              /usr/lib/libnyx.so.7.5.0
+f15fd000-f15fe000 rw-p 0009d000 07:06 53715                              /usr/lib/libnyx.so.7.5.0
+f15fe000-f1621000 rw-p 00000000 00:00 0 
+f1621000-f1700000 ---p 00000000 00:00 0 
+f1700000-f1715000 r-xp 00000000 07:06 67118                              /usr/lib/weston/webosseat.so
+f1715000-f1716000 r--p 00014000 07:06 67118                              /usr/lib/weston/webosseat.so
+f1716000-f1717000 rw-p 00015000 07:06 67118                              /usr/lib/weston/webosseat.so
+f1717000-f1726000 r-xp 00000000 07:06 54263                              /usr/lib/libz.so.1.3.1
+f1726000-f1727000 r--p 0000e000 07:06 54263                              /usr/lib/libz.so.1.3.1
+f1727000-f1728000 rw-p 0000f000 07:06 54263                              /usr/lib/libz.so.1.3.1
+f1728000-f1749000 r-xp 00000000 07:06 53898                              /usr/lib/libpng16.so.16.41.0
+f1749000-f174a000 r--p 00020000 07:06 53898                              /usr/lib/libpng16.so.16.41.0
+f174a000-f174b000 rw-p 00021000 07:06 53898                              /usr/lib/libpng16.so.16.41.0
+f174b000-f1755000 r-xp 00000000 07:06 53541                              /usr/lib/libjson-c.so.5.3.0
+f1755000-f1756000 r--p 0000a000 07:06 53541                              /usr/lib/libjson-c.so.5.3.0
+f1756000-f1757000 rw-p 0000b000 07:06 53541                              /usr/lib/libjson-c.so.5.3.0
+f1757000-f178d000 r-xp 00000000 07:06 53603                              /usr/lib/libluna-service2.so.3.21.2
+f178d000-f178e000 r--p 00035000 07:06 53603                              /usr/lib/libluna-service2.so.3.21.2
+f178e000-f178f000 rw-p 00036000 07:06 53603                              /usr/lib/libluna-service2.so.3.21.2
+f178f000-f18f8000 r-xp 00000000 07:06 67097                              /usr/lib/weston/libweboscompositor.so
+f18f8000-f18fc000 r--p 00169000 07:06 67097                              /usr/lib/weston/libweboscompositor.so
+f18fc000-f18fe000 rw-p 0016d000 07:06 67097                              /usr/lib/weston/libweboscompositor.so
+f18fe000-f198d000 rw-p 00000000 00:00 0 
+f198d000-f1a00000 ---p 00000000 00:00 0 
+f1a02000-f1a36000 r-xp 00000000 07:06 54222                              /usr/lib/libwebosi18n.so.1.0.1
+f1a36000-f1a37000 r--p 00033000 07:06 54222                              /usr/lib/libwebosi18n.so.1.0.1
+f1a37000-f1a38000 rw-p 00034000 07:06 54222                              /usr/lib/libwebosi18n.so.1.0.1
+f1a38000-f1a3b000 r-xp 00000000 07:06 54207                              /usr/lib/libwayland-webos-server.so.1.0.0
+f1a3b000-f1a3c000 r--p 00002000 07:06 54207                              /usr/lib/libwayland-webos-server.so.1.0.0
+f1a3c000-f1a3d000 rw-p 00003000 07:06 54207                              /usr/lib/libwayland-webos-server.so.1.0.0
+f1a3d000-f1a5d000 r-xp 00000000 07:06 53523                              /usr/lib/libim.so.1.0.0
+f1a5d000-f1a5e000 r--p 00020000 07:06 53523                              /usr/lib/libim.so.1.0.0
+f1a5e000-f1a5f000 rw-p 00021000 07:06 53523                              /usr/lib/libim.so.1.0.0
+f1a5f000-f1a69000 rw-p 00000000 00:00 0 
+f1a6b000-f1a79000 r-xp 00000000 07:06 67100                              /usr/lib/weston/starfish-close-extension.so
+f1a79000-f1a7a000 r--p 0000e000 07:06 67100                              /usr/lib/weston/starfish-close-extension.so
+f1a7a000-f1a7b000 rw-p 0000f000 07:06 67100                              /usr/lib/weston/starfish-close-extension.so
+f1a7b000-f1a7c000 rw-s 00000000 00:06 71899                              /dev/shm/ls2.monitor.shm
+f1a7c000-f1a9b000 r-xp 00000000 07:06 67093                              /usr/lib/weston/libServices.so
+f1a9b000-f1a9c000 r--p 0001e000 07:06 67093                              /usr/lib/weston/libServices.so
+f1a9c000-f1a9d000 rw-p 0001f000 07:06 67093                              /usr/lib/weston/libServices.so
+f1a9d000-f1af5000 r-xp 00000000 07:06 67116                              /usr/lib/weston/webos-shell-starfish.so
+f1af5000-f1af7000 r--p 00058000 07:06 67116                              /usr/lib/weston/webos-shell-starfish.so
+f1af7000-f1af8000 rw-p 0005a000 07:06 67116                              /usr/lib/weston/webos-shell-starfish.so
+f1af8000-f1afa000 rw-s f1af8000 00:06 1359                               /dev/mali0
+f1afa000-f1afb000 rw-s f1afa000 00:06 1359                               /dev/mali0
+f1afb000-f1afc000 ---p 00000000 00:00 0 
+f1afc000-f22fc000 rw-p 00000000 00:00 0 
+f22fd000-f237c000 rw-p 00000000 00:00 0 
+f237c000-f237d000 ---p 00000000 00:00 0 
+f237d000-f2b7d000 rw-p 00000000 00:00 0 
+f2b7e000-f2b7f000 ---p 00000000 00:00 0 
+f2b7f000-f337f000 rw-p 00000000 00:00 0 
+f337f000-f3380000 ---p 00000000 00:00 0 
+f3380000-f3b80000 rw-p 00000000 00:00 0 
+f3b80000-f3b81000 ---p 00000000 00:00 0 
+f3b81000-f4381000 rw-p 00000000 00:00 0 
+f4381000-f4382000 ---p 00000000 00:00 0 
+f4382000-f4b82000 rw-p 00000000 00:00 0 
+f4b82000-f4b83000 ---p 00000000 00:00 0 
+f4b83000-f5383000 rw-p 00000000 00:00 0 
+f5383000-f5384000 ---p 00000000 00:00 0 
+f5384000-f5bcf000 rw-p 00000000 00:00 0 
+f5bcf000-f5bd5000 r-xp 00000000 07:06 53096                              /usr/lib/libcap.so.2.69
+f5bd5000-f5bd6000 r--p 00006000 07:06 53096                              /usr/lib/libcap.so.2.69
+f5bd6000-f5bd7000 rw-p 00007000 07:06 53096                              /usr/lib/libcap.so.2.69
+f5bd7000-f5c02000 r-xp 00000000 07:06 54101                              /usr/lib/libudev.so.1.7.8
+f5c02000-f5c03000 r--p 0002a000 07:06 54101                              /usr/lib/libudev.so.1.7.8
+f5c03000-f5c04000 rw-p 0002b000 07:06 54101                              /usr/lib/libudev.so.1.7.8
+f5c04000-f5c05000 rw-s f5c04000 00:06 1359                               /dev/mali0
+f5c05000-f5c06000 rw-s f5c05000 00:06 1359                               /dev/mali0
+f5c06000-f5c07000 rw-s f5c06000 00:06 1359                               /dev/mali0
+f5c07000-f5c15000 r-xp 00000000 07:06 54232                              /usr/lib/libweston-10/gl-renderer.so
+f5c15000-f5c16000 r--p 0000e000 07:06 54232                              /usr/lib/libweston-10/gl-renderer.so
+f5c16000-f5c17000 rw-p 0000f000 07:06 54232                              /usr/lib/libweston-10/gl-renderer.so
+f5c17000-f5c2a000 r-xp 00000000 07:06 54231                              /usr/lib/libweston-10/drm-backend.so
+f5c2a000-f5c2b000 r--p 00012000 07:06 54231                              /usr/lib/libweston-10/drm-backend.so
+f5c2b000-f5c2c000 rw-p 00013000 07:06 54231                              /usr/lib/libweston-10/drm-backend.so
+f5c2c000-f6232000 rw-p 00000000 00:00 0 
+f6232000-f627c000 r-xp 00000000 07:06 53865                              /usr/lib/libpcre2-8.so.0.12.0
+f627c000-f627d000 r--p 00049000 07:06 53865                              /usr/lib/libpcre2-8.so.0.12.0
+f627d000-f627e000 rw-p 0004a000 07:06 53865                              /usr/lib/libpcre2-8.so.0.12.0
+f627e000-f62a4000 r-xp 00000000 07:06 53355                              /usr/lib/libgmp.so.3.4.1
+f62a4000-f62a5000 r--p 00025000 07:06 53355                              /usr/lib/libgmp.so.3.4.1
+f62a5000-f62a6000 rw-p 00026000 07:06 53355                              /usr/lib/libgmp.so.3.4.1
+f62a6000-f62b3000 r-xp 00000000 07:06 54139                              /usr/lib/liburiparser.so.1.0.31
+f62b3000-f62b4000 r--p 0000c000 07:06 54139                              /usr/lib/liburiparser.so.1.0.31
+f62b4000-f62b5000 rw-p 0000d000 07:06 54139                              /usr/lib/liburiparser.so.1.0.31
+f62b5000-f62ba000 r-xp 00000000 07:06 54261                              /usr/lib/libyajl.so.2.1.0
+f62ba000-f62bb000 r--p 00004000 07:06 54261                              /usr/lib/libyajl.so.2.1.0
+f62bb000-f62bc000 rw-p 00005000 07:06 54261                              /usr/lib/libyajl.so.2.1.0
+f62bc000-f62c4000 r-xp 00000000 07:06 54137                              /usr/lib/libunwind.so.8.0.1
+f62c4000-f62c5000 r--p 00008000 07:06 54137                              /usr/lib/libunwind.so.8.0.1
+f62c5000-f62c6000 rw-p 00009000 07:06 54137                              /usr/lib/libunwind.so.8.0.1
+f62c6000-f62df000 rw-p 00000000 00:00 0 
+f62df000-f62e0000 r-xp 00000000 07:06 53972                              /usr/lib/librt.so.1
+f62e0000-f62e1000 r--p 00000000 07:06 53972                              /usr/lib/librt.so.1
+f62e1000-f62e2000 rw-p 00001000 07:06 53972                              /usr/lib/librt.so.1
+f62e2000-f62e3000 r-xp 00000000 07:06 53197                              /usr/lib/libdl.so.2
+f62e3000-f62e4000 r--p 00000000 07:06 53197                              /usr/lib/libdl.so.2
+f62e4000-f62e5000 rw-p 00001000 07:06 53197                              /usr/lib/libdl.so.2
+f62e5000-f62e6000 r-xp 00000000 07:06 53922                              /usr/lib/libpthread.so.0
+f62e6000-f62e7000 r--p 00000000 07:06 53922                              /usr/lib/libpthread.so.0
+f62e7000-f62e8000 rw-p 00001000 07:06 53922                              /usr/lib/libpthread.so.0
+f62e8000-f63d5000 r-xp 00000000 07:06 53343                              /usr/lib/libglib-2.0.so.0.7800.6
+f63d5000-f63d6000 r--p 000ec000 07:06 53343                              /usr/lib/libglib-2.0.so.0.7800.6
+f63d6000-f63d7000 rw-p 000ed000 07:06 53343                              /usr/lib/libglib-2.0.so.0.7800.6
+f63d7000-f63f6000 r-xp 00000000 07:06 53859                              /usr/lib/libpbnjson_c.so.2.15.0
+f63f6000-f63f7000 r--p 0001f000 07:06 53859                              /usr/lib/libpbnjson_c.so.2.15.0
+f63f7000-f63f9000 rw-p 00020000 07:06 53859                              /usr/lib/libpbnjson_c.so.2.15.0
+f63f9000-f63fe000 rw-p 00000000 00:00 0 
+f63fe000-f640a000 r-xp 00000000 07:06 53861                              /usr/lib/libpbnjson_cpp.so.2.15.0
+f640a000-f640b000 r--p 0000c000 07:06 53861                              /usr/lib/libpbnjson_cpp.so.2.15.0
+f640b000-f640c000 rw-p 0000d000 07:06 53861                              /usr/lib/libpbnjson_cpp.so.2.15.0
+f640c000-f6415000 r-xp 00000000 07:06 54237                              /usr/lib/libweston-desktop-10.so.0.0.2
+f6415000-f6416000 r--p 00008000 07:06 54237                              /usr/lib/libweston-desktop-10.so.0.0.2
+f6416000-f6417000 rw-p 00009000 07:06 54237                              /usr/lib/libweston-desktop-10.so.0.0.2
+f6417000-f641c000 r-xp 00000000 07:06 53286                              /usr/lib/libffi.so.8.1.4
+f641c000-f641d000 r--p 00005000 07:06 53286                              /usr/lib/libffi.so.8.1.4
+f641d000-f641e000 rw-p 00006000 07:06 53286                              /usr/lib/libffi.so.8.1.4
+f641e000-f6452000 r-xp 00000000 07:06 54253                              /usr/lib/libxkbcommon.so.0.0.0
+f6452000-f6453000 r--p 00034000 07:06 54253                              /usr/lib/libxkbcommon.so.0.0.0
+f6453000-f6454000 rw-p 00035000 07:06 54253                              /usr/lib/libxkbcommon.so.0.0.0
+f6454000-f6460000 r-xp 00000000 07:06 53206                              /usr/lib/libdrm.so.2.4.0
+f6460000-f6461000 r--p 0000b000 07:06 53206                              /usr/lib/libdrm.so.2.4.0
+f6461000-f6462000 rw-p 0000c000 07:06 53206                              /usr/lib/libdrm.so.2.4.0
+f6462000-f64d9000 r-xp 00000000 07:06 53887                              /usr/lib/libpixman-1.so.0.42.2
+f64d9000-f64df000 r--p 00076000 07:06 53887                              /usr/lib/libpixman-1.so.0.42.2
+f64df000-f64e0000 rw-p 0007c000 07:06 53887                              /usr/lib/libpixman-1.so.0.42.2
+f64e0000-f64eb000 r-xp 00000000 07:06 54129                              /usr/lib/libunwind-arm.so.8.0.1
+f64eb000-f64ec000 r--p 0000a000 07:06 54129                              /usr/lib/libunwind-arm.so.8.0.1
+f64ec000-f64ed000 rw-p 0000b000 07:06 54129                              /usr/lib/libunwind-arm.so.8.0.1
+f64ed000-f6506000 rw-p 00000000 00:00 0 
+f6506000-f6670000 r-xp 00000000 07:06 53086                              /usr/lib/libc.so.6
+f6670000-f6672000 r--p 0016a000 07:06 53086                              /usr/lib/libc.so.6
+f6672000-f6673000 rw-p 0016c000 07:06 53086                              /usr/lib/libc.so.6
+f6673000-f6678000 rw-p 00000000 00:00 0 
+f6678000-f6690000 r-xp 00000000 07:06 53324                              /usr/lib/libgcc_s.so.1
+f6690000-f6691000 r--p 00017000 07:06 53324                              /usr/lib/libgcc_s.so.1
+f6691000-f6692000 rw-p 00018000 07:06 53324                              /usr/lib/libgcc_s.so.1
+f6692000-f66da000 r-xp 00000000 07:06 53609                              /usr/lib/libm.so.6
+f66da000-f66db000 r--p 00048000 07:06 53609                              /usr/lib/libm.so.6
+f66db000-f66dc000 rw-p 00049000 07:06 53609                              /usr/lib/libm.so.6
+f66dc000-f6866000 r-xp 00000000 07:06 54054                              /usr/lib/libstdc++.so.6.0.32
+f6866000-f686d000 r--p 0018a000 07:06 54054                              /usr/lib/libstdc++.so.6.0.32
+f686d000-f686e000 rw-p 00191000 07:06 54054                              /usr/lib/libstdc++.so.6.0.32
+f686e000-f6870000 rw-p 00000000 00:00 0 
+f6870000-f75eb000 r-xp 00000000 b3:1c 352                                /mnt/c1lib/libmali.so.0.1
+f75eb000-f75fa000 ---p 00d7b000 b3:1c 352                                /mnt/c1lib/libmali.so.0.1
+f75fa000-f7647000 r--p 00d7a000 b3:1c 352                                /mnt/c1lib/libmali.so.0.1
+f7647000-f7652000 rw-p 00dc7000 b3:1c 352                                /mnt/c1lib/libmali.so.0.1
+f7652000-f766d000 rw-p 00000000 00:00 0 
+f766d000-f7675000 r-xp 00000000 07:06 54188                              /usr/lib/libwayland-client.so.0.22.0
+f7675000-f7676000 r--p 00008000 07:06 54188                              /usr/lib/libwayland-client.so.0.22.0
+f7676000-f7677000 rw-p 00009000 07:06 54188                              /usr/lib/libwayland-client.so.0.22.0
+f7677000-f767c000 r-xp 00000000 07:06 52624                              /usr/lib/libPmLogLib.so.3.3.0
+f767c000-f767d000 r--p 00004000 07:06 52624                              /usr/lib/libPmLogLib.so.3.3.0
+f767d000-f7690000 rw-p 00005000 07:06 52624                              /usr/lib/libPmLogLib.so.3.3.0
+f7690000-f7693000 rw-p 00000000 00:00 0 
+f7693000-f76af000 r-xp 00000000 07:06 67096                              /usr/lib/weston/liblsmw-shared.so
+f76af000-f76b0000 r--p 0001c000 07:06 67096                              /usr/lib/weston/liblsmw-shared.so
+f76b0000-f76b1000 rw-p 0001d000 07:06 67096                              /usr/lib/weston/liblsmw-shared.so
+f76b1000-f76bc000 r-xp 00000000 07:06 54199                              /usr/lib/libwayland-server.so.0.22.0
+f76bc000-f76bd000 r--p 0000b000 07:06 54199                              /usr/lib/libwayland-server.so.0.22.0
+f76bd000-f76be000 rw-p 0000c000 07:06 54199                              /usr/lib/libwayland-server.so.0.22.0
+f76be000-f76e8000 r-xp 00000000 07:06 54235                              /usr/lib/libweston-10.so.0.0.2
+f76e8000-f76eb000 r--p 00029000 07:06 54235                              /usr/lib/libweston-10.so.0.0.2
+f76eb000-f76ec000 rw-p 0002c000 07:06 54235                              /usr/lib/libweston-10.so.0.0.2
+f76ec000-f76ff000 rw-s 00000000 00:05 819223                             /SYSV4106cd90 (deleted)
+f76ff000-f770d000 r-xp 00000000 07:06 67095                              /usr/lib/weston/libexec_weston.so.0.0.0
+f770d000-f770e000 r--p 0000e000 07:06 67095                              /usr/lib/weston/libexec_weston.so.0.0.0
+f770e000-f770f000 rw-p 0000f000 07:06 67095                              /usr/lib/weston/libexec_weston.so.0.0.0
+f770f000-f7712000 r-xp 00000000 07:06 52728                              /usr/lib/libSegFault.so
+f7712000-f7713000 r--p 00002000 07:06 52728                              /usr/lib/libSegFault.so
+f7713000-f7714000 rw-p 00003000 07:06 52728                              /usr/lib/libSegFault.so
+f7714000-f7715000 ---s 00003000 00:06 1359                               /dev/mali0
+f7715000-f7716000 r-xp 00000000 00:2e 76649                              /usr/lib/libnullsafe.so
+f7716000-f7717000 r--p 00000000 00:2e 76649                              /usr/lib/libnullsafe.so
+f7717000-f7718000 rw-p 00001000 00:2e 76649                              /usr/lib/libnullsafe.so
+f7718000-f771a000 r-xp 00000000 00:2e 79035                              /usr/lib/libw26c1shim.so
+f771a000-f771b000 r--p 00001000 00:2e 79035                              /usr/lib/libw26c1shim.so
+f771b000-f771c000 rw-p 00002000 00:2e 79035                              /usr/lib/libw26c1shim.so
+f771c000-f771d000 r-xp 00000000 00:2e 76647                              /usr/lib/libeglcompat.so
+f771d000-f771e000 r--p 00001000 00:2e 76647                              /usr/lib/libeglcompat.so
+f771e000-f771f000 rw-p 00002000 00:2e 76647                              /usr/lib/libeglcompat.so
+f771f000-f7725000 r-xp 00000000 00:2e 78241                              /usr/lib/libfakedrm.so
+f7725000-f7726000 r--p 00005000 00:2e 78241                              /usr/lib/libfakedrm.so
+f7726000-f7727000 rw-p 00006000 00:2e 78241                              /usr/lib/libfakedrm.so
+f7727000-f7729000 rw-p 00000000 00:00 0 
+f7729000-f772a000 r--p 00000000 00:00 0                                  [vvar]
+f772a000-f772b000 r-xp 00000000 00:00 0                                  [vdso]
+f772b000-f7750000 r-xp 00000000 07:06 52481                              /usr/lib/ld-linux.so.3
+f7750000-f7752000 r--p 00024000 07:06 52481                              /usr/lib/ld-linux.so.3
+f7752000-f7753000 rw-p 00026000 07:06 52481                              /usr/lib/ld-linux.so.3
+ffcaa000-ffccb000 rw-p 00000000 00:00 0                                  [stack]
+ffff0000-ffff1000 r-xp 00000000 00:00 0                                  [kuserhelpers]
+
+/proc/{pid}/status:
+Name:	surface-manager
+State:	R (running)
+Tgid:	8242
+Ngid:	0
+Pid:	8242
+PPid:	1
+TracerPid:	0
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+FDSize:	128
+Groups:	0 10 506 509 777 
+NStgid:	8242
+NSpid:	8242
+NSpgid:	8183
+NSsid:	8183
+VmPeak:	  263228 kB
+VmSize:	  246164 kB
+VmLck:	       4 kB
+VmPin:	       0 kB
+VmHWM:	   29484 kB
+VmRSS:	   28852 kB
+RssAnon:	   11776 kB
+RssFile:	   17032 kB
+RssShmem:	      44 kB
+VmData:	  215268 kB
+VmStk:	     132 kB
+VmExe:	      48 kB
+VmLib:	   29400 kB
+VmPTE:	     212 kB
+VmPMD:	       8 kB
+VmSwap:	       0 kB
+Threads:	24
+SigQ:	2/5597
+SigPnd:	0000000000000000
+ShdPnd:	0000000000000000
+SigBlk:	000000020001c6ee
+SigIgn:	000000000000d4ee
+SigCgt:	0000000100000000
+CapInh:	0000000000000000
+CapPrm:	0000003fffffffff
+CapEff:	0000003fffffffff
+CapBnd:	0000003fffffffff
+CapAmb:	0000000000000000
+Cpus_allowed:	f
+Cpus_allowed_list:	0-3
+Mems_allowed:	1
+Mems_allowed_list:	0
+voluntary_ctxt_switches:	3942
+nonvoluntary_ctxt_switches:	1982
+
+Meminfo:
+MemTotal:        2678680 kB
+MemFree:           75456 kB
+MemAvailable:     677752 kB
+Buffers:          153004 kB
+Cached:           429516 kB
+SwapCached:        18632 kB
+Active:           543048 kB
+Inactive:         574736 kB
+Active(anon):     257260 kB
+Inactive(anon):   301112 kB
+Active(file):     285788 kB
+Inactive(file):   273624 kB
+Unevictable:        1628 kB
+Mlocked:              16 kB
+SwapTotal:        614396 kB
+SwapFree:         408864 kB
+Dirty:                 0 kB
+Writeback:             0 kB
+AnonPages:        534052 kB
+Mapped:           243828 kB
+Shmem:             21508 kB
+Slab:             168732 kB
+SReclaimable:     104008 kB
+SUnreclaim:        64724 kB
+KernelStack:       21024 kB
+PageTables:        19104 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:     1953736 kB
+Committed_AS:    9877072 kB
+VmallocTotal:   258998208 kB
+VmallocUsed:           0 kB
+VmallocChunk:          0 kB
+CmaTotal:        1245184 kB
+CmaFree:           11060 kB
+CmaDeviceAlloc:   933092 kB
+GPUTotal:         145424 kB
+GPUCached:             0 kB
+GPUReclaimable:    30756 kB
+
+
+PC: /lib/libweston-10.so.0(+0xe866) [0xf76cc866]
+LR: /lib/libweston-10.so.0(weston_view_set_output+0x14) [0xf76cc7e1]
+
+Backtrace:
+/lib/libweston-10.so.0(+0xe866) [0xf76cc866]
+/lib/libweston-10.so.0(+0x126c7) [0xf76d06c7]
+/lib/libweston-10.so.0(weston_output_release+0x7a) [0xf76d2d23]
+/usr/lib/libweston-10/drm-backend.so(+0x49f7) [0xf5c1b9f7]
+/usr/lib/weston/libexec_weston.so.0(wet_main+0x127a) [0xf7706097]
+/lib/libc.so.6(+0x1f6cc) [0xf65256cc]
+/lib/libc.so.6(__libc_start_main+0x98) [0xf65257c0]
+/usr/bin/surface-manager(+0x29d1) [0x5af9d1]
+
+Thread Info: 
+Tid: 8242
+Comm: surface-manager
+
+*** End of info

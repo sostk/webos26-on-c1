@@ -1,0 +1,13 @@
+W26C1SHIM_1.0 {
+  global:
+    gbm_*;
+    LSRegisterPalmService; LSPalmServiceGetPrivateConnection; LSGmainAttachPalmService;
+  local: *;
+};
+
+Qt_5_PRIVATE_API {
+  global:
+    _ZN11QFontEngine14bitmapForGlyphEj6QFixedRK10QTransform;
+    _ZN11QFontEngine22lockedAlphaMapForGlyphEj6QFixedNS_11GlyphFormatERK10QTransformP6QPoint;
+    _ZN11QFontEngine22unlockAlphaMapForGlyphEv;
+} W26C1SHIM_1.0;

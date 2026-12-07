@@ -1,0 +1,38 @@
+### fakedrm test mode=diag Mon Dec  7 21:20:43 AEDT 2026
+up: chroot ls-hubd pid 5784
+--- weston.ini:
+[core]
+backend=drm-backend.so
+shell=webos-shell-starfish.so
+xwayland=false
+idle-time=0
+modules=starfish-multiview.so,starfish-magicnumber.so,starfish-floating-module.so,starfish-close-extension.so,webosseat.so,starfish-input.so,starfish-snapshot.so,starfish-keyfilters.so,webos-surface-group.so,webos-foreign.so,vkb-support.so,webosxinput.so,starfish-servicebridge.so,starfish-touch.so,starfish-system-ui.so,starfish_services.so,base_services.so,ui.so,starfish-extension.so,zoom.so,screenzoom.so
+gbm-format=abgr8888
+log-level=4
+override-output-from-env=true
+
+[keyboard]
+keymap_rules=evdev
+keymap_model=lgwebostv
+keymap_layout=us
+--- preload: /usr/lib/libfakedrm.so /usr/lib/libeglcompat.so /usr/lib/libw26c1shim.so /usr/lib/libnullsafe.so
+--- args: --backend=drm-backend.so --socket=wayland-0 -c/tmp/weston-drm.ini --tty=1 --log=/tmp/var/log/weston.log --debug
+surface-manager alive at 10s: no
+total 0
+drwx------    2 root     root            60 Dec  7 21:20 .
+drwxrwxrwt    5 root     root           140 Dec  7 21:20 ..
+prw-------    1 root     root             0 Dec  7 21:20 wayland_debug
+surface-manager rc=139
+--- fakedrm summary:
+fakedrm: WARNING: real udev_enumerate_add_match_subsystem not found
+f7103000-f7109000 r-xp 00000000 00:2e 67025                              /usr/lib/libfakedrm.so
+f7109000-f710a000 r--p 00005000 00:2e 67025                              /usr/lib/libfakedrm.so
+f710a000-f710b000 rw-p 00006000 00:2e 67025                              /usr/lib/libfakedrm.so
+--- flips: 0
+--- crash info:
+*** Segmentation fault
+PC: [(nil)]
+LR: /usr/lib/libweston-10/drm-backend.so(weston_backend_init+0x742) [0xf5601e3b]
+Segmentation fault
+down: all unmounted
+### done

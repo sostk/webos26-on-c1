@@ -1,0 +1,1080 @@
+{ "id":1, "type":"weston_output", "name":"TV-1" }
+{ "T":[592, 842588540], "N":"core_repaint_begin", "wo":1 }
+{ "id":2, "type":"weston_surface", "desc":"WebOSSurface(0xd55ee8)@com.example.w26probe, type: _WEBOS_WINDOW_TYPE_CARD, punch: 0, z: 0, key_index: 0, focusMask: All/(layer:All), parent: (nil) focused: primary" }
+{ "T":[592, 842740340], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[592, 844295220], "N":"core_repaint_posted", "wo":1 }
+{ "T":[592, 847077660], "N":"core_commit_damage", "ws":2 }
+{ "T":[592, 847184200], "N":"core_repaint_req", "wo":1 }
+{ "T":[592, 850189660], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[592, 849976000] }
+{ "T":[592, 859411060], "N":"core_repaint_begin", "wo":1 }
+{ "T":[592, 859484140], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[592, 860967280], "N":"core_repaint_posted", "wo":1 }
+{ "T":[592, 863209680], "N":"core_commit_damage", "ws":2 }
+{ "T":[592, 863317520], "N":"core_repaint_req", "wo":1 }
+{ "T":[592, 866739240], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[592, 866642000] }
+{ "T":[592, 875941700], "N":"core_repaint_begin", "wo":1 }
+{ "T":[592, 876004940], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[592, 877451820], "N":"core_repaint_posted", "wo":1 }
+{ "T":[592, 880414720], "N":"core_commit_damage", "ws":2 }
+{ "T":[592, 880520200], "N":"core_repaint_req", "wo":1 }
+{ "T":[592, 883401180], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[592, 883309000] }
+{ "T":[592, 892560700], "N":"core_repaint_begin", "wo":1 }
+{ "T":[592, 892619600], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[592, 894038380], "N":"core_repaint_posted", "wo":1 }
+{ "T":[592, 896256820], "N":"core_commit_damage", "ws":2 }
+{ "T":[592, 896348320], "N":"core_repaint_req", "wo":1 }
+{ "T":[592, 900129560], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[592, 899976000] }
+{ "T":[592, 909323640], "N":"core_repaint_begin", "wo":1 }
+{ "T":[592, 909379900], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[592, 910910040], "N":"core_repaint_posted", "wo":1 }
+{ "T":[592, 913897060], "N":"core_commit_damage", "ws":2 }
+{ "T":[592, 913978840], "N":"core_repaint_req", "wo":1 }
+{ "T":[592, 916751300], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[592, 916642000] }
+{ "T":[592, 925914100], "N":"core_repaint_begin", "wo":1 }
+{ "T":[592, 925971060], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[592, 927391760], "N":"core_repaint_posted", "wo":1 }
+{ "T":[592, 930648940], "N":"core_commit_damage", "ws":2 }
+{ "T":[592, 930739980], "N":"core_repaint_req", "wo":1 }
+{ "T":[592, 933400200], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[592, 933309000] }
+{ "T":[592, 942553860], "N":"core_repaint_begin", "wo":1 }
+{ "T":[592, 942628000], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[592, 944029680], "N":"core_repaint_posted", "wo":1 }
+{ "T":[592, 947661180], "N":"core_commit_damage", "ws":2 }
+{ "T":[592, 947757340], "N":"core_repaint_req", "wo":1 }
+{ "T":[592, 950085480], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[592, 949976000] }
+{ "T":[592, 959253860], "N":"core_repaint_begin", "wo":1 }
+{ "T":[592, 959308560], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[592, 960742240], "N":"core_repaint_posted", "wo":1 }
+{ "T":[592, 964308020], "N":"core_commit_damage", "ws":2 }
+{ "T":[592, 964402460], "N":"core_repaint_req", "wo":1 }
+{ "T":[592, 966708480], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[592, 966642000] }
+{ "T":[592, 975863940], "N":"core_repaint_begin", "wo":1 }
+{ "T":[592, 975936980], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[592, 977337780], "N":"core_repaint_posted", "wo":1 }
+{ "T":[592, 981388460], "N":"core_commit_damage", "ws":2 }
+{ "T":[592, 981486280], "N":"core_repaint_req", "wo":1 }
+{ "T":[592, 983442440], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[592, 983309000] }
+{ "T":[592, 992597960], "N":"core_repaint_begin", "wo":1 }
+{ "T":[592, 992652620], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[592, 994075420], "N":"core_repaint_posted", "wo":1 }
+{ "T":[592, 997067300], "N":"core_commit_damage", "ws":2 }
+{ "T":[592, 997186200], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 95060], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[592, 999976000] }
+{ "T":[593, 9282720], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 9352060], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 10875320], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 13611660], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 13710800], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 16743940], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 16642000] }
+{ "T":[593, 25953020], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 26026860], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 27489540], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 30305100], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 30395380], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 33404800], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 33309000] }
+{ "T":[593, 42570480], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 42633060], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 44072540], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 46793880], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 46875620], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 50181340], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 49976000] }
+{ "T":[593, 59431860], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 59529180], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 61107200], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 63903700], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 63995000], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 66765280], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 66642000] }
+{ "T":[593, 76028620], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 76118620], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 77746340], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 81473640], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 81591020], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 83441160], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 83309000] }
+{ "T":[593, 92736180], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 92839020], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 94360900], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 96920920], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 97023880], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 100114800], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 99976000] }
+{ "T":[593, 109337960], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 109413600], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 110981720], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 113227680], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 113345480], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 116754380], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 116642000] }
+{ "T":[593, 126028660], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 126122960], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 127733780], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 130079920], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 130190080], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 133416420], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 133309000] }
+{ "T":[593, 142662780], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 142748280], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 144248700], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 146902500], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 147003820], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 150194660], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 149976000] }
+{ "T":[593, 159429700], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 159511840], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 161072320], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 163334560], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 163457600], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 166743820], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 166642000] }
+{ "T":[593, 176026280], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 176152500], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 177669240], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 181076560], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 181194340], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 183415540], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 183309000] }
+{ "T":[593, 192627340], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 192707020], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 194234200], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 196462900], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 196572900], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 200120620], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 199976000] }
+{ "T":[593, 209338840], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 209411060], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 210967140], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 213249620], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 213372260], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 216782240], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 216642000] }
+{ "T":[593, 226071540], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 226168520], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 227669000], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 230257540], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 230366400], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 233419540], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 233309000] }
+{ "T":[593, 242664760], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 242752560], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 244201360], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 246836700], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 246940180], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 250201520], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 249976000] }
+{ "T":[593, 259462740], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 259556320], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 261098460], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 263735260], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 263842880], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 266770760], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 266642000] }
+{ "T":[593, 276038820], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 276126600], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 277616620], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 281400000], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 281545780], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 283410800], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 283309000] }
+{ "T":[593, 292598180], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 292661640], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 294122740], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 297130200], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 297238540], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 300367620], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 299976000] }
+{ "T":[593, 309576240], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 309639560], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 311167100], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 314290540], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 314414780], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 316747380], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 316642000] }
+{ "T":[593, 325956600], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 326039300], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 327598760], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 330667040], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 330895820], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 333406980], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 333309000] }
+{ "T":[593, 342604340], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 342683720], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 344166880], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 347087740], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 347198660], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 350165000], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 349976000] }
+{ "T":[593, 359382060], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 359454840], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 361024220], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 363542840], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 363654840], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 366736860], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 366642000] }
+{ "T":[593, 375944560], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 376015360], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 377507020], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 380719120], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 380839340], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 383406840], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 383309000] }
+{ "T":[593, 392559900], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 392614980], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 394023400], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 396258840], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 396345940], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 400103660], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 399976000] }
+{ "T":[593, 409282840], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 409338160], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 410780160], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 413026620], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 413113980], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 416732660], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 416642000] }
+{ "T":[593, 425887700], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 425940880], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 427346300], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 429583800], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 429665360], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 433405740], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 433309000] }
+{ "T":[593, 442584240], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 442662360], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 444108780], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 446765100], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 446845200], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 450079200], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 449976000] }
+{ "T":[593, 459234260], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 459287320], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 460722740], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 463016160], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 463102820], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 466741620], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 466642000] }
+{ "T":[593, 475920300], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 475988360], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 477437520], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 480716260], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 480822100], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 483404560], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 483309000] }
+{ "T":[593, 492560520], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 492614020], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 494036820], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 496852720], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 496939520], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 500103960], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 499976000] }
+{ "T":[593, 509264080], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 509317780], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 510767200], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 513770340], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 513853180], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 516733300], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 516642000] }
+{ "T":[593, 525956380], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 526050920], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 527508820], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 530704420], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 530796420], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 533411540], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 533309000] }
+{ "T":[593, 542583180], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 542638740], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 544105420], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 547434820], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 547517500], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 550188160], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 549976000] }
+{ "T":[593, 559432880], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 559542800], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 561171060], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 564397940], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 564502120], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 566757580], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 566642000] }
+{ "T":[593, 576020920], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 576113300], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 577723800], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 581682820], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 581800280], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 583453360], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 583309000] }
+{ "T":[593, 592742760], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 592846720], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 594651700], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 597074080], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 597185800], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 600088500], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 599976000] }
+{ "T":[593, 609331300], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 609418420], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 611174820], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 613581620], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 613697140], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 616751860], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 616642000] }
+{ "T":[593, 626019520], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 626118220], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 627650360], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 630152880], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 630267420], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 633417380], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 633309000] }
+{ "T":[593, 642748960], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 642836600], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 644316880], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 647248580], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 647362620], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 650083500], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 649976000] }
+{ "T":[593, 659330300], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 659419340], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 660968220], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 663599100], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 663710940], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 666743660], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 666642000] }
+{ "T":[593, 675975560], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 676062300], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 677566580], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 681164380], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 681282940], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 683417020], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 683309000] }
+{ "T":[593, 692646160], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 692729660], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 694241060], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 696729700], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 696842560], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 700114640], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 699976000] }
+{ "T":[593, 709395200], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 709507280], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 711294400], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 713839620], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 713952940], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 716757540], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 716642000] }
+{ "T":[593, 726021920], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 726118180], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 727883400], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 730281780], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 730399000], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 733417560], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 733309000] }
+{ "T":[593, 742635380], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 742720560], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 744556660], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 747864760], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 747968020], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 750094400], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 749976000] }
+{ "T":[593, 759333600], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 759432900], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 761080680], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 764117940], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 764227240], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 766750900], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 766642000] }
+{ "T":[593, 775987520], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 776073040], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 777552380], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 781058300], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 781290480], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 783403420], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 783309000] }
+{ "T":[593, 792575240], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 792635220], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 794075140], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 796215820], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 796312460], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 800098060], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 799976000] }
+{ "T":[593, 809289180], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 809358780], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 810889400], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 813679100], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 813807160], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 816738840], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 816642000] }
+{ "T":[593, 825898420], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 825979340], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 827391260], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 830256780], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 830362340], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 833415600], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 833309000] }
+{ "T":[593, 842630440], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 842715820], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 844166540], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 847055000], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 847163480], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 850068040], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 849976000] }
+{ "T":[593, 859278560], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 859335120], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 860972140], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 863419160], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 863520320], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 866741820], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 866642000] }
+{ "T":[593, 875940460], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 876001100], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 877468080], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 881031320], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 881254060], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 883405340], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 883309000] }
+{ "T":[593, 892565940], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 892622400], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 894054020], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 897322340], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 897418260], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 900085760], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 899976000] }
+{ "T":[593, 909282900], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 909336780], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 910845920], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 912949240], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 913047620], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 916740820], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 916642000] }
+{ "T":[593, 925930040], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 925998600], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 927435020], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 930299460], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 930403700], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 933407860], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 933309000] }
+{ "T":[593, 942580440], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 942649220], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 944065020], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 947211420], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 947317020], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 950094600], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 949976000] }
+{ "T":[593, 959271720], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 959368940], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 960853480], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 963992500], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 964088440], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 966740960], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 966642000] }
+{ "T":[593, 975908140], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 975966940], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 977377120], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 979680280], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 979781500], "N":"core_repaint_req", "wo":1 }
+{ "T":[593, 983422720], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 983309000] }
+{ "T":[593, 992647560], "N":"core_repaint_begin", "wo":1 }
+{ "T":[593, 992709120], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[593, 994428480], "N":"core_repaint_posted", "wo":1 }
+{ "T":[593, 997654960], "N":"core_commit_damage", "ws":2 }
+{ "T":[593, 997770220], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 83760], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[593, 999976000] }
+{ "T":[594, 9310700], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 9407840], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 11908320], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 14606920], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 14721080], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 16750700], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 16642000] }
+{ "T":[594, 26017520], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 26112040], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 27604960], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 30232420], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 30343400], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 33413200], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 33309000] }
+{ "T":[594, 42636280], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 42720700], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 44305620], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 48081200], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 48193680], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 50063980], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 49976000] }
+{ "T":[594, 59268600], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 59353120], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 61021280], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 63445480], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 64126620], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 66757260], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 66642000] }
+{ "T":[594, 76541220], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 76639600], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 78359040], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 82034180], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 82164940], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 84449860], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 83309000] }
+{ "T":[594, 92744160], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 92842240], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 94590580], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 96979740], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 97091060], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 100088040], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 99976000] }
+{ "T":[594, 109359080], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 109457380], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 111047460], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 113494800], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 113607000], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 116753260], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 116642000] }
+{ "T":[594, 126019140], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 126114920], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 127652840], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 130152120], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 130266040], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 133418600], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 133309000] }
+{ "T":[594, 142686020], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 142786340], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 144284820], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 147197060], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 147311740], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 150115040], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 149976000] }
+{ "T":[594, 159370060], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 159457520], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 161008640], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 163495280], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 163607280], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 166753520], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 166642000] }
+{ "T":[594, 176019520], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 176120800], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 177651780], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 180217200], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 180334240], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 183427200], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 183309000] }
+{ "T":[594, 192694280], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 192784040], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 194423280], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 197678920], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 197830960], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 200090200], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 199976000] }
+{ "T":[594, 209317540], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 209402500], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 211044840], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 214379700], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 214528400], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 216769040], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 216642000] }
+{ "T":[594, 226054360], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 226153380], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 227902180], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 231151500], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 231287360], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 233490360], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 233309000] }
+{ "T":[594, 242715500], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 242806140], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 244551120], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 247886180], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 248134940], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 250239360], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 249976000] }
+{ "T":[594, 259535800], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 259633480], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 261765100], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 264625400], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 265264480], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 266742620], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 266642000] }
+{ "T":[594, 275922660], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 275985860], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 277458440], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 281300320], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 281599080], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 283406220], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 283309000] }
+{ "T":[594, 292594480], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 292659220], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 294135740], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 297943260], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 298060320], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 300062620], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 299976000] }
+{ "T":[594, 309239360], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 309295940], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 310718920], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 313593260], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 313699140], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 316736920], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 316642000] }
+{ "T":[594, 325934560], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 326013880], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 327439900], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 330380100], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 331124500], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 333463460], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 333309000] }
+{ "T":[594, 342624200], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 342681380], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 344171640], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 346733860], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 346837380], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 350075320], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 349976000] }
+{ "T":[594, 359285520], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 359359760], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 361033880], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 363398880], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 363501640], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 366735660], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 366642000] }
+{ "T":[594, 375934120], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 375998240], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 377424560], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 379874580], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 380549000], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 383409080], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 383309000] }
+{ "T":[594, 392576620], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 392635620], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 394142460], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 397498200], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 397601880], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 400068360], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 399976000] }
+{ "T":[594, 409245560], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 409303220], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 410806220], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 413021360], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 413120500], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 416740880], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 416642000] }
+{ "T":[594, 425923580], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 425984640], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 427439120], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 429959220], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 430600720], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 433405220], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 433309000] }
+{ "T":[594, 442580080], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 442654020], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 444145380], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 447023480], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 447674600], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 450062080], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 449976000] }
+{ "T":[594, 459224400], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 459279020], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 460752920], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 463565500], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 463673980], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 466737620], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 466642000] }
+{ "T":[594, 475927420], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 476000060], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 477448140], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 480214020], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 480337100], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 483406900], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 483309000] }
+{ "T":[594, 492608640], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 492670900], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 494095540], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 497696640], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 497810460], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 500054980], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 499976000] }
+{ "T":[594, 509244060], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 509314380], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 510759760], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 513543560], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 513649720], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 516733860], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 516642000] }
+{ "T":[594, 525932460], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 526002320], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 527451180], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 530287540], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 530399240], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 533406720], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 533309000] }
+{ "T":[594, 542654260], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 542743160], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 544193480], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 546917460], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 547039880], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 550081620], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 549976000] }
+{ "T":[594, 559351240], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 559461140], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 561070580], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 564303120], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 564430540], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 566764540], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 566642000] }
+{ "T":[594, 579458200], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 579558100], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 582011820], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 583846840], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 583309000] }
+{ "T":[594, 585720260], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 585841160], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 593127060], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 593216560], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 594718020], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 597592600], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 597705040], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 600117420], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 599976000] }
+{ "T":[594, 609359600], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 609449620], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 610945720], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 613812460], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 613923440], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 616737240], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 616642000] }
+{ "T":[594, 625968520], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 626063860], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 628078920], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 630975340], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 631088400], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 633805040], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 633309000] }
+{ "T":[594, 643045400], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 643126540], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 644633380], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 647499900], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 647612000], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 650101180], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 649976000] }
+{ "T":[594, 659352080], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 659443800], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 660969860], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 663430060], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 663545600], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 666748320], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 666642000] }
+{ "T":[594, 675983440], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 676064780], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 677605620], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 680119500], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 680231540], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 683422020], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 683309000] }
+{ "T":[594, 692695520], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 692789200], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 694274760], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 697602700], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 697721220], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 700206820], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 699976000] }
+{ "T":[594, 709418020], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 709488100], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 711034180], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 714455360], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 714580660], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 716758260], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 716642000] }
+{ "T":[594, 726028320], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 726122080], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 727647140], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 731347940], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 731461160], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 733409020], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 733309000] }
+{ "T":[594, 742637400], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 742698420], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 744161180], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 747284360], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 747935280], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 750229400], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 749976000] }
+{ "T":[594, 759454840], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 759535540], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 761335040], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 766219220], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 766334460], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 766749660], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 766642000] }
+{ "T":[594, 775971180], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 776060160], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 777779520], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 780678820], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 780791360], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 783403900], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 783309000] }
+{ "T":[594, 792590640], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 792648800], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 794100380], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 797944300], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 798055800], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 800249960], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 799976000] }
+{ "T":[594, 809507300], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 809572220], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 811139400], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 813992780], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 814105800], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 816734360], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 816642000] }
+{ "T":[594, 825905120], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 825973960], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 827393220], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 829769900], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 829893620], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 833411480], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 833309000] }
+{ "T":[594, 842616220], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 842692980], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 844244960], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 847161780], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 847271860], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 850107680], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 849976000] }
+{ "T":[594, 859300260], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 859362940], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 860836180], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 863309960], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 863422000], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 866737840], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 866642000] }
+{ "T":[594, 875958320], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 876032260], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 877479540], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 879972520], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 880288500], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 883406180], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 883309000] }
+{ "T":[594, 892588660], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 892654020], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 894176000], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 897437860], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 897552380], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 900101500], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 899976000] }
+{ "T":[594, 909309860], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 909375600], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 910967600], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 913472240], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 913580720], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 916737760], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 916642000] }
+{ "T":[594, 925933360], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 925999440], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 927436360], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 929780840], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 929887500], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 933412560], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 933309000] }
+{ "T":[594, 942622980], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 942706480], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 944292020], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 947041200], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 947668900], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 950107240], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 949976000] }
+{ "T":[594, 959281920], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 959342020], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 960862860], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 964426080], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 964555480], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 966740660], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 966642000] }
+{ "T":[594, 975930900], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 976001960], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 977527500], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 982345580], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 982461800], "N":"core_repaint_req", "wo":1 }
+{ "T":[594, 983409840], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 983309000] }
+{ "T":[594, 992635640], "N":"core_repaint_begin", "wo":1 }
+{ "T":[594, 992714280], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[594, 994350640], "N":"core_repaint_posted", "wo":1 }
+{ "T":[594, 997332700], "N":"core_commit_damage", "ws":2 }
+{ "T":[594, 997445220], "N":"core_repaint_req", "wo":1 }
+{ "T":[595, 220980], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[594, 999976000] }
+{ "T":[595, 9412900], "N":"core_repaint_begin", "wo":1 }
+{ "T":[595, 9481960], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[595, 11068340], "N":"core_repaint_posted", "wo":1 }
+{ "T":[595, 13485040], "N":"core_commit_damage", "ws":2 }
+{ "T":[595, 14216940], "N":"core_repaint_req", "wo":1 }
+{ "T":[595, 17235180], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[595, 16642000] }
+{ "T":[595, 25816880], "N":"core_repaint_begin", "wo":1 }
+{ "T":[595, 25917280], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[595, 27603980], "N":"core_repaint_posted", "wo":1 }
+{ "T":[595, 31609420], "N":"core_commit_damage", "ws":2 }
+{ "T":[595, 31730520], "N":"core_repaint_req", "wo":1 }
+{ "T":[595, 33434440], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[595, 33309000] }
+{ "T":[595, 42690600], "N":"core_repaint_begin", "wo":1 }
+{ "T":[595, 42776920], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[595, 44393700], "N":"core_repaint_posted", "wo":1 }
+{ "T":[595, 47902000], "N":"core_commit_damage", "ws":2 }
+{ "T":[595, 48009780], "N":"core_repaint_req", "wo":1 }
+{ "T":[595, 50083140], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[595, 49976000] }
+{ "T":[595, 59327020], "N":"core_repaint_begin", "wo":1 }
+{ "T":[595, 59409300], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[595, 61223480], "N":"core_repaint_posted", "wo":1 }
+{ "T":[595, 66233800], "N":"core_commit_damage", "ws":2 }
+{ "T":[595, 66379580], "N":"core_repaint_req", "wo":1 }
+{ "T":[595, 66760180], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[595, 66642000] }
+{ "T":[595, 76033440], "N":"core_repaint_begin", "wo":1 }
+{ "T":[595, 76135640], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[595, 77781680], "N":"core_repaint_posted", "wo":1 }
+{ "T":[595, 81888840], "N":"core_commit_damage", "ws":2 }
+{ "T":[595, 82006900], "N":"core_repaint_req", "wo":1 }
+{ "T":[595, 83432000], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[595, 83309000] }
+{ "T":[595, 94456420], "N":"core_repaint_begin", "wo":1 }
+{ "T":[595, 94582660], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[595, 96472000], "N":"core_repaint_posted", "wo":1 }
+{ "T":[595, 102244040], "N":"core_commit_damage", "ws":2 }
+{ "T":[595, 102383000], "N":"core_repaint_req", "wo":1 }
+{ "T":[595, 102472680], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[595, 99976000] }
+{ "T":[595, 109746140], "N":"core_repaint_begin", "wo":1 }
+{ "T":[595, 109854380], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[595, 111677540], "N":"core_repaint_posted", "wo":1 }
+{ "T":[595, 117095720], "N":"core_commit_damage", "ws":2 }
+{ "T":[595, 117315920], "N":"core_repaint_req", "wo":1 }
+{ "T":[595, 117416180], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[595, 116642000] }
+{ "T":[595, 125650200], "N":"core_repaint_begin", "wo":1 }
+{ "T":[595, 125738360], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[595, 127403480], "N":"core_repaint_posted", "wo":1 }
+{ "T":[595, 133396780], "N":"core_commit_damage", "ws":2 }
+{ "T":[595, 134150480], "N":"core_repaint_req", "wo":1 }
+{ "T":[595, 134221340], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[595, 133309000] }
+{ "T":[595, 142433200], "N":"core_repaint_begin", "wo":1 }
+{ "T":[595, 142522280], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[595, 144157900], "N":"core_repaint_posted", "wo":1 }
+{ "T":[595, 149427340], "N":"core_commit_damage", "ws":2 }
+{ "T":[595, 150116140], "N":"core_repaint_req", "wo":1 }
+{ "T":[595, 150209120], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[595, 149976000] }
+{ "T":[595, 159411020], "N":"core_repaint_begin", "wo":1 }
+{ "T":[595, 159498580], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[595, 161318780], "N":"core_repaint_posted", "wo":1 }
+{ "T":[595, 164653220], "N":"core_commit_damage", "ws":2 }
+{ "T":[595, 164765120], "N":"core_repaint_req", "wo":1 }
+{ "T":[595, 166740880], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[595, 166642000] }
+{ "T":[595, 175956220], "N":"core_repaint_begin", "wo":1 }
+{ "T":[595, 176058060], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[595, 177743040], "N":"core_repaint_posted", "wo":1 }
+{ "T":[595, 180849960], "N":"core_commit_damage", "ws":2 }
+{ "T":[595, 180961260], "N":"core_repaint_req", "wo":1 }
+{ "T":[595, 183581440], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[595, 183309000] }
+{ "T":[595, 192853360], "N":"core_repaint_begin", "wo":1 }
+{ "T":[595, 192942660], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[595, 194665120], "N":"core_repaint_posted", "wo":1 }
+{ "T":[595, 200631760], "N":"core_commit_damage", "ws":2 }
+{ "T":[595, 200753680], "N":"core_repaint_req", "wo":1 }
+{ "T":[595, 200811200], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[595, 199976000] }
+{ "T":[595, 208995740], "N":"core_repaint_begin", "wo":1 }
+{ "T":[595, 209071080], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[595, 210649520], "N":"core_repaint_posted", "wo":1 }
+{ "T":[595, 213737400], "N":"core_commit_damage", "ws":2 }
+{ "T":[595, 213830320], "N":"core_repaint_req", "wo":1 }
+{ "T":[595, 216759340], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[595, 216642000] }
+{ "T":[595, 226003060], "N":"core_repaint_begin", "wo":1 }
+{ "T":[595, 226129400], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[595, 227715800], "N":"core_repaint_posted", "wo":1 }
+{ "T":[595, 231176260], "N":"core_commit_damage", "ws":2 }
+{ "T":[595, 231323280], "N":"core_repaint_req", "wo":1 }
+{ "T":[595, 233980020], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[595, 233309000] }
+{ "T":[595, 242280060], "N":"core_repaint_begin", "wo":1 }
+{ "T":[595, 242378320], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[595, 243918360], "N":"core_repaint_posted", "wo":1 }
+{ "T":[595, 246739860], "N":"core_commit_damage", "ws":2 }
+{ "T":[595, 246849520], "N":"core_repaint_req", "wo":1 }
+{ "T":[595, 250114380], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[595, 249976000] }
+{ "T":[595, 259331560], "N":"core_repaint_begin", "wo":1 }
+{ "T":[595, 259768960], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[595, 261452040], "N":"core_repaint_posted", "wo":1 }
+{ "T":[595, 264662980], "N":"core_commit_damage", "ws":2 }
+{ "T":[595, 264790680], "N":"core_repaint_req", "wo":1 }
+{ "T":[595, 266746920], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[595, 266642000] }
+{ "T":[595, 276029740], "N":"core_repaint_begin", "wo":1 }
+{ "T":[595, 276128440], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[595, 277702700], "N":"core_repaint_posted", "wo":1 }
+{ "T":[595, 281130600], "N":"core_commit_damage", "ws":2 }
+{ "T":[595, 281787300], "N":"core_repaint_req", "wo":1 }
+{ "T":[595, 283421000], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[595, 283309000] }
+{ "T":[595, 292663700], "N":"core_repaint_begin", "wo":1 }
+{ "T":[595, 292760920], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[595, 294296700], "N":"core_repaint_posted", "wo":1 }
+{ "T":[595, 298908780], "N":"core_commit_damage", "ws":2 }
+{ "T":[595, 299027480], "N":"core_repaint_req", "wo":1 }
+{ "T":[595, 300165440], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[595, 299976000] }
+{ "T":[595, 309328980], "N":"core_repaint_begin", "wo":1 }
+{ "T":[595, 309385300], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[595, 310906220], "N":"core_repaint_posted", "wo":1 }
+{ "T":[595, 313726000], "N":"core_commit_damage", "ws":2 }
+{ "T":[595, 313830540], "N":"core_repaint_req", "wo":1 }
+{ "T":[595, 316737020], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[595, 316642000] }
+{ "T":[595, 325919020], "N":"core_repaint_begin", "wo":1 }
+{ "T":[595, 325997820], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[595, 327514700], "N":"core_repaint_posted", "wo":1 }
+{ "T":[595, 329706980], "N":"core_commit_damage", "ws":2 }
+{ "T":[595, 330458020], "N":"core_repaint_req", "wo":1 }
+{ "T":[595, 333406180], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[595, 333309000] }
+{ "T":[595, 342601380], "N":"core_repaint_begin", "wo":1 }
+{ "T":[595, 342675940], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[595, 344260760], "N":"core_repaint_posted", "wo":1 }
+{ "T":[595, 348042500], "N":"core_commit_damage", "ws":2 }
+{ "T":[595, 348149520], "N":"core_repaint_req", "wo":1 }
+{ "T":[595, 350076760], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[595, 349976000] }
+{ "T":[595, 359299420], "N":"core_repaint_begin", "wo":1 }
+{ "T":[595, 359370180], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[595, 361314160], "N":"core_repaint_posted", "wo":1 }
+{ "T":[595, 364371160], "N":"core_commit_damage", "ws":2 }
+{ "T":[595, 364483440], "N":"core_repaint_req", "wo":1 }
+{ "T":[595, 366736820], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[595, 366642000] }
+{ "T":[595, 376019720], "N":"core_repaint_begin", "wo":1 }
+{ "T":[595, 376093900], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[595, 377577600], "N":"core_repaint_posted", "wo":1 }
+{ "T":[595, 380640880], "N":"core_commit_damage", "ws":2 }
+{ "T":[595, 380763700], "N":"core_repaint_req", "wo":1 }
+{ "T":[595, 383407040], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[595, 383309000] }
+{ "T":[595, 392607540], "N":"core_repaint_begin", "wo":1 }
+{ "T":[595, 392685880], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[595, 394237380], "N":"core_repaint_posted", "wo":1 }
+{ "T":[595, 398488100], "N":"core_commit_damage", "ws":2 }
+{ "T":[595, 398601000], "N":"core_repaint_req", "wo":1 }
+{ "T":[595, 400074640], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[595, 399976000] }
+{ "T":[595, 409274480], "N":"core_repaint_begin", "wo":1 }
+{ "T":[595, 409345660], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[595, 410924220], "N":"core_repaint_posted", "wo":1 }
+{ "T":[595, 414596300], "N":"core_commit_damage", "ws":2 }
+{ "T":[595, 414701720], "N":"core_repaint_req", "wo":1 }
+{ "T":[595, 416732600], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[595, 416642000] }
+{ "T":[595, 425906860], "N":"core_repaint_begin", "wo":1 }
+{ "T":[595, 425966380], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[595, 427475400], "N":"core_repaint_posted", "wo":1 }
+{ "T":[595, 430361760], "N":"core_commit_damage", "ws":2 }
+{ "T":[595, 431110360], "N":"core_repaint_req", "wo":1 }
+{ "T":[595, 433402940], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[595, 433309000] }
+{ "T":[595, 442579280], "N":"core_repaint_begin", "wo":1 }
+{ "T":[595, 442655520], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[595, 444201280], "N":"core_repaint_posted", "wo":1 }
+{ "T":[595, 446782520], "N":"core_commit_damage", "ws":2 }
+{ "T":[595, 446880640], "N":"core_repaint_req", "wo":1 }
+{ "T":[595, 450175280], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[595, 449976000] }
+{ "T":[595, 459349980], "N":"core_repaint_begin", "wo":1 }
+{ "T":[595, 459406740], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[595, 461085960], "N":"core_repaint_posted", "wo":1 }
+{ "T":[595, 464161580], "N":"core_commit_damage", "ws":2 }
+{ "T":[595, 464258180], "N":"core_repaint_req", "wo":1 }
+{ "T":[595, 466740480], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[595, 466642000] }
+{ "T":[595, 475907940], "N":"core_repaint_begin", "wo":1 }
+{ "T":[595, 475970740], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[595, 477443140], "N":"core_repaint_posted", "wo":1 }
+{ "T":[595, 480580880], "N":"core_commit_damage", "ws":2 }
+{ "T":[595, 480684740], "N":"core_repaint_req", "wo":1 }
+{ "T":[595, 483459880], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[595, 483309000] }
+{ "T":[595, 492659220], "N":"core_repaint_begin", "wo":1 }
+{ "T":[595, 492721580], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[595, 494219540], "N":"core_repaint_posted", "wo":1 }
+{ "T":[595, 497532460], "N":"core_commit_damage", "ws":2 }
+{ "T":[595, 497650100], "N":"core_repaint_req", "wo":1 }
+{ "T":[595, 500068000], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[595, 499976000] }
+{ "T":[595, 509233560], "N":"core_repaint_begin", "wo":1 }
+{ "T":[595, 509289240], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[595, 510889280], "N":"core_repaint_posted", "wo":1 }
+{ "T":[595, 514042900], "N":"core_commit_damage", "ws":2 }
+{ "T":[595, 514154640], "N":"core_repaint_req", "wo":1 }
+{ "T":[595, 516736580], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[595, 516642000] }
+{ "T":[595, 525969400], "N":"core_repaint_begin", "wo":1 }
+{ "T":[595, 526055440], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[595, 527592300], "N":"core_repaint_posted", "wo":1 }
+{ "T":[595, 531229360], "N":"core_commit_damage", "ws":2 }
+{ "T":[595, 531377100], "N":"core_repaint_req", "wo":1 }
+{ "T":[595, 533409080], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[595, 533309000] }
+{ "T":[595, 542559260], "N":"core_repaint_begin", "wo":1 }
+{ "T":[595, 542611980], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[595, 544613920], "N":"core_repaint_posted", "wo":1 }
+{ "T":[595, 547609760], "N":"core_commit_damage", "ws":2 }
+{ "T":[595, 548282600], "N":"core_repaint_req", "wo":1 }
+{ "T":[595, 550097840], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[595, 549976000] }
+{ "T":[595, 559359160], "N":"core_repaint_begin", "wo":1 }
+{ "T":[595, 559472340], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[595, 561775460], "N":"core_repaint_posted", "wo":1 }
+{ "T":[595, 564907980], "N":"core_commit_damage", "ws":2 }
+{ "T":[595, 565065700], "N":"core_repaint_req", "wo":1 }
+{ "T":[595, 566797220], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[595, 566642000] }
+{ "T":[595, 576164740], "N":"core_repaint_begin", "wo":1 }
+{ "T":[595, 576259240], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[595, 577875200], "N":"core_repaint_posted", "wo":1 }
+{ "T":[595, 580983180], "N":"core_commit_damage", "ws":2 }
+{ "T":[595, 581105440], "N":"core_repaint_req", "wo":1 }
+{ "T":[595, 583771700], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[595, 583309000] }
+{ "T":[595, 593066580], "N":"core_repaint_begin", "wo":1 }
+{ "T":[595, 593165240], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[595, 594747120], "N":"core_repaint_posted", "wo":1 }
+{ "T":[595, 598537540], "N":"core_commit_damage", "ws":2 }
+{ "T":[595, 598656380], "N":"core_repaint_req", "wo":1 }
+{ "T":[595, 600173880], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[595, 599976000] }
+{ "T":[595, 609409980], "N":"core_repaint_begin", "wo":1 }
+{ "T":[595, 609502460], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[595, 611094940], "N":"core_repaint_posted", "wo":1 }
+{ "T":[595, 614191320], "N":"core_commit_damage", "ws":2 }
+{ "T":[595, 614304260], "N":"core_repaint_req", "wo":1 }
+{ "T":[595, 616749040], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[595, 616642000] }
+{ "T":[595, 625997360], "N":"core_repaint_begin", "wo":1 }
+{ "T":[595, 626084300], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[595, 627599540], "N":"core_repaint_posted", "wo":1 }
+{ "T":[595, 630755800], "N":"core_commit_damage", "ws":2 }
+{ "T":[595, 630888800], "N":"core_repaint_req", "wo":1 }
+{ "T":[595, 633414940], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[595, 633309000] }
+{ "T":[595, 642651520], "N":"core_repaint_begin", "wo":1 }
+{ "T":[595, 642747080], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[595, 644351460], "N":"core_repaint_posted", "wo":1 }
+{ "T":[595, 647312980], "N":"core_commit_damage", "ws":2 }
+{ "T":[595, 647425500], "N":"core_repaint_req", "wo":1 }
+{ "T":[595, 650162600], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[595, 649976000] }
+{ "T":[595, 659380280], "N":"core_repaint_begin", "wo":1 }
+{ "T":[595, 659457900], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[595, 661185060], "N":"core_repaint_posted", "wo":1 }
+{ "T":[595, 664083880], "N":"core_commit_damage", "ws":2 }
+{ "T":[595, 664190280], "N":"core_repaint_req", "wo":1 }
+{ "T":[595, 666744660], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[595, 666642000] }
+{ "T":[595, 676116620], "N":"core_repaint_begin", "wo":1 }
+{ "T":[595, 676222060], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[595, 677958400], "N":"core_repaint_posted", "wo":1 }
+{ "T":[595, 681038460], "N":"core_commit_damage", "ws":2 }
+{ "T":[595, 681146060], "N":"core_repaint_req", "wo":1 }
+{ "T":[595, 683414620], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[595, 683309000] }
+{ "T":[595, 692644280], "N":"core_repaint_begin", "wo":1 }
+{ "T":[595, 692732880], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[595, 694337900], "N":"core_repaint_posted", "wo":1 }
+{ "T":[595, 698522980], "N":"core_commit_damage", "ws":2 }
+{ "T":[595, 698643380], "N":"core_repaint_req", "wo":1 }
+{ "T":[595, 700109840], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[595, 699976000] }
+{ "T":[595, 709393920], "N":"core_repaint_begin", "wo":1 }
+{ "T":[595, 709504160], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[595, 711121340], "N":"core_repaint_posted", "wo":1 }
+{ "T":[595, 714133260], "N":"core_commit_damage", "ws":2 }
+{ "T":[595, 714263140], "N":"core_repaint_req", "wo":1 }
+{ "T":[595, 716746860], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[595, 716642000] }
+{ "T":[595, 726008760], "N":"core_repaint_begin", "wo":1 }
+{ "T":[595, 726098740], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[595, 727648780], "N":"core_repaint_posted", "wo":1 }
+{ "T":[595, 730891720], "N":"core_commit_damage", "ws":2 }
+{ "T":[595, 731004320], "N":"core_repaint_req", "wo":1 }
+{ "T":[595, 733409820], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[595, 733309000] }
+{ "T":[595, 742664900], "N":"core_repaint_begin", "wo":1 }
+{ "T":[595, 742790960], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[595, 744307320], "N":"core_repaint_posted", "wo":1 }
+{ "T":[595, 750139000], "N":"core_commit_damage", "ws":2 }
+{ "T":[595, 750250060], "N":"core_repaint_req", "wo":1 }
+{ "T":[595, 750357720], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[595, 749976000] }
+{ "T":[595, 759586520], "N":"core_repaint_begin", "wo":1 }
+{ "T":[595, 759683220], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[595, 761344660], "N":"core_repaint_posted", "wo":1 }
+{ "T":[595, 764491980], "N":"core_commit_damage", "ws":2 }
+{ "T":[595, 764593060], "N":"core_repaint_req", "wo":1 }
+{ "T":[595, 766733320], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[595, 766642000] }
+{ "T":[595, 775890940], "N":"core_repaint_begin", "wo":1 }
+{ "T":[595, 775949600], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[595, 777432980], "N":"core_repaint_posted", "wo":1 }
+{ "T":[595, 780622820], "N":"core_commit_damage", "ws":2 }
+{ "T":[595, 780720100], "N":"core_repaint_req", "wo":1 }
+{ "T":[595, 783403000], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[595, 783309000] }
+{ "T":[595, 792575680], "N":"core_repaint_begin", "wo":1 }
+{ "T":[595, 792654720], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[595, 794218680], "N":"core_repaint_posted", "wo":1 }
+{ "T":[595, 797969400], "N":"core_commit_damage", "ws":2 }
+{ "T":[595, 798070400], "N":"core_repaint_req", "wo":1 }
+{ "T":[595, 800093580], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[595, 799976000] }
+{ "T":[595, 809256220], "N":"core_repaint_begin", "wo":1 }
+{ "T":[595, 809313940], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[595, 810813160], "N":"core_repaint_posted", "wo":1 }
+{ "T":[595, 813715660], "N":"core_commit_damage", "ws":2 }
+{ "T":[595, 813815940], "N":"core_repaint_req", "wo":1 }
+{ "T":[595, 816740400], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[595, 816642000] }
+{ "T":[595, 825931820], "N":"core_repaint_begin", "wo":1 }
+{ "T":[595, 826009800], "N":"core_flush_damage", "ws":2, "wo":1 }
+{ "T":[595, 827517440], "N":"core_repaint_posted", "wo":1 }
+Terminated

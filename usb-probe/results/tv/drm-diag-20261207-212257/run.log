@@ -1,0 +1,63 @@
+### fakedrm test mode=diag Mon Dec  7 21:22:57 AEDT 2026
+up: chroot ls-hubd pid 8224
+--- weston.ini:
+[core]
+backend=drm-backend.so
+shell=webos-shell-starfish.so
+xwayland=false
+idle-time=0
+modules=starfish-multiview.so,starfish-magicnumber.so,starfish-floating-module.so,starfish-close-extension.so,webosseat.so,starfish-input.so,starfish-snapshot.so,starfish-keyfilters.so,webos-surface-group.so,webos-foreign.so,vkb-support.so,webosxinput.so,starfish-servicebridge.so,starfish-touch.so,starfish-system-ui.so,starfish_services.so,base_services.so,ui.so,starfish-extension.so,zoom.so,screenzoom.so
+gbm-format=abgr8888
+log-level=4
+override-output-from-env=true
+
+[keyboard]
+keymap_rules=evdev
+keymap_model=lgwebostv
+keymap_layout=us
+--- preload: /usr/lib/libfakedrm.so /usr/lib/libeglcompat.so /usr/lib/libw26c1shim.so /usr/lib/libnullsafe.so
+--- args: --backend=drm-backend.so --socket=wayland-0 -c/tmp/weston-drm.ini --tty=1 --log=/tmp/var/log/weston.log --debug
+surface-manager alive at 10s: yes
+total 0
+drwx------    2 root     root           100 Dec  7 21:23 .
+drwxrwxrwt    6 root     root           180 Dec  7 21:23 ..
+srw-rw----    1 root     root             0 Dec  7 21:23 wayland-0
+-rw-r-----    1 root     root             0 Dec  7 21:23 wayland-0.lock
+prw-------    1 root     root             0 Dec  7 21:23 wayland_debug
+globals: 29
+--- starting test app
+repaints in 3s: 90
+surface-manager alive at end: yes
+surface-manager rc=143
+--- fakedrm summary:
+fakedrm: udev drm enumeration -> fake card0
+fakedrm: udev fake card0 property ID_SEAT -> NULL
+fakedrm: active: 1920x1080@60, fake device /dev/dri/card0
+fakedrm: open(/dev/dri/card0) -> fake fd 21
+fakedrm: fstat64(fake fd 21) -> char 226:0
+fakedrm: GetResources
+fakedrm: GetCap(6) -> 1
+fakedrm: GetCap(cursor 8) -> EINVAL
+fakedrm: GetCap(cursor 9) -> EINVAL
+fakedrm: SetClientCap(2=1) -> ok
+fakedrm: GetCap(16) -> 0
+fakedrm: SetClientCap(5=1) -> refused
+fakedrm: SetClientCap(4=1) -> ok
+fakedrm: gbm_create_device(fd 21) -> fake 0x7f37c0
+fakedrm: eglGetDisplay(gbm device) -> Mali fbdev EGL_DEFAULT_DISPLAY
+fakedrm: GetResources
+fakedrm: ObjectGetProperties(31, 0xcccccccc) -> 0 props
+fakedrm: ObjectGetProperties(30, 0xeeeeeeee) -> 1 props
+fakedrm: GetConnector(33)
+fakedrm: ObjectGetProperties(33, 0xc0c0c0c0) -> 0 props
+fakedrm: gbm_surface_create 1920x1080 fmt AB24 flags 0x5 -> 0x91d4c8
+fakedrm: eglCreateWindowSurface(gbm surface) -> fbdev native window 0 -> 0x928798
+fakedrm: gbm_create_device(fd 21) -> fake 0x986920
+fakedrm: gbm_bo_create 90x125 fmt AR24 flags 0xa -> NULL (no standalone bos)
+fakedrm: gbm_bo_create 90x125 fmt AR24 flags 0xa -> NULL (no standalone bos)
+fakedrm: gbm_bo_create 90x125 fmt AR24 flags 0xa -> NULL (no standalone bos)
+fakedrm: SetCrtc crtc 31 fb 1000 connectors 1 mode 1920x1080
+--- flips: 330
+--- crash info:
+down: all unmounted
+### done
