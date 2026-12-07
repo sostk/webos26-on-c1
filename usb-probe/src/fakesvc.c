@@ -6,6 +6,9 @@
  *        writes cgroups and kills apps, which in the chroot would be the C1's own cgroups/processes.
  *   /usr/sbin/servicemanager -> com.webos.service.servicemanager: reports an app's prerequisite
  *        services as launched (the real one starts them through systemd, which the chroot can't use).
+ *   /usr/sbin/devicereset -> com.webos.service.devicereset: answers status queries ("not first boot after
+ *        in-stop"); every reset/initialize request is logged and ignored. Also installed over the real
+ *        binary inside the overlay, so a factory reset can never be triggered from the chroot.
  * Built against webOS 26's libluna-service2 + glib without headers (prototypes below).
  */
 #include <stdbool.h>
@@ -67,7 +70,7 @@ static bool get_power_on_reason(LSHandle *sh, LSMessage *m, void *c) {
 static bool ack(LSHandle *sh, LSMessage *m, void *c) { (void)c; logm(m); return reply(sh, m, ""); }
 static bool refuse_hw(LSHandle *sh, LSMessage *m, void *c) {
   (void)c; logm(m);
-  fprintf(stderr, "fakesvc: IGNORED hardware power request %s (fake service never acts)\n", LSMessageGetMethod(m));
+  fprintf(stderr, "fakesvc: IGNORED request %s (fake service never acts)\n", LSMessageGetMethod(m));
   return reply(sh, m, "");
 }
 
@@ -84,6 +87,16 @@ static LSMethod mem_methods[] = {
 
 static LSMethod sm_methods[] = {
   { "launchPrerequisiteServices", ack, 0 }, { "closePrerequisiteServices", ack, 0 },
+  { NULL, NULL, 0 },
+};
+
+static bool not_first_boot(LSHandle *sh, LSMessage *m, void *c) {
+  (void)c; logm(m); return reply(sh, m, "\"firstBootAfterInstop\":false,\"isFirstBootAfterInstop\":false");
+}
+static LSMethod dr_methods[] = {
+  { "getFirstBootAfterInstop", not_first_boot, 0 }, { "getStatus", ack, 0 },
+  { "reset", refuse_hw, 0 }, { "factoryReset", refuse_hw, 0 }, { "resetAll", refuse_hw, 0 },
+  { "initialize", refuse_hw, 0 }, { "instop", refuse_hw, 0 }, { "resetSettings", refuse_hw, 0 },
   { NULL, NULL, 0 },
 };
 
@@ -110,6 +123,7 @@ int main(int argc, char **argv) {
   const char *tv_cats[] = { "/", "/power", "/power2", NULL }, *mem_cats[] = { "/", NULL };
   const char **cats = tv_cats; LSMethod *tbl = methods;
   if (strstr(me, "servicemanager")) { svc = "com.webos.service.servicemanager"; state = "reporting prerequisite services as launched"; cats = mem_cats; tbl = sm_methods; }
+  if (strstr(me, "devicereset")) { svc = "com.webos.service.devicereset"; state = "answering queries, ignoring all reset requests"; cats = mem_cats; tbl = dr_methods; }
   if (strstr(me, "memchute")) { svc = "com.webos.memorymanager"; state = "approving all memory requests"; cats = mem_cats; tbl = mem_methods; }
   LSError e; LSErrorInit(&e);
   LSHandle *sh = NULL;

@@ -1,0 +1,84 @@
+[3422.097113260] [DEBUG] COMMAND : initctl emit --no-wait lsm-ready 
+[3422.097159960] [DEBUG] TOUCH : lsm-ready
+[3422.097164040] [DEBUG] Exec : /bin/touch /tmp/lsm-ready
+[3422.109356320] [INFO] NOTIFY : surface-manager
+[3422.120647880] [DEBUG] name(surface-manager) / pid(5802)
+[3422.125083660] [FATAL] Failed in sd_pid_notify
+[3422.125105440] [DEBUG] EXIT
+
+[3433.457226500] [DEBUG] COMMAND : initctl emit --no-wait nyxconfig-data-ready 
+[3433.457272220] [DEBUG] TOUCH : nyxconfig-data-ready
+[3433.457276280] [DEBUG] Exec : /bin/touch /tmp/nyxconfig-data-ready
+[3433.464528940] [DEBUG] EXIT
+
+[3433.560384180] [DEBUG] COMMAND : initctl emit --no-wait hwconfig-data-ready 
+[3433.560428520] [DEBUG] TOUCH : hwconfig-data-ready
+[3433.560432460] [DEBUG] Exec : /bin/touch /tmp/hwconfig-data-ready
+[3433.570430840] [DEBUG] EXIT
+
+[3433.719189100] [DEBUG] COMMAND : initctl emit --no-wait nyxconfig-data-ready 
+[3433.719214040] [DEBUG] TOUCH : nyxconfig-data-ready
+[3433.719217760] [DEBUG] Exec : /bin/touch /tmp/nyxconfig-data-ready
+[3433.739273280] [DEBUG] EXIT
+
+[3433.807665920] [DEBUG] COMMAND : initctl emit --no-wait hwconfig-data-ready 
+[3433.807690100] [DEBUG] TOUCH : hwconfig-data-ready
+[3433.807693840] [DEBUG] Exec : /bin/touch /tmp/hwconfig-data-ready
+[3433.828997180] [DEBUG] EXIT
+
+[3434.487152700] [DEBUG] COMMAND : initctl emit --no-wait nyxconfig-data-ready 
+[3434.487178120] [DEBUG] TOUCH : nyxconfig-data-ready
+[3434.487182040] [DEBUG] Exec : /bin/touch /tmp/nyxconfig-data-ready
+[3434.507666220] [DEBUG] EXIT
+
+[3434.564200580] [DEBUG] COMMAND : initctl emit --no-wait hwconfig-data-ready 
+[3434.564227620] [DEBUG] TOUCH : hwconfig-data-ready
+[3434.564231360] [DEBUG] Exec : /bin/touch /tmp/hwconfig-data-ready
+[3434.585220240] [DEBUG] EXIT
+
+[3552.195207700] [DEBUG] COMMAND : /sbin/initctl emit --no-wait datastore-init-start 
+[3552.195269640] [DEBUG] TOUCH : datastore-init-start
+[3552.195274220] [DEBUG] Exec : /bin/touch /tmp/datastore-init-start
+[3552.206555020] [INFO] NOBLOCK UNIT : webos-dis.target
+[3552.206590540] [DEBUG] Exec : systemctl start --no-block webos-dis.target
+[3552.257771000] [DEBUG] EXIT
+
+[3552.274939120] [DEBUG] COMMAND : /sbin/initctl emit --no-wait core-boot-done 
+[3552.275037160] [DEBUG] TOUCH : core-boot-done
+[3552.275041240] [DEBUG] Exec : /bin/touch /tmp/core-boot-done
+[3552.282196720] [INFO] NOBLOCK UNIT : webos-cbd.target
+[3552.282230840] [DEBUG] Exec : systemctl start --no-block webos-cbd.target
+[3552.301826840] [DEBUG] EXIT
+
+[3552.313334280] [DEBUG] COMMAND : /sbin/initctl emit --no-wait init-boot-done 
+[3552.313379620] [DEBUG] TOUCH : init-boot-done
+[3552.313383160] [DEBUG] Exec : /bin/touch /tmp/init-boot-done
+[3552.322337100] [INFO] NOBLOCK UNIT : webos-ibd.target
+[3552.322370860] [DEBUG] Exec : systemctl start --no-block webos-ibd.target
+[3552.338492460] [DEBUG] EXIT
+
+[3552.353349560] [DEBUG] COMMAND : /sbin/initctl start bootd-mode BOOTMODE=firstuse --no-wait 
+[3552.353395600] [DEBUG] TOUCH : firstuse
+[3552.353399460] [DEBUG] Exec : /bin/touch /tmp/firstuse
+[3552.360344180] [INFO] NOBLOCK UNIT : bootmode-firstuse.service
+[3552.360379440] [DEBUG] Exec : systemctl start --no-block bootmode-firstuse.service
+[3552.378425160] [DEBUG] EXIT
+
+[3558.769139700] [DEBUG] COMMAND : initctl emit --no-wait settingsservice-ready 
+[3558.769164860] [DEBUG] TOUCH : settingsservice-ready
+[3558.769168880] [DEBUG] Exec : /bin/touch /tmp/settingsservice-ready
+[3558.791334400] [INFO] NOTIFY : SettingsService
+[3558.799409940] [DEBUG] name(SettingsService) / pid(3589)
+[3558.799450420] [FATAL] Failed in sd_pid_notify
+[3558.799455180] [DEBUG] EXIT
+
+[3560.460775020] [DEBUG] COMMAND : initctl emit --no-wait nyxconfig-data-ready 
+[3560.460802920] [DEBUG] TOUCH : nyxconfig-data-ready
+[3560.460806860] [DEBUG] Exec : /bin/touch /tmp/nyxconfig-data-ready
+[3560.485080560] [DEBUG] EXIT
+
+[3560.555292560] [DEBUG] COMMAND : initctl emit --no-wait hwconfig-data-ready 
+[3560.555317320] [DEBUG] TOUCH : hwconfig-data-ready
+[3560.555320800] [DEBUG] Exec : /bin/touch /tmp/hwconfig-data-ready
+[3560.575770280] [DEBUG] EXIT
+

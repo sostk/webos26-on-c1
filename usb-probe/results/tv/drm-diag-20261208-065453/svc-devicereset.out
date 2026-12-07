@@ -1,0 +1,3 @@
+fakesvc: registered com.webos.service.devicereset (as devicereset), answering queries, ignoring all reset requests
+fakesvc: //getFirstBootAfterInstop from com.webos.settingsservice payload={}
+Terminated

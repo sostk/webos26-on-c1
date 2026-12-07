@@ -1,0 +1,56 @@
+Weston scene graph at 3599.831860720:
+
+Output 0 (TV-1):
+	position: (0, 0) -> (1920, 1080)
+	mode: 1920x1080@60.000Hz
+	scale: 1
+	repaint status: awaiting completion
+	Head 0 (TV-1): connected
+
+Layer 0 (pos 0xffffffff):
+	[no views]
+
+Layer 1 (pos 0xfffffffe):
+	[no views]
+
+Layer 2 (pos 0x5000000a):
+	View 0 (role wl_shell_surface, PID 21587, surface ID 30, WebOSSurface(0x1485508)@com.webos.app.starfish_flutter_systemui, type: _WEBOS_WINDOW_TYPE_SYSTEM_UI, punch: 0, z: 0, key_index: 0, focusMask: All/(layer:None), parent: (nil) focused: no, 0x10b4e70):
+		position: (0, 0) -> (1920, 1080)
+		[not opaque]
+		outputs: 0 (TV-1) (primary)
+		EGL buffer
+
+Layer 3 (pos 0x50000003):
+	View 0 (role webos-ui-elements, PID 0, surface ID 0, UI Element:1384(0xdf2870) webossurface(0xdf1dc8), 0xdf4348):
+		position: (0, 0) -> (1920, 1080)
+		[not opaque]
+		outputs: 0 (TV-1) (primary)
+		[buffer not available]
+
+Layer 4 (pos 0x50000001):
+	[no views]
+
+Layer 5 (pos 0x50000001):
+	[no views]
+
+Layer 6 (pos 0x50000000):
+	View 0 (role wl_shell_surface, PID 21721, surface ID 30, WebOSSurface(0x126d568)@com.webos.app.home, type: _WEBOS_WINDOW_TYPE_CARD, punch: 0, z: 0, key_index: 0, focusMask: All/(layer:All), parent: (nil) focused: primary, 0x1218ca0):
+		position: (0, 0) -> (1920, 1080)
+		[not opaque]
+		outputs: 0 (TV-1) (primary)
+		EGL buffer
+
+Layer 7 (pos 0x2):
+	View 0 (role webos-shell-background, PID 0, surface ID 0, webos shell background surface, has punchthrough: 0, is opaque: 0, 0xd98c00):
+		position: (0, 0) -> (1920, 1080)
+		[fully opaque]
+		outputs: 0 (TV-1) (primary)
+		[buffer not available]
+
+Layer 8 (pos 0x1):
+	View 0 (role deffer-deleter, PID 0, surface ID 0, [no description available], 0xf79570):
+		position: (0, 0) -> (0, 0)
+		[fully opaque]
+		outputs: 0 (TV-1) (primary)
+		[buffer not available]
+

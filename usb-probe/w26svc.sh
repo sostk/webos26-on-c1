@@ -34,7 +34,21 @@ mkdir -p $MNT/home/root/.cache $MNT/home/root/.data $MNT/home/root/.download $MN
 [ "${W26_FIRSTUSE:-0}" = 1 ] && FIRSTUSE_DONE= || FIRSTUSE_DONE=/var/luna/preferences/ran-firstuse
 $RUN /bin/sh -c "mkdir -p /var/luna/preferences /mnt/lg/cmn_data/platform_upgrade && touch /var/luna/preferences/jailer_disabled $FIRSTUSE_DONE /mnt/lg/cmn_data/platform_upgrade/ran_data_migration /mnt/lg/cmn_data/platform_upgrade/ran_broadcast_data_migration && ls -la /var/luna/preferences/jailer_disabled" > "$OUT/svc-prefs.out" 2>&1
 echo "jailer disabled: $(cat "$OUT/svc-prefs.out" | head -1)"
+# W26_DEBUG_CTX="ctxA ctxB": PmLog contexts logged at debug level from process start
+if [ -n "$W26_DEBUG_CTX" ]; then
+  { printf '{ "contexts" : ['; sep=; for c in $W26_DEBUG_CTX; do printf '%s{ "name" : "%s", "level" : "debug" }' "$sep" "$c"; sep=,; done; printf '] }\n'; } > "$MNT/etc/pmlog.d/zz-w26-debug.conf"
+fi
 svc pmlogd 1 /usr/sbin/PmLogDaemon
+# Settings cache files (locale, EULA state, general, option, ...) from the C1, each with its .md5 sidecar
+# (SettingsService deletes cache files whose checksum is missing or wrong). Copied into the chroot's RAM
+# overlay only. Never copied: webos_rsa (private key), systemprefs.db, devmode_enabled, ran-firstuse.
+if [ "${W26_C1PREFS:-1}" = 1 ]; then
+  n=0; for f in localeInfo eula general option other network lock time sound picture caption channel hotelMode lgchannels twinTv environmentCondition; do
+    [ -f /var/luna/preferences/$f ] || continue
+    cp /var/luna/preferences/$f "$MNT/var/luna/preferences/$f" && n=$((n+1))
+    [ -f /var/luna/preferences/$f.md5 ] && cp /var/luna/preferences/$f.md5 "$MNT/var/luna/preferences/$f.md5"
+  done; echo "settings cache: $n files copied from the C1"
+fi
 # Model/factory options (tv.model.*): normally written by lowlevelstorage from raw flash, which we don't run.
 # Copy the C1's already-generated copy from RAM (read-only on the host side) into the chroot's /var/run.
 mkdir -p "$MNT/tmp/var/run/tvconfig/lls" && cp -a /var/run/tvconfig/lls/. "$MNT/tmp/var/run/tvconfig/lls/" && \
@@ -43,18 +57,23 @@ oneshot nyx-option-gen /usr/bin/nyx-option-gen -A
 oneshot hw-option-gen /usr/bin/hw-option-gen -A
 svc configd 2 LD_PRELOAD="$SYSTRIM:$SHIM" WEBOS_TARGET_DISTRO_VARIANT=normal /usr/sbin/configd
 svc systemprofile 2 LD_PRELOAD="$SHIM" /usr/sbin/systemprofile
-svc settings 3 LD_PRELOAD="$SYSTRIM:$SHIM" /usr/sbin/SettingsService
 svc db8-maindb 3 LD_PRELOAD="/usr/lib/libjemalloc_mt.so.0:/lib/libpthread.so.0:$SHIM" /usr/sbin/mojodb-luna -c /etc/palm/db8/maindb.conf
-# minimal general preferences: no TV input to restore, home screen launches at boot.
-# Written after SettingsService/db8 start, because their first-boot reset removes the file.
-$RUN /bin/sh -c 'test -s /var/luna/preferences/general || echo "{\"homeAutoLaunch\":\"on\",\"checkHomeAutoLaunchValue\":\"default\",\"lastInputApp\":\"com.webos.app.home\",\"physicalLastInputApp\":\"com.webos.app.home\"}" > /var/luna/preferences/general; cat /var/luna/preferences/general' >> "$OUT/svc-prefs.out" 2>&1
+# accountdb (SettingsService registers a kind there and waits for it) and tempdb; both under /var/db in RAM
+svc db8-accountdb 2 LD_PRELOAD="/usr/lib/libjemalloc_mt.so.0:/lib/libpthread.so.0:$SHIM" /usr/sbin/mojodb-luna -c /etc/palm/db8/accountdb.conf
+svc db8-tempdb 2 LD_PRELOAD="/usr/lib/libjemalloc_mt.so.0:/lib/libpthread.so.0:$SHIM" /usr/sbin/mojodb-luna -c /etc/palm/db8/tempdb.conf
+# register db8 kinds/permissions (configurator is bus-activated), as configurator-db8.service does
+oneshot configurator-dbkinds timeout 60 /usr/bin/luna-send -n 1 -w 50000 -f palm://com.palm.configurator/run '{"types":["dbkinds","filecache"]}'
+oneshot configurator-dbperms timeout 60 /usr/bin/luna-send -n 1 -w 50000 -f palm://com.palm.configurator/run '{"types":["dbpermissions"]}'
 # fake power service (reports "Active", never touches hardware) under the real tvpowerd path/role
 # fake memory manager (approves memory requests; the real memchute writes cgroups and kills processes)
 # fake service manager (sam asks it to start an app's prerequisite services before launching)
-for n in tvpowerd memchute servicemanager; do cp "$MNT/usr/bin/fakesvc" "$MNT/usr/sbin/$n" && chmod 755 "$MNT/usr/sbin/$n"; done
+# fake devicereset (factory-reset service: queries answered, resets ignored; replaces the real binary in the overlay)
+for n in tvpowerd memchute servicemanager devicereset; do cp "$MNT/usr/bin/fakesvc" "$MNT/usr/sbin/$n" && chmod 755 "$MNT/usr/sbin/$n"; done
 svc tvpower 1 /usr/sbin/tvpowerd
 svc memorymanager 1 /usr/sbin/memchute
 svc servicemanager 1 /usr/sbin/servicemanager
+svc devicereset 1 /usr/sbin/devicereset
+svc settings 3 LD_PRELOAD="$SYSTRIM:$SHIM" /usr/sbin/SettingsService
 svc bootd 2 LD_PRELOAD="$SHIM" /usr/sbin/bootd
 svc sam 4 LD_PRELOAD="$SYSTRIM $GFX" /usr/sbin/sam
 $RUN timeout 5 /usr/sbin/ls-monitor -l > "$OUT/bus-services.txt" 2>&1

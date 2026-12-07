@@ -1,0 +1,14 @@
+Dec  7 19:21:54 user.info sam [] SAM START_SCAN {"STATUS":"FIRST_FULL_SCAN"} 
+Dec  7 19:21:54 user.info sam [] SAM APPSCAN_FILTER_TV {"app_id":"amazon.alexa.view","type":"post_filter","reason":"customization_applist"} (type_by_dir: 5, bootapp: NO, visible: YES)
+Dec  7 19:21:54 user.info sam [] SAM APPSCAN_FILTER_TV {"app_id":"com.lge.app.viewster","type":"post_filter","reason":"customization_applist"} (type_by_dir: 5, bootapp: NO, visible: YES)
+Dec  7 19:21:54 user.info sam [] SAM APPSCAN_FILTER_TV {"app_id":"com.webos.app.buddy","type":"post_filter","reason":"customization_applist"} (type_by_dir: 5, bootapp: NO, visible: YES)
+Dec  7 19:21:54 user.info sam [] SAM APPSCAN_FILTER_TV {"app_id":"com.webos.app.camera","type":"post_filter","reason":"customization_applist"} (type_by_dir: 5, bootapp: NO, visible: YES)
+Dec  7 19:21:54 user.info sam [] SAM APPSCAN_FILTER_TV {"app_id":"com.webos.app.homeconnect","type":"post_filter","reason":"customization_applist"} (type_by_dir: 5, bootapp: NO, visible: YES)
+Dec  7 19:21:54 user.info sam [] SAM APPSCAN_FILTER_TV {"app_id":"com.webos.app.lgchannels","type":"post_filter","reason":"customization_applist"} (type_by_dir: 5, bootapp: NO, visible: YES)
+Dec  7 19:21:54 user.info sam [] SAM APPSCAN_FILTER_TV {"app_id":"com.webos.app.lglink-full","type":"post_filter","reason":"customization_applist"} (type_by_dir: 5, bootapp: NO, visible: YES)
+Dec  7 19:21:54 user.info sam [] SAM APPSCAN_FILTER_TV {"app_id":"com.webos.app.lifeonscreen","type":"post_filter","reason":"customization_applist"} (type_by_dir: 5, bootapp: NO, visible: YES)
+Dec  7 19:21:54 user.info sam [] SAM APPSCAN_FILTER_TV {"app_id":"com.webos.app.multiviewsettings","type":"post_filter","reason":"customization_applist"} (type_by_dir: 5, bootapp: NO, visible: YES)
+Dec  7 19:21:54 user.info sam [] SAM APPSCAN_FILTER_TV {"app_id":"com.webos.app.premium","type":"post_filter","reason":"customization_applist"} (type_by_dir: 5, bootapp: NO, visible: YES)
+Dec  7 19:21:54 user.info sam [] SAM APPSCAN_FILTER_TV {"app_id":"com.webos.app.quicklinkcopilot","type":"post_filter","reason":"customization_applist"} (type_by_dir: 5, bootapp: NO, visible: YES)
+Dec  7 19:21:54 user.info sam [] SAM APPSCAN_FILTER_TV {"app_id":"com.webos.app.storagemanager","type":"post_filter","reason":"customization_applist"} (type_by_dir: 5, bootapp: NO, visible: YES)
+Dec  7 19:21:54 user.info sam [] SAM START_SCAN {"STATUS":"PACKAGE_FULL_SCAN","REASON":[]} 

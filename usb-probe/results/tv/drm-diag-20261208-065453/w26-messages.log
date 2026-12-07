@@ -1,0 +1,7 @@
+Dec  7 19:57:08 user.info surface-manager [] LSM NL_VSC {"app_id":"com.webos.app.spinner","visible":true,"window_type":"_WEBOS_WINDOW_TYPE_SPINNER"} 
+Dec  7 19:57:16 user.info sam [] SAM NL_APP_LAUNCH_BEGIN {"app_id":"com.webos.app.starfish_flutter_systemui","caller_id":"com.webos.lunasend-21580","mode":"normal"} 
+Dec  7 19:57:17 user.info surface-manager [] LSM NL_VSC {"app_id":"com.webos.app.starfish_flutter_systemui","visible":true,"window_type":"_WEBOS_WINDOW_TYPE_SYSTEM_UI"} 
+Dec  7 19:57:31 user.info sam [] SAM NL_APP_LAUNCH_BEGIN {"app_id":"com.webos.app.home","caller_id":"com.webos.lunasend-21718","mode":"normal"} 
+Dec  7 19:57:32 user.info surface-manager [] LSM NL_VSC {"app_id":"com.webos.app.home","visible":true,"window_type":"_WEBOS_WINDOW_TYPE_CARD"} 
+Dec  7 19:57:32 user.info flutter-client [] com.webos.app.home NL_HOME_SHOWN {"launch_type":"idle"} 
+Dec  7 19:57:32 user.info flutter-client [] com.webos.app.home NL_QUICKGUIDE_SHOWN {"guide_type":"QUICK_GUIDE"} 

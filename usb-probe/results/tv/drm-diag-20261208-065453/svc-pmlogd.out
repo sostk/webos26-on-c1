@@ -1,0 +1,132 @@
+
+(PmLogDaemon:20851): GLib-CRITICAL **: 19:55:07.824: g_unix_signal_source_new: assertion 'signum == SIGHUP || signum == SIGINT || signum == SIGTERM || signum == SIGUSR1 || signum == SIGUSR2 || signum == SIGWINCH' failed
+
+(PmLogDaemon:20851): GLib-CRITICAL **: 19:55:07.830: g_source_set_callback: assertion 'source != NULL' failed
+
+(PmLogDaemon:20851): GLib-CRITICAL **: 19:55:07.830: g_source_attach: assertion 'source != NULL' failed
+
+(PmLogDaemon:20851): GLib-CRITICAL **: 19:55:07.830: g_source_unref: assertion 'source != NULL' failed
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.830: Failed to remove file: /var/log/messages.5.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.830: Failed to remove file: /var/log/messages.6.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.830: Failed to remove file: /var/log/messages.7.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.830: Failed to remove file: /var/log/messages.8.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.830: Failed to remove file: /var/log/messages.9.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.830: Failed to remove file: /var/log/messages.10.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.830: Failed to remove file: /var/log/messages.11.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.830: Failed to remove file: /var/log/messages.12.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.830: Failed to remove file: /var/log/messages.13.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.830: Failed to remove file: /var/log/messages.14.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.830: Failed to remove file: /var/log/messages.15.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.830: Failed to remove file: /var/log/messages.16.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.830: Failed to remove file: /var/log/messages.17.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.836: Failed to remove file: /var/log/messages.18.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.836: Failed to remove file: /var/log/dbg-log.3.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.836: Failed to remove file: /var/log/dbg-log.4.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.836: Failed to remove file: /var/log/dbg-log.5.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.836: Failed to remove file: /var/log/dbg-log.6.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.836: Failed to remove file: /var/log/dbg-log.7.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.836: Failed to remove file: /var/log/dbg-log.8.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.836: Failed to remove file: /var/log/dbg-log.9.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.836: Failed to remove file: /var/log/dbg-log.10.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.836: Failed to remove file: /var/log/dbg-log.11.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.836: Failed to remove file: /var/log/dbg-log.12.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.836: Failed to remove file: /var/log/dbg-log.13.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.836: Failed to remove file: /var/log/dbg-log.14.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.836: Failed to remove file: /var/log/dbg-log.15.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.837: Failed to remove file: /var/log/dbg-log.16.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.837: Failed to remove file: /var/log/dbg-log.17.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.837: Failed to remove file: /var/log/dbg-log.18.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.837: Failed to remove file: /var/log/upload-log.1.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.837: Failed to remove file: /var/log/upload-log.2.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.837: Failed to remove file: /var/log/upload-log.3.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.837: Failed to remove file: /var/log/upload-log.4.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.837: Failed to remove file: /var/log/upload-log.5.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.837: Failed to remove file: /var/log/upload-log.6.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.837: Failed to remove file: /var/log/upload-log.7.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.837: Failed to remove file: /var/log/upload-log.8.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.837: Failed to remove file: /var/log/upload-log.9.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.837: Failed to remove file: /var/log/upload-log.10.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.837: Failed to remove file: /var/log/upload-log.11.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.837: Failed to remove file: /var/log/upload-log.12.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.837: Failed to remove file: /var/log/upload-log.13.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.837: Failed to remove file: /var/log/upload-log.14.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.837: Failed to remove file: /var/log/upload-log.15.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.837: Failed to remove file: /var/log/upload-log.16.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.837: Failed to remove file: /var/log/upload-log.17.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.837: Failed to remove file: /var/log/upload-log.18.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.838: Failed to remove file: /media/developer/log/devlog.5.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.838: Failed to remove file: /media/developer/log/devlog.6.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.838: Failed to remove file: /media/developer/log/devlog.7.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.838: Failed to remove file: /media/developer/log/devlog.8.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.838: Failed to remove file: /media/developer/log/devlog.9.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.838: Failed to remove file: /media/developer/log/devlog.10.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.838: Failed to remove file: /media/developer/log/devlog.11.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.838: Failed to remove file: /media/developer/log/devlog.12.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.838: Failed to remove file: /media/developer/log/devlog.13.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.838: Failed to remove file: /media/developer/log/devlog.14.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.838: Failed to remove file: /media/developer/log/devlog.15.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.838: Failed to remove file: /media/developer/log/devlog.16.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.838: Failed to remove file: /media/developer/log/devlog.17.gz
+
+** (PmLogDaemon:20851): WARNING **: 19:55:07.838: Failed to remove file: /media/developer/log/devlog.18.gz

@@ -1,0 +1,4 @@
+getSystemSettings {"category":"general","keys":["homeAutoLaunch"]} -> {"subscribed":false,"category":"general","method":"getSystemSettings","returnValue":true,"settings":{"homeAutoLaunch":"on"}}
+getSystemSettings {"keys":["localeInfo"]} -> {"subscribed":false,"returnValue":true,"method":"getSystemSettings","settings":{"localeInfo":{"keyboards":["en"],"locales":{"UI":"en-US","FMT":"en-US","NLP":"en-US","AUD":"en-US","AUD2":"en-US","TV":"en-US","STT":"en-US"},"clock":"locale","timezone":""}}}
+getSystemSettings {"category":"option","keys":["country"]} -> {"subscribed":false,"category":"option","method":"getSystemSettings","returnValue":true,"settings":{"country":"other"}}
+{"errorCode":-3963,"errorText":"db: permission denied","returnValue":false}

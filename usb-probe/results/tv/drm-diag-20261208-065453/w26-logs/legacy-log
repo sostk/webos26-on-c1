@@ -1,0 +1,79 @@
+Dec  7 19:55:09 user.crit hw-option-gen 20918 (hw-option-gen) PBNJSON src/pbnjson_c/jobject.c:368 :: reference counter messed up - memory corruption and/or random crashes are possible
+Dec  7 19:55:11 user.crit profile_generator 21214 (profile_generator) PBNJSON src/pbnjson_c/jobject.c:674 :: Attempt to cast null 0xf74b3218 to object
+Dec  7 19:55:11 user.crit profile_generator 21217 (profile_generator) PBNJSON src/pbnjson_c/jobject.c:674 :: Attempt to cast null 0xf72f4218 to object
+Dec  7 19:55:11 user.crit surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:675 :: Attempt to cast type 4 to object (5)
+Dec  7 19:55:11 user.crit surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:674 :: Attempt to cast null 0xf5ddb218 to object
+Dec  7 19:55:11 user.crit surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:674 :: Attempt to cast null 0xf5ddb218 to object
+Dec  7 19:55:11 user.crit surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:674 :: Attempt to cast null 0xf5ddb218 to object
+Dec  7 19:55:11 user.crit surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:674 :: Attempt to cast null 0xf5ddb218 to object
+Dec  7 19:55:11 user.crit surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:674 :: Attempt to cast null 0xf5ddb218 to object
+Dec  7 19:55:11 user.crit surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:674 :: Attempt to cast null 0xf5ddb218 to object
+Dec  7 19:57:04 user.crit SettingsService 21378 (SettingsService) PBNJSON src/pbnjson_c/jobject.c:674 :: Attempt to cast null 0xf6ce7218 to object
+Dec  7 19:57:04 user.crit SettingsService 21378 (SettingsService) PBNJSON src/pbnjson_c/jobject.c:674 :: Attempt to cast null 0xf6ce7218 to object
+Dec  7 19:57:07 user.crit surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:1016 :: Attempt to get array size of non-array 0xf5ddb238
+Dec  7 19:57:07 user.crit surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:1016 :: Attempt to get array size of non-array 0xf5ddb238
+Dec  7 19:57:07 user.crit surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:1016 :: Attempt to get array size of non-array 0xf5ddb238
+Dec  7 19:57:07 user.crit surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:1016 :: Attempt to get array size of non-array 0xf5ddb238
+Dec  7 19:57:13 user.crit SettingsService 21378 (SettingsService) PBNJSON src/pbnjson_c/jobject.c:879 :: Index 0 out of bounds of array size 0
+Dec  7 19:57:13 user.crit SettingsService 21378 (SettingsService) PBNJSON src/pbnjson_c/jobject.c:1073 :: Attempt to get array element from 0x1208340 with out-of-bounds index value 0
+Dec  7 19:57:13 user.crit SettingsService 21378 (SettingsService) PBNJSON src/pbnjson_c/jobject.c:674 :: Attempt to cast null 0xf6ce7218 to object
+Dec  7 19:57:14 user.crit surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:675 :: Attempt to cast type 4 to object (5)
+Dec  7 19:57:14 user.crit surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:1016 :: Attempt to get array size of non-array 0xf5ddb218
+Dec  7 19:57:14 user.crit surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:1016 :: Attempt to get array size of non-array 0xf5ddb218
+Dec  7 19:57:14 user.warning surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:822 :: Passed invalid value converted to jnull()
+Dec  7 19:57:14 user.crit surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:1016 :: Attempt to get array size of non-array 0xf5ddb218
+Dec  7 19:57:14 user.warning surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:822 :: Passed invalid value converted to jnull()
+Dec  7 19:57:14 user.crit surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:1016 :: Attempt to get array size of non-array 0xf5ddb218
+Dec  7 19:57:14 user.crit surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:1016 :: Attempt to get array size of non-array 0xf5ddb218
+Dec  7 19:57:14 user.crit surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:1016 :: Attempt to get array size of non-array 0xf5ddb218
+Dec  7 19:57:14 user.crit surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:1016 :: Attempt to get array size of non-array 0xf5ddb218
+Dec  7 19:57:14 user.warning surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:822 :: Passed invalid value converted to jnull()
+Dec  7 19:57:14 user.crit surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:1016 :: Attempt to get array size of non-array 0xf5ddb218
+Dec  7 19:57:14 user.crit surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:1016 :: Attempt to get array size of non-array 0xf5ddb218
+Dec  7 19:57:14 user.crit surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:1016 :: Attempt to get array size of non-array 0xf5ddb218
+Dec  7 19:57:14 user.crit surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:1016 :: Attempt to get array size of non-array 0xf5ddb218
+Dec  7 19:57:14 user.crit surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:1016 :: Attempt to get array size of non-array 0xf5ddb218
+Dec  7 19:57:14 user.crit surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:1016 :: Attempt to get array size of non-array 0xf5ddb218
+Dec  7 19:57:14 user.warning surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:822 :: Passed invalid value converted to jnull()
+Dec  7 19:57:14 user.crit surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:1016 :: Attempt to get array size of non-array 0xf5ddb218
+Dec  7 19:57:14 user.warning surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:822 :: Passed invalid value converted to jnull()
+Dec  7 19:57:14 user.crit surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:1016 :: Attempt to get array size of non-array 0xf5ddb218
+Dec  7 19:57:14 user.crit surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:1016 :: Attempt to get array size of non-array 0xf5ddb218
+Dec  7 19:57:14 user.warning surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:822 :: Passed invalid value converted to jnull()
+Dec  7 19:57:14 user.crit surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:1016 :: Attempt to get array size of non-array 0xf5ddb218
+Dec  7 19:57:14 user.warning surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:822 :: Passed invalid value converted to jnull()
+Dec  7 19:57:14 user.crit surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:1016 :: Attempt to get array size of non-array 0xf5ddb218
+Dec  7 19:57:14 user.crit surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:1016 :: Attempt to get array size of non-array 0xf5ddb218
+Dec  7 19:57:14 user.crit surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:1016 :: Attempt to get array size of non-array 0xf5ddb218
+Dec  7 19:57:14 user.crit surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:1016 :: Attempt to get array size of non-array 0xf5ddb218
+Dec  7 19:57:14 user.warning surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:822 :: Passed invalid value converted to jnull()
+Dec  7 19:57:14 user.crit surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:1016 :: Attempt to get array size of non-array 0xf5ddb218
+Dec  7 19:57:14 user.warning surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:822 :: Passed invalid value converted to jnull()
+Dec  7 19:57:14 user.crit surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:1016 :: Attempt to get array size of non-array 0xf5ddb218
+Dec  7 19:57:14 user.crit surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:1016 :: Attempt to get array size of non-array 0xf5ddb218
+Dec  7 19:57:14 user.crit surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:1016 :: Attempt to get array size of non-array 0xf5ddb218
+Dec  7 19:57:14 user.crit surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:1016 :: Attempt to get array size of non-array 0xf5ddb218
+Dec  7 19:57:14 user.warning surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:822 :: Passed invalid value converted to jnull()
+Dec  7 19:57:14 user.crit surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:1016 :: Attempt to get array size of non-array 0xf5ddb218
+Dec  7 19:57:14 user.crit surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:1016 :: Attempt to get array size of non-array 0xf5ddb218
+Dec  7 19:57:14 user.crit surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:1016 :: Attempt to get array size of non-array 0xf5ddb218
+Dec  7 19:57:14 user.warning surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:822 :: Passed invalid value converted to jnull()
+Dec  7 19:57:14 user.crit surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:1016 :: Attempt to get array size of non-array 0xf5ddb218
+Dec  7 19:57:14 user.crit surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:1016 :: Attempt to get array size of non-array 0xf5ddb218
+Dec  7 19:57:14 user.crit surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:1016 :: Attempt to get array size of non-array 0xf5ddb218
+Dec  7 19:57:14 user.crit surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:1016 :: Attempt to get array size of non-array 0xf5ddb218
+Dec  7 19:57:14 user.crit surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:1016 :: Attempt to get array size of non-array 0xf5ddb218
+Dec  7 19:57:14 user.warning surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:822 :: Passed invalid value converted to jnull()
+Dec  7 19:57:14 user.crit surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:1016 :: Attempt to get array size of non-array 0xf5ddb218
+Dec  7 19:57:14 user.crit surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:1016 :: Attempt to get array size of non-array 0xf5ddb218
+Dec  7 19:57:14 user.warning surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:822 :: Passed invalid value converted to jnull()
+Dec  7 19:57:14 user.warning surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:822 :: Passed invalid value converted to jnull()
+Dec  7 19:57:14 user.crit surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:1016 :: Attempt to get array size of non-array 0xf5ddb218
+Dec  7 19:57:15 user.crit profile_generator 21515 (profile_generator) PBNJSON src/pbnjson_c/jobject.c:674 :: Attempt to cast null 0xf6eec218 to object
+Dec  7 19:57:17 user.crit surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:1016 :: Attempt to get array size of non-array 0xe0d930
+Dec  7 19:57:32 user.crit surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:1016 :: Attempt to get array size of non-array 0xe0d930
+Dec  7 19:57:32 user.crit surface-manager 20783 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:1016 :: Attempt to get array size of non-array 0xe0d930
+Dec  7 19:57:34 user.crit accountmanager 21758 (accountmanager) PBNJSON src/pbnjson_c/jobject.c:674 :: Attempt to cast null 0xf6900238 to object
+Dec  7 19:57:34 user.crit accountmanager 21758 (accountmanager) PBNJSON src/pbnjson_c/jobject.c:674 :: Attempt to cast null 0xf6900238 to object
+Dec  7 19:57:34 user.crit accountmanager 21758 (accountmanager) PBNJSON src/pbnjson_c/jobject.c:674 :: Attempt to cast null 0xf6900238 to object
+Dec  7 19:57:34 user.crit accountmanager 21758 (accountmanager) PBNJSON src/pbnjson_c/jobject.c:674 :: Attempt to cast null 0xf6900238 to object

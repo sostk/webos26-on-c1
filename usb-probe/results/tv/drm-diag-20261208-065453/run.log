@@ -1,0 +1,88 @@
+### fakedrm test mode=diag Tue Dec  8 06:54:53 AEDT 2026
+safe /dev: 38 entries, block devices: 0
+up: chroot ls-hubd pid 20759
+--- weston.ini:
+[core]
+backend=drm-backend.so
+shell=webos-shell-starfish.so
+xwayland=false
+idle-time=0
+modules=starfish-multiview.so,starfish-magicnumber.so,starfish-floating-module.so,starfish-close-extension.so,webosseat.so,starfish-input.so,starfish-snapshot.so,starfish-keyfilters.so,webos-surface-group.so,webos-foreign.so,vkb-support.so,webosxinput.so,starfish-servicebridge.so,starfish-touch.so,starfish-system-ui.so,starfish_services.so,base_services.so,ui.so,starfish-extension.so,zoom.so,screenzoom.so
+gbm-format=abgr8888
+log-level=4
+override-output-from-env=true
+
+[keyboard]
+keymap_rules=evdev
+keymap_model=lgwebostv
+keymap_layout=us
+--- preload: /usr/lib/libfakedrm.so /usr/lib/libeglcompat.so /usr/lib/libw26c1shim.so /usr/lib/libnullsafe.so
+--- args: --backend=drm-backend.so --socket=wayland-0 -c/tmp/weston-drm.ini --tty=1 --log=/tmp/var/log/weston.log --debug
+surface-manager alive at 10s: yes
+total 0
+drwx------    2 root     root           100 Dec  8 06:54 .
+drwxrwxrwt    6 root     root           180 Dec  8 06:54 ..
+srw-rw----    1 root     root             0 Dec  8 06:54 wayland-0
+-rw-r-----    1 root     root             0 Dec  8 06:54 wayland-0.lock
+prw-------    1 root     root             0 Dec  8 06:54 wayland_debug
+globals: 29
+--- starting core services
+jailer disabled: -rw-r--r--    1 root     root             0 Dec  7 19:55 /var/luna/preferences/jailer_disabled
+svc pmlogd: running
+settings cache: 16 files copied from the C1
+tvconfig/lls: 9 files copied from the C1
+oneshot nyx-option-gen: rc=0
+oneshot hw-option-gen: rc=0
+svc configd: running
+svc systemprofile: running
+svc db8-maindb: running
+svc db8-accountdb: running
+svc db8-tempdb: running
+oneshot configurator-dbkinds: rc=0
+oneshot configurator-dbperms: rc=0
+svc tvpower: running
+svc memorymanager: running
+svc servicemanager: running
+svc devicereset: running
+svc settings: running
+svc bootd: running
+svc sam: running
+services on the bus: 33
+com.lge.settingsservice com.palm.configurator com.palm.db com.palm.tempdb com.webos.accountdb com.webos.applicationManager com.webos.bootManager com.webos.keyfilter.magicnumber com.webos.memorymanager com.webos.monitor21468 com.webos.platformstarfish com.webos.service.applicationManager com.webos.service.applicationmanager com.webos.service.config com.webos.service.devicereset com.webos.service.recent com.webos.service.sdx.init com.webos.service.servicemanager com.webos.service.settings com.webos.service.systemUIManager com.webos.service.systemmanager com.webos.service.systemprofile com.webos.service.tvpower com.webos.settingsservice com.webos.smc.21418 com.webos.smc.21418.sync com.webos.starfish.keyfilters com.webos.surfacemanager com.webos.surfacemanager.extended com.webos.surfacemanager.home com.webos.surfacemanager.input com.webos.surfacemanager.screenSaver com.webos.surfacemanager.windowext 
+host process spawn rate: 10/s, load: 14.92 14.69 14.43
+luna-send rc=0
+sam running(): {     "running": [     ],     "returnValue": true } 
+bootd getBootStatus(): {     "firstAppId": "",     "returnValue": true,     "powerStatus": "unknown",     "signals": {         "datastore-init-start": true,         "data-migration-start": false,         "rest-boot-done": false,         "boot-done": false,         "init-boot-done": true,         "core-boot-done": true,         "minimal-boot-done": false,         "snapshot-resume-done": true     },     "subscribed": fals
+--- asking sam to launch com.webos.app.starfish_flutter_systemui
+{     "returnValue": true } 
+--- asking sam to launch com.webos.app.home
+} {     "returnValue": true } 
+flutter-client running: 2
+chroot processes: 21
+screenshot: 8294400 bytes, size 1920 1080
+repaints in 3s: 89
+webOS 26 log lines: 7
+chroot logs: bootd.log configd.log dbg-log home hw-option-gen.log initctl.log legacy-log nyx-option-gen.log upload-log weston.log 
+surface-manager alive at end: yes
+surface-manager rc=143
+--- fakedrm summary:
+fakedrm: active: 1920x1080@60, fake device /dev/dri/card0
+fakedrm: open(/dev/dri/card0) -> fake fd 20
+fakedrm: GetCap(cursor 8) -> EINVAL
+fakedrm: GetCap(cursor 9) -> EINVAL
+fakedrm: SetClientCap(2=1) -> ok
+fakedrm: SetClientCap(5=1) -> refused
+fakedrm: SetClientCap(4=1) -> ok
+fakedrm: gbm_create_device(fd 20) -> fake 0xc1e7c0
+fakedrm: eglGetDisplay(gbm device) -> Mali fbdev EGL_DEFAULT_DISPLAY
+fakedrm: gbm_surface_create 1920x1080 fmt AB24 flags 0x5 -> 0xd484c8
+fakedrm: eglCreateWindowSurface(gbm surface) -> fbdev native window 0 -> 0xd53798
+fakedrm: gbm_create_device(fd 20) -> fake 0xdb17b0
+fakedrm: gbm_bo_create 90x125 fmt AR24 flags 0xa -> NULL (no standalone bos)
+fakedrm: gbm_bo_create 90x125 fmt AR24 flags 0xa -> NULL (no standalone bos)
+fakedrm: gbm_bo_create 90x125 fmt AR24 flags 0xa -> NULL (no standalone bos)
+fakedrm: SetCrtc crtc 31 fb 1000 connectors 1 mode 1920x1080
+--- flips: 0
+--- crash info:
+down: all unmounted
+### done

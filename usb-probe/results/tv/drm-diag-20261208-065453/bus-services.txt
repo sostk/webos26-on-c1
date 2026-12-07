@@ -1,0 +1,36 @@
+HUB CLIENTS:
+PID       	SERVICE NAME                  	EXE                                	TYPE                	UNIQUE NAME         
+21415     	com.webos.service.applicationmanager	/usr/sbin/sam                      	static              	3mH8EKkV            
+21415     	com.webos.applicationManager  	/usr/sbin/sam                      	static              	Hpn3d6wF            
+21390     	com.webos.bootManager         	/usr/sbin/bootd                    	static              	x5ZF7S2c            
+21378     	com.webos.service.settings    	/usr/sbin/SettingsService          	static              	XrslVHkd            
+21415     	com.webos.service.applicationManager	/usr/sbin/sam                      	static              	V7ds6yF4            
+21360     	com.webos.service.servicemanager	/usr/sbin/servicemanager           	static              	8yRs9cMw            
+21351     	com.webos.memorymanager       	/usr/sbin/memchute                 	static              	VXw5EgRz            
+21227     	com.palm.db                   	/usr/sbin/mojodb-luna              	static              	p4mCgFdm            
+21342     	com.webos.service.tvpower     	/usr/sbin/tvpowerd                 	static              	E27mCMIl            
+20783     	com.webos.surfacemanager      	/usr/bin/surface-manager           	static              	NeiTWVx1            
+21378     	com.webos.settingsservice     	/usr/sbin/SettingsService          	static              	GCUPooJs            
+20783     	com.webos.keyfilter.magicnumber	/usr/bin/surface-manager           	static              	Feod6iB5            
+21263     	com.palm.configurator         	/usr/sbin/configurator             	dynamic             	nUXSkACT            
+20783     	com.webos.starfish.keyfilters 	/usr/bin/surface-manager           	static              	YLh5Uior            
+20783     	com.webos.surfacemanager.home 	/usr/bin/surface-manager           	static              	6U3aDpPY            
+20783     	com.webos.surfacemanager.windowext	/usr/bin/surface-manager           	unknown/client only 	t4WrUviG            
+20783     	com.webos.platformstarfish    	/usr/bin/surface-manager           	unknown/client only 	NUIr0DsF            
+20783     	com.webos.service.systemUIManager	/usr/bin/surface-manager           	static              	sgswM1zF            
+21252     	com.palm.tempdb               	/usr/sbin/mojodb-luna              	static              	IIAdaAGV            
+20783     	com.webos.service.recent      	/usr/bin/surface-manager           	static              	JfPHsHXi            
+21418     	com.webos.smc.21418.sync      	/usr/sbin/sdx                      	unknown/client only 	D5HNCdmU            
+21378     	com.lge.settingsservice       	/usr/sbin/SettingsService          	static              	0ykCK2vn            
+20783     	com.webos.surfacemanager.extended	/usr/bin/surface-manager           	static              	8Y1XJoVN            
+21415     	com.webos.service.systemmanager	/usr/sbin/sam                      	static              	JtNmA7NQ            
+21239     	com.webos.accountdb           	/usr/sbin/mojodb-luna              	static              	lcI4RlPi            
+20783     	com.webos.surfacemanager.screenSaver	/usr/bin/surface-manager           	static              	vNcFPcTT            
+20783     	com.webos.surfacemanager.input	/usr/bin/surface-manager           	static              	4W5YRlpy            
+20929     	com.webos.service.config      	/usr/sbin/configd                  	static              	JWvULI2f            
+21369     	com.webos.service.devicereset 	/usr/sbin/devicereset              	static              	6s8Kl0qx            
+21211     	com.webos.service.systemprofile	/usr/sbin/systemprofile            	static              	vPuleRUX            
+21418     	com.webos.smc.21418           	/usr/sbin/sdx                      	unknown/client only 	SZV6eRJ7            
+21418     	com.webos.service.sdx.init    	/usr/sbin/sdx                      	unknown/client only 	Ww0buDfv            
+21468     	com.webos.monitor21468        	/usr/sbin/ls-monitor               	unknown/client only 	yu1CEjiP            
+

@@ -1,0 +1,16 @@
+2187 /usr/sbin/sam 
+2229 /usr/sbin/sdx 
+2283 /usr/bin/flutter-client -i com.webos.app.starfish_flutter_systemui {"@system_native_app":true,"reason":"undefined","interfaceVersion":2,"event":"launc
+2701 /usr/sbin/PmLogDaemon 
+2754 /usr/sbin/tvpowerd 
+2833 /usr/sbin/memchute 
+2884 /usr/sbin/configd 
+2901 /usr/sbin/systemprofile 
+2920 /usr/sbin/servicemanager 
+2973 /usr/sbin/bootd 
+3018 /usr/sbin/SettingsService 
+3176 /usr/sbin/mojodb-luna -c /etc/palm/db8/maindb.conf 
+3189 /usr/bin/flutter-client -i com.webos.app.home {"@system_native_app":true,"reason":"undefined","interfaceVersion":2,"event":"launch","appDesc":{"closeO
+3254 /usr/palm/services/com.webos.service.accountmanager/accountmanager 
+3906 /usr/sbin/ls-hubd --conf /etc/luna-service2/ls-hubd.conf 
+4026 /usr/bin/surface-manager --backend=drm-backend.so --socket=wayland-0 -c/tmp/weston-drm.ini --tty=1 --log=/tmp/var/log/weston.log --debug 

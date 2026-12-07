@@ -68,7 +68,8 @@ if [ $alive = yes ]; then
     echo "--- starting core services"
     sh "$HERE/w26svc.sh" "$OUT"
     for c in SAM bootManager sam bootd; do $WD /usr/bin/PmLogCtl set $c debug >> "$OUT/pmlogctl.out" 2>&1; done
-    $WD timeout 8 /usr/bin/luna-send -n 1 -w 6000 -f luna://com.webos.applicationManager/running '{}' > "$OUT/sam-running.out" 2>&1
+    p0=$(sh -c 'echo $$'); sleep 2; p1=$(sh -c 'echo $$'); echo "host process spawn rate: $(( (p1 - p0 + 32768) % 32768 / 2 ))/s, load: $(cut -d' ' -f1-3 /proc/loadavg)"
+    $WD timeout 30 /usr/bin/luna-send -n 1 -w 25000 -f luna://com.webos.applicationManager/running '{}' > "$OUT/sam-running.out" 2>&1; echo "luna-send rc=$?"
     echo "sam running(): $(head -c 300 "$OUT/sam-running.out" | tr '\n' ' ')"
     $WD timeout 8 /usr/bin/luna-send -n 1 -w 6000 -f luna://com.webos.bootManager/getBootStatus '{}' > "$OUT/bootd-status.out" 2>&1
     echo "bootd getBootStatus(): $(head -c 400 "$OUT/bootd-status.out" | tr '\n' ' ')"
@@ -78,7 +79,7 @@ if [ $alive = yes ]; then
     : > "$OUT/launch.out"
     for app in ${LAUNCH:-com.webos.app.starfish_flutter_systemui com.webos.app.home}; do
       echo "--- asking sam to launch $app"
-      $WD timeout 15 /usr/bin/luna-send -n 1 -w 12000 -f luna://com.webos.applicationManager/launch \
+      $WD timeout 40 /usr/bin/luna-send -n 1 -w 35000 -f luna://com.webos.applicationManager/launch \
           "{\"id\":\"$app\"}" >> "$OUT/launch.out" 2>&1
       tail -4 "$OUT/launch.out" | tr '\n' ' '; echo
       sleep ${LAUNCH_GAP:-8}
@@ -87,6 +88,10 @@ if [ $alive = yes ]; then
     for p in $(ls /proc | grep -E '^[0-9]+$'); do [ "$(readlink /proc/$p/root 2>/dev/null)" = "$MNT" ] && echo "$p $(tr '\0' ' ' < /proc/$p/cmdline | cut -c1-150)"; done > "$OUT/chroot-ps.txt"
     echo "flutter-client running: $(grep -c flutter-client "$OUT/chroot-ps.txt")"
     echo "chroot processes: $(wc -l < "$OUT/chroot-ps.txt")"
+    # what the compositor actually composes: libeglcompat reads back the next frame on request
+    $WD /bin/sh -c 'rm -f /tmp/eglcompat-shot.*; touch /tmp/eglcompat-shot.req; sleep 2; cat /tmp/eglcompat-shot.txt' > "$OUT/screenshot.txt" 2>&1
+    $WD /bin/sh -c 'cat /tmp/eglcompat-shot.rgba' > "$OUT/screenshot.rgba" 2>/dev/null
+    echo "screenshot: $(wc -c < "$OUT/screenshot.rgba") bytes, size $(head -1 "$OUT/screenshot.txt")"
     $WD timeout 4 /usr/bin/weston-debug scene-graph > "$OUT/scene.txt" 2>&1
     $WD timeout 3 /usr/bin/weston-debug timeline > "$OUT/timeline.txt" 2>&1
     echo "repaints in 3s: $(grep -c repaint_posted "$OUT/timeline.txt")"
@@ -94,6 +99,10 @@ if [ $alive = yes ]; then
     $WD cat /tmp/var/log/messages > "$OUT/w26-messages.log" 2>&1
     echo "webOS 26 log lines: $(wc -l < "$OUT/w26-messages.log")"
     $WD /usr/bin/luna-send -n 1 -w 3000 luna://com.webos.service.config/getConfigs '{"configNames":["tv.model.supportDvrReady","tv.model.*"]}' 2>&1 | head -c 1500 > "$OUT/configs-end.txt"
+    for q in '{"category":"general","keys":["homeAutoLaunch"]}' '{"keys":["localeInfo"]}' '{"category":"option","keys":["country"]}'; do
+      echo "getSystemSettings $q -> $($WD timeout 15 /usr/bin/luna-send -n 1 -w 12000 luna://com.webos.settingsservice/getSystemSettings "$q" 2>&1 | head -c 400)"
+    done > "$OUT/settings-probe.txt"
+    $WD timeout 15 /usr/bin/luna-send -n 1 -w 12000 luna://com.webos.service.db/find '{"query":{"from":"com.webos.settings.default:1","limit":2}}' 2>&1 | head -c 600 >> "$OUT/settings-probe.txt"
     $WD /bin/sh -c 'ls -la /var/luna/preferences/; for f in general option; do echo "== $f"; head -c 600 /var/luna/preferences/$f; echo; done' > "$OUT/prefs-end.txt" 2>&1
     mkdir -p "$OUT/w26-logs"; $WD /bin/sh -c 'cd /tmp/var/log && tar cf - --exclude=messages* . 2>/dev/null' | tar xf - -C "$OUT/w26-logs" 2>/dev/null
     echo "chroot logs: $(ls "$OUT/w26-logs" | tr '\n' ' ')"

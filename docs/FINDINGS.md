@@ -42,7 +42,8 @@ Source files (sha256):
 | Model/factory config (`tv.model.*`) | copied from the C1's RAM copy (`/var/run/tvconfig/lls`) | normally written by `lowlevelstorage` from raw flash (not run) |
 | Boot sequence (bootd) | `core-boot-done` in first-use mode (`W26_FIRSTUSE=1`); normal mode stops at Live TV (`utp.boot`, no tuner service) | see §4 |
 | **sam app launches** | **works**: prerequisites met, full app scan, native Flutter apps launched | `fakesvc` + tv.model config |
-| **Flutter system UI + home screen** | **running**, both mapped full screen with GPU buffers in the webOS 26 compositor (home focused, foreground) | not yet watched on screen |
+| Settings service | **works** (defaults loaded, cache files written) | accountdb + tempdb, configurator kinds, `fakesvc` devicereset |
+| **Flutter home screen** | **draws** its first-run guide (frame capture below); spinner stays on top, guide images and home content missing | in progress |
 | Remote / keyboard input | not started | LG `starfish-input` module + evdev |
 | Live TV, HDMI inputs, video playback, audio | out of scope for now | needs LG hardware services (o22 builds vs o20n drivers) |
 
@@ -121,6 +122,23 @@ Source files (sha256):
 - Logs: the chroot's PmLogDaemon writes to `/tmp/var/log/dbg-log` inside the chroot (collected into
   `w26-logs/` by drm-test.sh).
 - `sdx` (LG server data exchange) gets bus-activated once sam runs; it talks to LG's servers like on a real TV.
+
+### 5. Settings service and the home screen (2026-12-08)
+- First on-screen run of home: spinner, then black. A frame capture (`libeglcompat` reads back the composed
+  frame on request: `/tmp/eglcompat-shot.req`; LG's Weston lacks the screenshooter protocol and fb0 is not
+  readable) showed the home window present but empty.
+- The home app reads its settings from `/var/luna/preferences/*` cache files written by SettingsService.
+  SettingsService was stuck in init: it registers a kind in `com.webos.accountdb` (second db8 instance, not
+  started) and waited forever. Needed: `configurator` run for dbkinds/dbpermissions (bus-activated),
+  `mojodb-luna` for accountdb and tempdb, and a reply from `com.webos.service.devicereset` (LG's
+  factory-reset service; `fakesvc` answers queries, ignores resets, and replaces the real binary in the
+  overlay; the real one is a `static` service, so the hub never bus-activates it).
+- `settingsCacheValidator` deletes cache files whose checksum does not validate (copied C1 files are
+  rejected); SettingsService then rewrites its own after loading `/etc/palm/defaultSettings.json`
+  (16230 records).
+- Result: the home app renders its first-run guide:
+
+![webOS 26 home first-run guide, captured from the compositor on the C1](images/webos26-home-guide-capture.png)
 
 ## Plan
 

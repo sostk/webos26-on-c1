@@ -1,0 +1,32 @@
+HUB CLIENTS:
+PID       	SERVICE NAME                  	EXE                                	TYPE                	UNIQUE NAME         
+2901      	com.webos.service.systemprofile	/usr/sbin/systemprofile            	static              	WVpXnVed            
+4026      	com.webos.platformstarfish    	/usr/bin/surface-manager           	unknown/client only 	OavPWWx2            
+2884      	com.webos.service.config      	/usr/sbin/configd                  	static              	aLN9vz87            
+2229      	com.webos.smc.2229.sync       	/usr/sbin/sdx                      	unknown/client only 	7P4Lndtt            
+4026      	com.webos.surfacemanager.screenSaver	/usr/bin/surface-manager           	static              	qoUzgbMB            
+2187      	com.webos.applicationManager  	/usr/sbin/sam                      	static              	8b1gzCYY            
+4026      	com.webos.surfacemanager.home 	/usr/bin/surface-manager           	static              	r3oubcbz            
+4026      	com.webos.surfacemanager.input	/usr/bin/surface-manager           	static              	VyT8drIM            
+2229      	com.webos.smc.2229            	/usr/sbin/sdx                      	unknown/client only 	FsaE56lf            
+4026      	com.webos.service.systemUIManager	/usr/bin/surface-manager           	static              	5Y8Q9t7N            
+2187      	com.webos.service.systemmanager	/usr/sbin/sam                      	static              	MAJoGNbY            
+4026      	com.webos.service.recent      	/usr/bin/surface-manager           	static              	CXOi3Ki6            
+4026      	com.webos.starfish.keyfilters 	/usr/bin/surface-manager           	static              	i1lS3aqj            
+4026      	com.webos.keyfilter.magicnumber	/usr/bin/surface-manager           	static              	WYc6Ldnj            
+4026      	com.webos.surfacemanager.extended	/usr/bin/surface-manager           	static              	anHDeZXV            
+4026      	com.webos.surfacemanager.windowext	/usr/bin/surface-manager           	unknown/client only 	Ger6chQA            
+2846      	com.webos.monitor2846         	/usr/sbin/ls-monitor               	unknown/client only 	ZasSX1gc            
+4026      	com.webos.surfacemanager      	/usr/bin/surface-manager           	static              	iqmC1wdY            
+3018      	com.lge.settingsservice       	/usr/sbin/SettingsService          	static              	K8c0kw9I            
+2187      	com.webos.service.applicationmanager	/usr/sbin/sam                      	static              	600Ltw8G            
+3018      	com.webos.service.settings    	/usr/sbin/SettingsService          	static              	jRTN01rZ            
+2229      	com.webos.service.sdx.init    	/usr/sbin/sdx                      	unknown/client only 	aXVeTZcX            
+3018      	com.webos.settingsservice     	/usr/sbin/SettingsService          	static              	KEiGDpNh            
+2187      	com.webos.service.applicationManager	/usr/sbin/sam                      	static              	aTmr6y4x            
+3176      	com.palm.db                   	/usr/sbin/mojodb-luna              	static              	IBF5griy            
+2754      	com.webos.service.tvpower     	/usr/sbin/tvpowerd                 	static              	zIyhC8zt            
+2833      	com.webos.memorymanager       	/usr/sbin/memchute                 	static              	ZTEXS54m            
+2920      	com.webos.service.servicemanager	/usr/sbin/servicemanager           	static              	In2VaOBs            
+2973      	com.webos.bootManager         	/usr/sbin/bootd                    	static              	tAw5Gvwn            
+
