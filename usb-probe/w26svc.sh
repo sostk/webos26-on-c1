@@ -68,11 +68,13 @@ oneshot configurator-dbperms timeout 60 /usr/bin/luna-send -n 1 -w 50000 -f palm
 # fake memory manager (approves memory requests; the real memchute writes cgroups and kills processes)
 # fake service manager (sam asks it to start an app's prerequisite services before launching)
 # fake devicereset (factory-reset service: queries answered, resets ignored; replaces the real binary in the overlay)
-for n in tvpowerd memchute servicemanager devicereset; do cp "$MNT/usr/bin/fakesvc" "$MNT/usr/sbin/$n" && chmod 755 "$MNT/usr/sbin/$n"; done
+# fake utp.boot (bootd's boot-input request; no tuner access)
+for n in tvpowerd memchute servicemanager devicereset utp-dvb; do cp "$MNT/usr/bin/fakesvc" "$MNT/usr/sbin/$n" && chmod 755 "$MNT/usr/sbin/$n"; done
 svc tvpower 1 /usr/sbin/tvpowerd
 svc memorymanager 1 /usr/sbin/memchute
 svc servicemanager 1 /usr/sbin/servicemanager
 svc devicereset 1 /usr/sbin/devicereset
+svc utp-boot 1 /usr/sbin/utp-dvb
 svc settings 3 LD_PRELOAD="$SYSTRIM:$SHIM" /usr/sbin/SettingsService
 svc bootd 2 LD_PRELOAD="$SHIM" /usr/sbin/bootd
 svc sam 4 LD_PRELOAD="$SYSTRIM $GFX" /usr/sbin/sam

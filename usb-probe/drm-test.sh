@@ -85,11 +85,12 @@ if [ $alive = yes ]; then
       sleep ${LAUNCH_GAP:-8}
     done
     sleep 5
+    echo "bootd signals at end: $($WD timeout 20 /usr/bin/luna-send -n 1 -w 15000 luna://com.webos.bootManager/getBootStatus '{}' 2>&1 | tr -d ' \n' | grep -oE '"signals":\{[^}]*\}')"
     for p in $(ls /proc | grep -E '^[0-9]+$'); do [ "$(readlink /proc/$p/root 2>/dev/null)" = "$MNT" ] && echo "$p $(tr '\0' ' ' < /proc/$p/cmdline | cut -c1-150)"; done > "$OUT/chroot-ps.txt"
     echo "flutter-client running: $(grep -c flutter-client "$OUT/chroot-ps.txt")"
     echo "chroot processes: $(wc -l < "$OUT/chroot-ps.txt")"
     # what the compositor actually composes: libeglcompat reads back the next frame on request
-    $WD /bin/sh -c 'rm -f /tmp/eglcompat-shot.*; touch /tmp/eglcompat-shot.req; sleep 2; cat /tmp/eglcompat-shot.txt' > "$OUT/screenshot.txt" 2>&1
+    $WD /bin/sh -c 'rm -f /tmp/eglcompat-shot.*; touch /tmp/eglcompat-shot.req; i=0; while [ ! -s /tmp/eglcompat-shot.txt ] && [ $i -lt 30 ]; do sleep 0.5; i=$((i+1)); done; cat /tmp/eglcompat-shot.txt' > "$OUT/screenshot.txt" 2>&1
     $WD /bin/sh -c 'cat /tmp/eglcompat-shot.rgba' > "$OUT/screenshot.rgba" 2>/dev/null
     echo "screenshot: $(wc -c < "$OUT/screenshot.rgba") bytes, size $(head -1 "$OUT/screenshot.txt")"
     $WD timeout 4 /usr/bin/weston-debug scene-graph > "$OUT/scene.txt" 2>&1

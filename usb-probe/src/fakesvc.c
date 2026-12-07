@@ -6,6 +6,8 @@
  *        writes cgroups and kills apps, which in the chroot would be the C1's own cgroups/processes.
  *   /usr/sbin/servicemanager -> com.webos.service.servicemanager: reports an app's prerequisite
  *        services as launched (the real one starts them through systemd, which the chroot can't use).
+ *   /usr/sbin/utp-dvb -> com.webos.service.utp.boot only: bootd asks it to start the boot input (Live TV);
+ *        it reports success without touching any tuner/broadcast hardware.
  *   /usr/sbin/devicereset -> com.webos.service.devicereset: answers status queries ("not first boot after
  *        in-stop"); every reset/initialize request is logged and ignored. Also installed over the real
  *        binary inside the overlay, so a factory reset can never be triggered from the chroot.
@@ -100,6 +102,11 @@ static LSMethod dr_methods[] = {
   { NULL, NULL, 0 },
 };
 
+static LSMethod utp_methods[] = {
+  { "boot", ack, 0 }, { "getBootStatus", ack, 0 },
+  { NULL, NULL, 0 },
+};
+
 static LSMethod methods[] = {
   { "getPowerState", get_power_state, 0 },
   { "getPowerOnReason", get_power_on_reason, 0 },
@@ -123,6 +130,7 @@ int main(int argc, char **argv) {
   const char *tv_cats[] = { "/", "/power", "/power2", NULL }, *mem_cats[] = { "/", NULL };
   const char **cats = tv_cats; LSMethod *tbl = methods;
   if (strstr(me, "servicemanager")) { svc = "com.webos.service.servicemanager"; state = "reporting prerequisite services as launched"; cats = mem_cats; tbl = sm_methods; }
+  if (strstr(me, "utp-dvb")) { svc = "com.webos.service.utp.boot"; state = "acknowledging boot input requests"; cats = mem_cats; tbl = utp_methods; }
   if (strstr(me, "devicereset")) { svc = "com.webos.service.devicereset"; state = "answering queries, ignoring all reset requests"; cats = mem_cats; tbl = dr_methods; }
   if (strstr(me, "memchute")) { svc = "com.webos.memorymanager"; state = "approving all memory requests"; cats = mem_cats; tbl = mem_methods; }
   LSError e; LSErrorInit(&e);

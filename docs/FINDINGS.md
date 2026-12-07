@@ -43,7 +43,9 @@ Source files (sha256):
 | Boot sequence (bootd) | `core-boot-done` in first-use mode (`W26_FIRSTUSE=1`); normal mode stops at Live TV (`utp.boot`, no tuner service) | see §4 |
 | **sam app launches** | **works**: prerequisites met, full app scan, native Flutter apps launched | `fakesvc` + tv.model config |
 | Settings service | **works** (defaults loaded, cache files written) | accountdb + tempdb, configurator kinds, `fakesvc` devicereset |
-| **Flutter home screen** | **draws** its first-run guide (frame capture below); spinner stays on top, guide images and home content missing | in progress |
+| **Flutter home screen** | **draws** its first-run guide, seen on screen (exclusive run); home in foreground after a normal boot | content behind the guide not yet seen |
+| **Boot (normal mode)** | **completes**: all bootd signals true (`minimal-boot-done`, `boot-done`, `rest-boot-done`), spinner gone | `fakesvc` utp.boot stub; first app is Live TV (`inputcommon`) |
+| **Remote control** | **works** in webOS 26 (guide buttons and close), via LG `starfish-input` on the allowlisted `/dev/input` | power key may still reach the C1 hardware |
 | Remote / keyboard input | not started | LG `starfish-input` module + evdev |
 | Live TV, HDMI inputs, video playback, audio | out of scope for now | needs LG hardware services (o22 builds vs o20n drivers) |
 
@@ -139,6 +141,13 @@ Source files (sha256):
 - Result: the home app renders its first-run guide:
 
 ![webOS 26 home first-run guide, captured from the compositor on the C1](images/webos26-home-guide-capture.png)
+
+- Normal boot: with a `com.webos.service.utp.boot` stub (`fakesvc` as `/usr/sbin/utp-dvb`, only that
+  name, no tuner access) bootd launches `com.webos.app.inputcommon` (Live TV) as first app, emits
+  `core-boot-done` … `rest-boot-done`, and hides the boot spinner. `W26_FIRSTUSE=0` is now the normal path.
+- On screen (exclusive run): first-run guide with animated arrows, spinner (first-use mode at the time);
+  the C1 remote drives webOS 26 directly.
+- With the C1 compositor stopped, the C1 spawns ~60–100 processes/s; luna calls need generous timeouts.
 
 ## Plan
 
