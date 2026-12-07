@@ -18,7 +18,7 @@ SM=surface-manager-daemon.service
 C1_UI=${C1_UI:-sam.service webapp-mgr.service surface-manager-daemon.service}
 C1_STOPPED=""
 # diag runs next to the C1 UI: draw off-screen and hide the remote from webOS 26
-if [ "$MODE" != exclusive ]; then export FAKEDRM_OFFSCREEN=${FAKEDRM_OFFSCREEN:-1} W26_INPUT=${W26_INPUT:-0}; fi
+if [ "$MODE" != exclusive ]; then export FAKEDRM_OFFSCREEN=${FAKEDRM_OFFSCREEN:-1} W26_INPUT=${W26_INPUT:-0} W26_SKIP_GUIDE=${W26_SKIP_GUIDE:-1}; fi
 exec >"$OUT/run.log" 2>&1
 echo "### fakedrm test mode=$MODE $(date)"
 
@@ -89,9 +89,10 @@ if [ $alive = yes ]; then
     # sam's view of its prerequisites (pending requests are queued until they are met)
     $WD /bin/sh -c 'grep -E " sam .*(PREREQ|Prereq|prereq|BOOT|CONFIG|READY|ready|SCAN)" /tmp/var/log/dbg-log | tail -20' > "$OUT/sam-prereq.txt" 2>&1
     $WD /bin/sh -c 'rm -f /tmp/eglcompat-shot.*; touch /tmp/eglcompat-shot.req'   # keep the latest frame from now on
-    # apps to launch through sam, in order (system UI first, then the home screen)
+    # apps to launch through sam, in order. Home is NOT launched here: bootd launches it with {"boot":true};
+    # a launch with empty params makes home an "idle" launch that draws nothing.
     : > "$OUT/launch.out"
-    for app in ${LAUNCH:-com.webos.app.starfish_flutter_systemui com.webos.app.home}; do
+    for app in ${LAUNCH:-com.webos.app.starfish_flutter_systemui}; do
       echo "--- asking sam to launch $app"
       $WD timeout 40 /usr/bin/luna-send -n 1 -w 35000 -f luna://com.webos.applicationManager/launch \
           "{\"id\":\"$app\"}" >> "$OUT/launch.out" 2>&1

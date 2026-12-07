@@ -80,6 +80,8 @@ svc settings 3 LD_PRELOAD="$SYSTRIM:$SHIM" /usr/sbin/SettingsService
 C3=${W26_COUNTRY:-AUS}; C2=${W26_COUNTRY2:-AU}; CG=${W26_COUNTRY_GROUP:-AJ}
 oneshot set-country timeout 30 /usr/bin/luna-send -n 1 -w 25000 luna://com.webos.settingsservice/setSystemSettings \
   "{\"category\":\"option\",\"settings\":{\"country\":\"$C3\",\"countryGroup\":\"$CG\",\"smartServiceCountryCode2\":\"$C2\",\"smartServiceCountryCode3\":\"$C3\",\"localeCountryGroup\":\"langSel$CG\"}}"
+# W26_SKIP_GUIDE=1: mark the home screen's first-run guide as seen (background runs cannot close it)
+[ "${W26_SKIP_GUIDE:-0}" = 1 ] && oneshot skip-guide timeout 30 /usr/bin/luna-send -n 1 -w 25000 luna://com.webos.settingsservice/setSystemSettings '{"category":"other","settings":{"homeAppLaunched":"on"}}'
 svc bootd 2 LD_PRELOAD="$SHIM" /usr/sbin/bootd
 svc sam 4 LD_PRELOAD="$SYSTRIM $GFX" /usr/sbin/sam
 # home screen data (app row, cards); static service, so the hub never starts it on demand

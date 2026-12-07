@@ -156,6 +156,12 @@ Source files (sha256):
 - Home data: `com.webos.service.homelaunchpoints` (static service, now started after sam). With the default
   country "other" it has no app list; the country is now set from the C1's (AUS/AJ) via setSystemSettings,
   and it loads the Australian customization.
+- Black home after the guide: the test script launched home a second time with empty params, which home
+  treats as an "idle" launch (`isIdleLaunch: true`) and draws nothing. bootd already launches it correctly
+  (`{"boot":true}`); the script no longer launches home. homelaunchpoints and sam both list 7 launch points
+  (apps on the C2's separate app partitions are not in the rootfs image).
+- Exclusive run with the full C1 UI stack stopped: no C1 process left reading `/dev/input`; all three units
+  restarted cleanly afterwards.
 - Frame capture keeps the latest composed frame (≤1/s) while requested, so idle screens are captured too:
 
 ![webOS 26 after a normal boot, captured off-screen on the C1](images/webos26-home-normalboot-offscreen.png)
