@@ -1,0 +1,4 @@
+fakesvc: registered com.webos.memorymanager (as memchute), approving all memory requests
+fakesvc: //setRequiredMemory from com.webos.applicationManager payload={"preload":"partial","appType":"native_flutter","requiredMemory":0,"containerBasedApp":false,"defaultWindowType":"system_ui","appId":"com.webos.app.starfish_flutter_systemui","relaunch":false,"windowGroup":false}
+fakesvc: //setRequiredMemory from com.webos.applicationManager payload={"defaultWindowType":"minimal","appId":"com.palm.app.firstuse","requiredMemory":0,"containerBasedApp":false,"appType":"web","relaunch":false,"windowGroup":false}
+Terminated

@@ -1,0 +1,66 @@
+[509.340642000] [DEBUG] COMMAND : initctl emit --no-wait lsm-ready 
+[509.340693720] [DEBUG] TOUCH : lsm-ready
+[509.340698000] [DEBUG] Exec : /bin/touch /tmp/lsm-ready
+[509.357969420] [INFO] NOTIFY : surface-manager
+[509.368576620] [DEBUG] name(surface-manager) / pid(1871)
+[509.386026920] [FATAL] Failed in sd_pid_notify
+[509.386056460] [DEBUG] EXIT
+
+[520.339897780] [DEBUG] COMMAND : initctl emit --no-wait nyxconfig-data-ready 
+[520.339942040] [DEBUG] TOUCH : nyxconfig-data-ready
+[520.339946100] [DEBUG] Exec : /bin/touch /tmp/nyxconfig-data-ready
+[520.346822340] [DEBUG] EXIT
+
+[520.451935680] [DEBUG] COMMAND : initctl emit --no-wait hwconfig-data-ready 
+[520.451991720] [DEBUG] TOUCH : hwconfig-data-ready
+[520.451995280] [DEBUG] Exec : /bin/touch /tmp/hwconfig-data-ready
+[520.458510140] [DEBUG] EXIT
+
+[520.586056420] [DEBUG] COMMAND : initctl emit --no-wait nyxconfig-data-ready 
+[520.586080360] [DEBUG] TOUCH : nyxconfig-data-ready
+[520.586084060] [DEBUG] Exec : /bin/touch /tmp/nyxconfig-data-ready
+[520.604989200] [DEBUG] EXIT
+
+[520.668738500] [DEBUG] COMMAND : initctl emit --no-wait hwconfig-data-ready 
+[520.668766660] [DEBUG] TOUCH : hwconfig-data-ready
+[520.668770100] [DEBUG] Exec : /bin/touch /tmp/hwconfig-data-ready
+[520.688273400] [DEBUG] EXIT
+
+[521.355335140] [DEBUG] COMMAND : initctl emit --no-wait nyxconfig-data-ready 
+[521.355359480] [DEBUG] TOUCH : nyxconfig-data-ready
+[521.355363220] [DEBUG] Exec : /bin/touch /tmp/nyxconfig-data-ready
+[521.375167460] [DEBUG] EXIT
+
+[521.433865800] [DEBUG] COMMAND : initctl emit --no-wait hwconfig-data-ready 
+[521.433899500] [DEBUG] TOUCH : hwconfig-data-ready
+[521.433905000] [DEBUG] Exec : /bin/touch /tmp/hwconfig-data-ready
+[521.446520520] [DEBUG] EXIT
+
+[532.027000720] [DEBUG] COMMAND : /sbin/initctl emit --no-wait datastore-init-start 
+[532.027045380] [DEBUG] TOUCH : datastore-init-start
+[532.027049540] [DEBUG] Exec : /bin/touch /tmp/datastore-init-start
+[532.038666480] [INFO] NOBLOCK UNIT : webos-dis.target
+[532.038696540] [DEBUG] Exec : systemctl start --no-block webos-dis.target
+[532.092930780] [DEBUG] EXIT
+
+[532.104633460] [DEBUG] COMMAND : /sbin/initctl emit --no-wait core-boot-done 
+[532.104678040] [DEBUG] TOUCH : core-boot-done
+[532.104681680] [DEBUG] Exec : /bin/touch /tmp/core-boot-done
+[532.111466940] [INFO] NOBLOCK UNIT : webos-cbd.target
+[532.111498960] [DEBUG] Exec : systemctl start --no-block webos-cbd.target
+[532.126172780] [DEBUG] EXIT
+
+[532.136818060] [DEBUG] COMMAND : /sbin/initctl emit --no-wait init-boot-done 
+[532.136863760] [DEBUG] TOUCH : init-boot-done
+[532.136867560] [DEBUG] Exec : /bin/touch /tmp/init-boot-done
+[532.143184600] [INFO] NOBLOCK UNIT : webos-ibd.target
+[532.143215840] [DEBUG] Exec : systemctl start --no-block webos-ibd.target
+[532.161147580] [DEBUG] EXIT
+
+[532.175510440] [DEBUG] COMMAND : /sbin/initctl start bootd-mode BOOTMODE=firstuse --no-wait 
+[532.175554660] [DEBUG] TOUCH : firstuse
+[532.175558760] [DEBUG] Exec : /bin/touch /tmp/firstuse
+[532.183098160] [INFO] NOBLOCK UNIT : bootmode-firstuse.service
+[532.183133640] [DEBUG] Exec : systemctl start --no-block bootmode-firstuse.service
+[532.199399260] [DEBUG] EXIT
+

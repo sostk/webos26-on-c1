@@ -1,0 +1,86 @@
+INFO(977.696675840) : Utils) No HW Timer support. Use System Time
+PERFORMANCE(977.696851840) : Boot) BOOTD_START
+INFO(977.696903700) : BootSequencer) Create StarfishBootSequencer
+INFO(977.703595180) : Settings) --DeviceType=o22
+INFO(977.703660000) : Settings) --Distro=starfish
+INFO(977.703693960) : Settings) --DistroVariant=normal
+INFO(977.703720280) : Settings) --Snapshot=YES
+INFO(977.703745920) : Settings) --NFSBoot=NO
+INFO(977.703798760) : Settings) --FirstUse=YES
+INFO(977.703827180) : Settings) --Emulator=NO
+INFO(977.703852080) : Settings) --FactoryMode=NO
+INFO(977.703877460) : Settings) --NeedDataStoreInit=Needed
+INFO(977.703904740) : Settings) --TimeDiff=0.0(s) 
+ERROR(977.704071640) : BootSequencer) Failed micom_timer_Get_RTCTime
+DEBUG(978.000523900) : BootSequencer) WESTON_ENABLED
+DEBUG(978.000722480) : BootSequencer) Start StarfishBootSequencer
+DEBUG(978.001213740) : Client) registerServerStatus : com.webos.applicationManager
+DEBUG(978.001761080) : Client) registerServerStatus : com.webos.service.tvpower
+DEBUG(978.001917720) : Client) registerServerStatus : com.webos.coverUI
+DEBUG(978.002000580) : Client) registerServerStatus : com.webos.settingsservice
+PERFORMANCE(978.002107860) : Boot) check soc LM21:false
+DEBUG(978.002327900) : Client) Call luna://com.webos.service.config/getConfigs
+DEBUG(978.002423960) : Client) Request: {"configNames":["com.webos.bootManager.actionConditionConfPath"]}
+DEBUG(978.003246700) : Service) Handle-getBootStatus:Sender(com.webos.starfish.keyfilters)/Subscribed(true)
+DEBUG(978.003454220) : Service) Handle-getBootStatus:Sender(com.webos.starfish.keyfilters)/Subscribed(true)
+DEBUG(978.003658020) : Service) Handle-getBootStatus:Sender(com.webos.starfish.keyfilters)/Subscribed(true)
+DEBUG(978.003828060) : Service) Handle-getBootStatus:Sender(com.webos.starfish.keyfilters)/Subscribed(true)
+DEBUG(978.003995460) : Service) Handle-getBootStatus:Sender(com.webos.starfish.keyfilters)/Subscribed(true)
+DEBUG(978.004255120) : Service) Handle-getBootStatus:Sender(com.webos.service.config)/Subscribed(true)
+DEBUG(978.004458780) : Service) Handle-getBootStatus:Sender(com.webos.platformstarfish)/Subscribed(true)
+DEBUG(978.004593500) : BootSequencer) Same server status: 'com.webos.applicationManager' (down)
+DEBUG(978.004680060) : BootSequencer) 'com.webos.service.tvpower' is up
+DEBUG(978.004712780) : Client) Call luna://com.webos.service.tvpower/power2/getPowerState
+DEBUG(978.004809240) : BootSequencer) Same server status: 'com.webos.coverUI' (down)
+DEBUG(978.004861340) : BootSequencer) 'com.webos.settingsservice' is up
+DEBUG(978.004899320) : Client) luna://com.webos.settingsservice/batch: Request: {
+                                    "operations":[
+                                    {
+                                        "method":"getSystemSettings",
+                                        "params":{
+                                            "category":"option",
+                                            "keys":[
+                                                "quickStartMode"
+                                            ],
+                                            "subscribe":true
+                                        }
+                                    },
+                                    {
+                                        "method":"getSystemSettings",
+                                        "params":{
+                                            "category":"general",
+                                            "keys":[
+                                                "lifeOnScreenMode",
+                                            
+DEBUG(978.006752580) : Client) Response: {"missingConfigs":["com.webos.bootManager.actionConditionConfPath"],"returnValue":true,"subscribed":false}
+INFO(978.006928620) : Condition) Read configuration (/etc/palm/action-condition-weston.json)
+INFO(978.011588440) : Action) Read configuration (/etc/palm/action-condition-weston.json)
+PERFORMANCE(978.014364240) : Boot) SIGNAL_datastore-init-start
+DEBUG(978.077890540) : Utils) process (13686)(/sbin/initctl emit --no-wait datastore-init-start) exit success
+DEBUG(978.078569800) : Client) Call luna://com.webos.service.bus/signal/registerServiceCategory
+DEBUG(978.078801960) : Client) Request : {"serviceName":"com.webos.surfacemanager","category":"/"}
+PERFORMANCE(978.078871280) : Boot) SIGNAL_core-boot-done
+DEBUG(978.115072360) : Utils) process (13689)(/sbin/initctl emit --no-wait core-boot-done) exit success
+PERFORMANCE(978.116819600) : Boot) SIGNAL_init-boot-done
+DEBUG(978.158032480) : Utils) process (13692)(/sbin/initctl emit --no-wait init-boot-done) exit success
+PERFORMANCE(978.195350420) : Boot) SIGNAL_BOOTMODE=firstuse
+DEBUG(978.195571480) : Event) EventCore waits event(firstuse-ready)/timeout(60)
+DEBUG(978.198753620) : BootSequencer) Start showSpinner
+DEBUG(978.198971240) : Client) Call luna://com.webos.surfacemanager/showSpinner - Request : {"owner":"com.webos.bootManager","show":true}
+DEBUG(978.199756920) : BootSequencer) onPowerStatusChange: state(Active), subState(), subProcessing(), nextSubState(), reason(remoteKey)
+DEBUG(978.199852060) : Event) Add new event : 'powerd-ready' [Status : trigger] {}
+DEBUG(978.199891240) : Event) Trigger 'powerd-ready' event ({})
+DEBUG(978.208698340) : Client) Response : { "returnValue": true }
+DEBUG(979.659239480) : BootSequencer) 'com.webos.applicationManager' is up
+DEBUG(979.659381720) : Event) Add new event : 'sam-ready' [Status : trigger] {}
+DEBUG(979.659427540) : Event) Trigger 'sam-ready' event ({})
+DEBUG(979.659486500) : Client) Call luna://com.webos.applicationManager/getForegroundAppInfo
+DEBUG(979.706876320) : Respawn) foregroundAppId:
+DEBUG(979.707128140) : BootSequencer) foreground is empty
+DEBUG(979.707969360) : Service) Handle-getBootStatus:Sender(com.webos.applicationManager)/Subscribed(true)
+DEBUG(980.408547480) : Service) Handle-getBootStatus:Sender(com.webos.service.sdx.init)/Subscribed(true)
+DEBUG(983.905434580) : Service) Handle-getBootStatus:Sender(com.webos.lunasend-13803)/Subscribed(false)
+DEBUG(993.006059940) : Respawn) foregroundAppId:com.webos.app.home
+DEBUG(993.006319180) : BootSequencer) 'com.webos.app.home' is foreground
+DEBUG(993.006384240) : Event) Add new event : 'com.webos.app.home' [Status : trigger] {}
+DEBUG(993.006418540) : Event) Trigger 'com.webos.app.home' event ({})

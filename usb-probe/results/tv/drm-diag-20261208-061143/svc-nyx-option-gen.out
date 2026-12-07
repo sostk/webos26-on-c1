@@ -1,0 +1,7 @@
+[   843.153297]::nyxconfig-gen(1.0.0-0)
+nyxconfig-gen status=0
+[configs_generateNYXConfig] start 
+Nyx Config file generated in /var/run/tvconfig//nyx/tv.nyx.json
+[configs_generateNYXConfig] end 
+nyxconfig-gen status=1
+nyxconfig-gen status=3

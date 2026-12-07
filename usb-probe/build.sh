@@ -17,7 +17,7 @@ $CC $F -fno-builtin -shared -fPIC -o bin/libnullsafe.so src/nullsafe.c
 $CC $F -Wextra -shared -fPIC -fvisibility=hidden -Isrc/inc -Wl,--version-script=src/fakedrm.map \
     -Wl,-soname,libfakedrm.so -o bin/libfakedrm.so src/fakedrm.c -ldl -lpthread
 $CC $F -o bin/gfxtest src/gfxtest.c -ldl
-$CC $F -o bin/faketvpower src/faketvpower.c -L"$W/usr/lib" -l:libluna-service2.so.3 -l:libglib-2.0.so.0 \
+$CC $F -o bin/fakesvc src/fakesvc.c -L"$W/usr/lib" -l:libluna-service2.so.3 -l:libglib-2.0.so.0 \
     -Wl,-rpath-link,"$W/usr/lib" -Wl,--unresolved-symbols=ignore-in-shared-libs
 $CC $F -o bin/qmltest src/qmltest.c -L"$W/usr/lib" -l:libQt5Qml.so.5 -l:libQt5Quick.so.5 -l:libQt5Gui.so.5 \
     -l:libQt5Core.so.5 -Wl,-rpath-link,"$W/usr/lib" -Wl,--unresolved-symbols=ignore-in-shared-libs -Wl,--no-as-needed

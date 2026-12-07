@@ -1,0 +1,16 @@
+13186 /usr/sbin/ls-hubd --conf /etc/luna-service2/ls-hubd.conf 
+13204 /usr/bin/surface-manager --backend=drm-backend.so --socket=wayland-0 -c/tmp/weston-drm.ini --tty=1 --log=/tmp/var/log/weston.log --debug 
+13266 /usr/sbin/PmLogDaemon 
+13313 /usr/sbin/configd 
+13597 /usr/sbin/systemprofile 
+13611 /usr/sbin/SettingsService 
+13633 /usr/sbin/mojodb-luna -c /etc/palm/db8/maindb.conf 
+13656 /usr/sbin/tvpowerd 
+13665 /usr/sbin/memchute 
+13674 /usr/sbin/servicemanager 
+13683 /usr/sbin/bootd 
+13708 /usr/sbin/sam 
+13711 /usr/sbin/sdx 
+13823 /usr/bin/flutter-client -i com.webos.app.starfish_flutter_systemui {"@system_native_app":true,"reason":"undefined","interfaceVersion":2,"event":"launc
+13857 /usr/bin/flutter-client -i com.webos.app.home {"@system_native_app":true,"reason":"undefined","interfaceVersion":2,"event":"launch","appDesc":{"closeO
+13894 /usr/palm/services/com.webos.service.accountmanager/accountmanager 

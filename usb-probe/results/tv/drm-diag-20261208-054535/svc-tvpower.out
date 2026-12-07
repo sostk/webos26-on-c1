@@ -1,0 +1,14 @@
+faketvpower: registered com.webos.service.tvpower, reporting state Active
+faketvpower: /power2/getPowerState from com.webos.service.systemUIManager payload={"subscribe":true}
+faketvpower: /power2/getPowerState from com.webos.service.config payload={"subscribe":true}
+faketvpower: /power2/getPowerState from com.webos.platformstarfish payload={"subscribe":true}
+faketvpower: /power2/getPowerState from com.webos.surfacemanager payload={"subscribe":true}
+faketvpower: /power2/registerPreparePowerOff from com.webos.surfacemanager payload={"clientName":"com.webos.surfacemanager","subscribe":true}
+faketvpower: /power2/registerPreparePowerOn from com.webos.surfacemanager payload={"clientName":"com.webos.surfacemanager","subscribe":true}
+faketvpower: /power2/getPowerState from com.webos.starfish.keyfilters payload={"subscribe":true}
+faketvpower: /power2/getPowerState from com.webos.starfish.keyfilters payload={"subscribe":true}
+faketvpower: /power2/getPowerState from com.webos.bootManager payload={ "subscribe" : true }
+faketvpower: /power2/registerPreparePowerOff from com.webos.applicationManager payload={"clientName":"com.webos.applicationManager","subscribe":true}
+faketvpower: /power2/registerPreparePowerOn from com.webos.applicationManager payload={"clientName":"com.webos.applicationManager","subscribe":true}
+faketvpower: /power2/getPowerState from com.webos.applicationManager payload={"subscribe":true}
+Terminated

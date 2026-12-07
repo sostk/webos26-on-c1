@@ -1,0 +1,32 @@
+Cannot load library: libhal_ucom.so.2: cannot open shared object file: No such file or directory
+Error: Ignoring unknown command line arguments - "-F "
+[   365.222589]::hwconfig-gen(1.0.0-0)
+hwconfig-gen status=0
+hwconfig-gen status=1
+[configs_generateHwOptions] start ^^ 
+Skip to generate ToolOption. File exist on /var/run/tvconfig//hwoption/tv.hw.json
+[configs_generateHwOptions] end 
+hwconfig-gen status=2
+[HWOPT_ID_GenerateSelections] nyxDeviceInfo.getCommercialPlatformType Fail: reason(0) 
+[HWOPT_ID_GenerateSelections] nyxDeviceInfo.getCommercialMicomType Fail: reason(0) 
+commercial platform selection file is generated in /var/run/tvconfig/lls/id.hw.commercialplatform.selector
+commercial micom selection file is generated in /var/run/tvconfig/lls/id.hw.commercialmicom.selector
+commercial model selection file is generated in /var/run/tvconfig/lls/id.hw.commercialmodel.selector
+hwconfig-gen status=5
+hwconfig-gen status=4
+Cannot load library: libhal_ucom.so.2: cannot open shared object file: No such file or directory
+Error: Ignoring unknown command line arguments - "-F "
+[   365.837324]::hwconfig-gen(1.0.0-0)
+hwconfig-gen status=0
+hwconfig-gen status=1
+[configs_generateHwOptions] start ^^ 
+Skip to generate ToolOption. File exist on /var/run/tvconfig//hwoption/tv.hw.json
+[configs_generateHwOptions] end 
+hwconfig-gen status=2
+[HWOPT_ID_GenerateSelections] nyxDeviceInfo.getCommercialPlatformType Fail: reason(0) 
+[HWOPT_ID_GenerateSelections] nyxDeviceInfo.getCommercialMicomType Fail: reason(0) 
+commercial platform selection file is generated in /var/run/tvconfig/lls/id.hw.commercialplatform.selector
+commercial micom selection file is generated in /var/run/tvconfig/lls/id.hw.commercialmicom.selector
+commercial model selection file is generated in /var/run/tvconfig/lls/id.hw.commercialmodel.selector
+hwconfig-gen status=5
+hwconfig-gen status=4

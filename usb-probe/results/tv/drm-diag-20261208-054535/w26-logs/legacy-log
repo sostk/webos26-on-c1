@@ -1,0 +1,15 @@
+Dec  7 18:45:50 user.crit nyx-option-gen 7419 (nyx-option-gen) PBNJSON src/pbnjson_c/jobject.c:368 :: reference counter messed up - memory corruption and/or random crashes are possible
+Dec  7 18:45:50 user.crit hw-option-gen 7429 (hw-option-gen) PBNJSON src/pbnjson_c/jobject.c:368 :: reference counter messed up - memory corruption and/or random crashes are possible
+Dec  7 18:45:52 user.crit profile_generator 7699 (profile_generator) PBNJSON src/pbnjson_c/jobject.c:674 :: Attempt to cast null 0xf7036218 to object
+Dec  7 18:45:52 user.crit surface-manager 7336 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:674 :: Attempt to cast null 0xf61d5218 to object
+Dec  7 18:45:52 user.crit surface-manager 7336 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:674 :: Attempt to cast null 0xf61d5218 to object
+Dec  7 18:45:52 user.crit surface-manager 7336 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:675 :: Attempt to cast type 4 to object (5)
+Dec  7 18:45:52 user.crit surface-manager 7336 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:674 :: Attempt to cast null 0xf61d5218 to object
+Dec  7 18:45:52 user.crit surface-manager 7336 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:674 :: Attempt to cast null 0xf61d5218 to object
+Dec  7 18:45:52 user.crit surface-manager 7336 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:674 :: Attempt to cast null 0xf61d5218 to object
+Dec  7 18:45:52 user.crit surface-manager 7336 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:674 :: Attempt to cast null 0xf61d5218 to object
+Dec  7 18:45:54 user.crit SettingsService 7710 (SettingsService) PBNJSON src/pbnjson_c/jobject.c:674 :: Attempt to cast null 0xf7277238 to object
+Dec  7 18:45:54 user.crit SettingsService 7710 (SettingsService) PBNJSON src/pbnjson_c/jobject.c:674 :: Attempt to cast null 0xf7277218 to object
+Dec  7 18:45:54 user.crit SettingsService 7710 (SettingsService) PBNJSON src/pbnjson_c/jobject.c:674 :: Attempt to cast null 0xf7277218 to object
+Dec  7 18:46:01 user.crit surface-manager 7336 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:1016 :: Attempt to get array size of non-array 0xf61d5238
+Dec  7 18:46:01 user.crit surface-manager 7336 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:1016 :: Attempt to get array size of non-array 0xf61d5238

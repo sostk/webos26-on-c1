@@ -1,0 +1,10 @@
+9115 /usr/sbin/ls-hubd --conf /etc/luna-service2/ls-hubd.conf 
+9133 /usr/bin/surface-manager --backend=drm-backend.so --socket=wayland-0 -c/tmp/weston-drm.ini --tty=1 --log=/tmp/var/log/weston.log --debug 
+9204 /usr/sbin/PmLogDaemon 
+9247 /usr/sbin/configd 
+9503 /usr/sbin/systemprofile 
+9517 /usr/sbin/SettingsService 
+9528 /usr/sbin/mojodb-luna -c /etc/palm/db8/maindb.conf 
+9542 /usr/sbin/tvpowerd 
+9551 /usr/sbin/bootd 
+9565 /usr/sbin/sam 

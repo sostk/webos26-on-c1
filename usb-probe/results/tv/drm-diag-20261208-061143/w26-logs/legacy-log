@@ -1,0 +1,16 @@
+Dec  7 19:11:58 user.crit hw-option-gen 11270 (hw-option-gen) PBNJSON src/pbnjson_c/jobject.c:368 :: reference counter messed up - memory corruption and/or random crashes are possible
+Dec  7 19:12:01 user.crit profile_generator 11573 (profile_generator) PBNJSON src/pbnjson_c/jobject.c:674 :: Attempt to cast null 0xf6f0a218 to object
+Dec  7 19:12:01 user.crit surface-manager 11168 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:674 :: Attempt to cast null 0xf5ce7218 to object
+Dec  7 19:12:01 user.crit surface-manager 11168 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:674 :: Attempt to cast null 0xf5ce7218 to object
+Dec  7 19:12:01 user.crit surface-manager 11168 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:675 :: Attempt to cast type 4 to object (5)
+Dec  7 19:12:01 user.crit surface-manager 11168 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:674 :: Attempt to cast null 0xf5ce7218 to object
+Dec  7 19:12:01 user.crit surface-manager 11168 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:674 :: Attempt to cast null 0xf5ce7218 to object
+Dec  7 19:12:01 user.crit surface-manager 11168 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:674 :: Attempt to cast null 0xf5ce7218 to object
+Dec  7 19:12:01 user.crit surface-manager 11168 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:674 :: Attempt to cast null 0xf5ce7218 to object
+Dec  7 19:12:03 user.crit SettingsService 11587 (SettingsService) PBNJSON src/pbnjson_c/jobject.c:674 :: Attempt to cast null 0xf6fbe238 to object
+Dec  7 19:12:03 user.crit SettingsService 11587 (SettingsService) PBNJSON src/pbnjson_c/jobject.c:674 :: Attempt to cast null 0xf6fbe218 to object
+Dec  7 19:12:03 user.crit SettingsService 11587 (SettingsService) PBNJSON src/pbnjson_c/jobject.c:674 :: Attempt to cast null 0xf6fbe218 to object
+Dec  7 19:12:12 user.crit surface-manager 11168 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:1016 :: Attempt to get array size of non-array 0xf5ce7238
+Dec  7 19:12:12 user.crit surface-manager 11168 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:1016 :: Attempt to get array size of non-array 0xf5ce7238
+Dec  7 19:12:12 user.crit surface-manager 11168 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:1016 :: Attempt to get array size of non-array 0xf5ce7238
+Dec  7 19:12:12 user.crit surface-manager 11168 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:1016 :: Attempt to get array size of non-array 0xf5ce7238

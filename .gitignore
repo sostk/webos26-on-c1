@@ -21,3 +21,6 @@ messages.*
 !/tools/glibc/build.sh
 !/tools/glibc/patch-image.sh
 !/tools/glibc/patches/
+
+# configd logs include factory data (serial number) from the C1
+configd.log

@@ -1,0 +1,359 @@
+{ "id":1, "type":"weston_output", "name":"TV-1" }
+{ "T":[561, 933408180], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[561, 933310000] }
+{ "T":[561, 942680260], "N":"core_repaint_begin", "wo":1 }
+{ "T":[561, 962767180], "N":"core_repaint_posted", "wo":1 }
+{ "T":[561, 962959740], "N":"core_repaint_req", "wo":1 }
+{ "T":[561, 966740560], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[561, 966644000] }
+{ "T":[561, 975914160], "N":"core_repaint_begin", "wo":1 }
+{ "T":[561, 996125540], "N":"core_repaint_posted", "wo":1 }
+{ "T":[561, 996353860], "N":"core_repaint_req", "wo":1 }
+{ "T":[562, 75560], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[561, 999977000] }
+{ "T":[562, 9273520], "N":"core_repaint_begin", "wo":1 }
+{ "T":[562, 29446600], "N":"core_repaint_posted", "wo":1 }
+{ "T":[562, 29635780], "N":"core_repaint_req", "wo":1 }
+{ "T":[562, 33417820], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[562, 33310000] }
+{ "T":[562, 42637100], "N":"core_repaint_begin", "wo":1 }
+{ "T":[562, 62776680], "N":"core_repaint_posted", "wo":1 }
+{ "T":[562, 62968300], "N":"core_repaint_req", "wo":1 }
+{ "T":[562, 66739580], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[562, 66644000] }
+{ "T":[562, 75905480], "N":"core_repaint_begin", "wo":1 }
+{ "T":[562, 96100800], "N":"core_repaint_posted", "wo":1 }
+{ "T":[562, 96324360], "N":"core_repaint_req", "wo":1 }
+{ "T":[562, 100083200], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[562, 99977000] }
+{ "T":[562, 109267320], "N":"core_repaint_begin", "wo":1 }
+{ "T":[562, 129448680], "N":"core_repaint_posted", "wo":1 }
+{ "T":[562, 129640780], "N":"core_repaint_req", "wo":1 }
+{ "T":[562, 133413800], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[562, 133310000] }
+{ "T":[562, 142626580], "N":"core_repaint_begin", "wo":1 }
+{ "T":[562, 162776820], "N":"core_repaint_posted", "wo":1 }
+{ "T":[562, 162969220], "N":"core_repaint_req", "wo":1 }
+{ "T":[562, 166746240], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[562, 166644000] }
+{ "T":[562, 175969060], "N":"core_repaint_begin", "wo":1 }
+{ "T":[562, 196105620], "N":"core_repaint_posted", "wo":1 }
+{ "T":[562, 196578680], "N":"core_repaint_req", "wo":1 }
+{ "T":[562, 200082340], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[562, 199977000] }
+{ "T":[562, 209286060], "N":"core_repaint_begin", "wo":1 }
+{ "T":[562, 229433340], "N":"core_repaint_posted", "wo":1 }
+{ "T":[562, 229607440], "N":"core_repaint_req", "wo":1 }
+{ "T":[562, 233413420], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[562, 233310000] }
+{ "T":[562, 242634120], "N":"core_repaint_begin", "wo":1 }
+{ "T":[562, 262790920], "N":"core_repaint_posted", "wo":1 }
+{ "T":[562, 262962560], "N":"core_repaint_req", "wo":1 }
+{ "T":[562, 266734100], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[562, 266644000] }
+{ "T":[562, 275914400], "N":"core_repaint_begin", "wo":1 }
+{ "T":[562, 296046760], "N":"core_repaint_posted", "wo":1 }
+{ "T":[562, 296219800], "N":"core_repaint_req", "wo":1 }
+{ "T":[562, 300091880], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[562, 299977000] }
+{ "T":[562, 309328560], "N":"core_repaint_begin", "wo":1 }
+{ "T":[562, 329373620], "N":"core_repaint_posted", "wo":1 }
+{ "T":[562, 329550600], "N":"core_repaint_req", "wo":1 }
+{ "T":[562, 333417020], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[562, 333310000] }
+{ "T":[562, 342637860], "N":"core_repaint_begin", "wo":1 }
+{ "T":[562, 362730100], "N":"core_repaint_posted", "wo":1 }
+{ "T":[562, 362900540], "N":"core_repaint_req", "wo":1 }
+{ "T":[562, 366739600], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[562, 366644000] }
+{ "T":[562, 375921660], "N":"core_repaint_begin", "wo":1 }
+{ "T":[562, 396046260], "N":"core_repaint_posted", "wo":1 }
+{ "T":[562, 396219100], "N":"core_repaint_req", "wo":1 }
+{ "T":[562, 400060380], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[562, 399977000] }
+{ "T":[562, 409232180], "N":"core_repaint_begin", "wo":1 }
+{ "T":[562, 429389200], "N":"core_repaint_posted", "wo":1 }
+{ "T":[562, 429600880], "N":"core_repaint_req", "wo":1 }
+{ "T":[562, 433403900], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[562, 433310000] }
+{ "T":[562, 442582960], "N":"core_repaint_begin", "wo":1 }
+{ "T":[562, 462732260], "N":"core_repaint_posted", "wo":1 }
+{ "T":[562, 462908420], "N":"core_repaint_req", "wo":1 }
+{ "T":[562, 466734760], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[562, 466644000] }
+{ "T":[562, 475905080], "N":"core_repaint_begin", "wo":1 }
+{ "T":[562, 496046640], "N":"core_repaint_posted", "wo":1 }
+{ "T":[562, 496222320], "N":"core_repaint_req", "wo":1 }
+{ "T":[562, 500060460], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[562, 499977000] }
+{ "T":[562, 509266500], "N":"core_repaint_begin", "wo":1 }
+{ "T":[562, 529373620], "N":"core_repaint_posted", "wo":1 }
+{ "T":[562, 529549460], "N":"core_repaint_req", "wo":1 }
+{ "T":[562, 533402380], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[562, 533310000] }
+{ "T":[562, 542573120], "N":"core_repaint_begin", "wo":1 }
+{ "T":[562, 562708740], "N":"core_repaint_posted", "wo":1 }
+{ "T":[562, 562883420], "N":"core_repaint_req", "wo":1 }
+{ "T":[562, 566733100], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[562, 566644000] }
+{ "T":[562, 576003760], "N":"core_repaint_begin", "wo":1 }
+{ "T":[562, 596052240], "N":"core_repaint_posted", "wo":1 }
+{ "T":[562, 596333360], "N":"core_repaint_req", "wo":1 }
+{ "T":[562, 600097060], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[562, 599977000] }
+{ "T":[562, 609329620], "N":"core_repaint_begin", "wo":1 }
+{ "T":[562, 629636520], "N":"core_repaint_posted", "wo":1 }
+{ "T":[562, 629809680], "N":"core_repaint_req", "wo":1 }
+{ "T":[562, 633409540], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[562, 633310000] }
+{ "T":[562, 642648940], "N":"core_repaint_begin", "wo":1 }
+{ "T":[562, 662803240], "N":"core_repaint_posted", "wo":1 }
+{ "T":[562, 663002340], "N":"core_repaint_req", "wo":1 }
+{ "T":[562, 666745900], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[562, 666644000] }
+{ "T":[562, 675962300], "N":"core_repaint_begin", "wo":1 }
+{ "T":[562, 696042940], "N":"core_repaint_posted", "wo":1 }
+{ "T":[562, 696216880], "N":"core_repaint_req", "wo":1 }
+{ "T":[562, 700062900], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[562, 699977000] }
+{ "T":[562, 709263300], "N":"core_repaint_begin", "wo":1 }
+{ "T":[562, 729455920], "N":"core_repaint_posted", "wo":1 }
+{ "T":[562, 729653440], "N":"core_repaint_req", "wo":1 }
+{ "T":[562, 733412040], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[562, 733310000] }
+{ "T":[562, 742657800], "N":"core_repaint_begin", "wo":1 }
+{ "T":[562, 762797740], "N":"core_repaint_posted", "wo":1 }
+{ "T":[562, 762994400], "N":"core_repaint_req", "wo":1 }
+{ "T":[562, 766745200], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[562, 766644000] }
+{ "T":[562, 775976940], "N":"core_repaint_begin", "wo":1 }
+{ "T":[562, 796188720], "N":"core_repaint_posted", "wo":1 }
+{ "T":[562, 796456160], "N":"core_repaint_req", "wo":1 }
+{ "T":[562, 800443180], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[562, 799977000] }
+{ "T":[562, 809642940], "N":"core_repaint_begin", "wo":1 }
+{ "T":[562, 829428620], "N":"core_repaint_posted", "wo":1 }
+{ "T":[562, 829625360], "N":"core_repaint_req", "wo":1 }
+{ "T":[562, 833409220], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[562, 833310000] }
+{ "T":[562, 842639160], "N":"core_repaint_begin", "wo":1 }
+{ "T":[562, 862795040], "N":"core_repaint_posted", "wo":1 }
+{ "T":[562, 863002400], "N":"core_repaint_req", "wo":1 }
+{ "T":[562, 866720560], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[562, 866644000] }
+{ "T":[562, 875921760], "N":"core_repaint_begin", "wo":1 }
+{ "T":[562, 896116080], "N":"core_repaint_posted", "wo":1 }
+{ "T":[562, 896348260], "N":"core_repaint_req", "wo":1 }
+{ "T":[562, 900100840], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[562, 899977000] }
+{ "T":[562, 909305940], "N":"core_repaint_begin", "wo":1 }
+{ "T":[562, 929878800], "N":"core_repaint_posted", "wo":1 }
+{ "T":[562, 930180860], "N":"core_repaint_req", "wo":1 }
+{ "T":[562, 933390400], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[562, 933310000] }
+{ "T":[562, 942521960], "N":"core_repaint_begin", "wo":1 }
+{ "T":[562, 963449900], "N":"core_repaint_posted", "wo":1 }
+{ "T":[562, 963648200], "N":"core_repaint_req", "wo":1 }
+{ "T":[562, 966731520], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[562, 966644000] }
+{ "T":[562, 975875700], "N":"core_repaint_begin", "wo":1 }
+{ "T":[562, 996131100], "N":"core_repaint_posted", "wo":1 }
+{ "T":[562, 996359980], "N":"core_repaint_req", "wo":1 }
+{ "T":[563, 74820], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[562, 999977000] }
+{ "T":[563, 9299280], "N":"core_repaint_begin", "wo":1 }
+{ "T":[563, 29485540], "N":"core_repaint_posted", "wo":1 }
+{ "T":[563, 29708600], "N":"core_repaint_req", "wo":1 }
+{ "T":[563, 33414040], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[563, 33310000] }
+{ "T":[563, 42634860], "N":"core_repaint_begin", "wo":1 }
+{ "T":[563, 62802000], "N":"core_repaint_posted", "wo":1 }
+{ "T":[563, 63030680], "N":"core_repaint_req", "wo":1 }
+{ "T":[563, 66751640], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[563, 66644000] }
+{ "T":[563, 75953620], "N":"core_repaint_begin", "wo":1 }
+{ "T":[563, 96115120], "N":"core_repaint_posted", "wo":1 }
+{ "T":[563, 96461440], "N":"core_repaint_req", "wo":1 }
+{ "T":[563, 100108400], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[563, 99977000] }
+{ "T":[563, 109320080], "N":"core_repaint_begin", "wo":1 }
+{ "T":[563, 129393180], "N":"core_repaint_posted", "wo":1 }
+{ "T":[563, 129602360], "N":"core_repaint_req", "wo":1 }
+{ "T":[563, 133400540], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[563, 133310000] }
+{ "T":[563, 142558720], "N":"core_repaint_begin", "wo":1 }
+{ "T":[563, 162878020], "N":"core_repaint_posted", "wo":1 }
+{ "T":[563, 163088800], "N":"core_repaint_req", "wo":1 }
+{ "T":[563, 166738400], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[563, 166644000] }
+{ "T":[563, 175893700], "N":"core_repaint_begin", "wo":1 }
+{ "T":[563, 196061400], "N":"core_repaint_posted", "wo":1 }
+{ "T":[563, 196384920], "N":"core_repaint_req", "wo":1 }
+{ "T":[563, 200052060], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[563, 199977000] }
+{ "T":[563, 209195340], "N":"core_repaint_begin", "wo":1 }
+{ "T":[563, 229392840], "N":"core_repaint_posted", "wo":1 }
+{ "T":[563, 229632440], "N":"core_repaint_req", "wo":1 }
+{ "T":[563, 233397800], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[563, 233310000] }
+{ "T":[563, 242546100], "N":"core_repaint_begin", "wo":1 }
+{ "T":[563, 262736560], "N":"core_repaint_posted", "wo":1 }
+{ "T":[563, 263094740], "N":"core_repaint_req", "wo":1 }
+{ "T":[563, 266744280], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[563, 266644000] }
+{ "T":[563, 275918160], "N":"core_repaint_begin", "wo":1 }
+{ "T":[563, 296035620], "N":"core_repaint_posted", "wo":1 }
+{ "T":[563, 296238400], "N":"core_repaint_req", "wo":1 }
+{ "T":[563, 300058520], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[563, 299977000] }
+{ "T":[563, 309659280], "N":"core_repaint_begin", "wo":1 }
+{ "T":[563, 329440920], "N":"core_repaint_posted", "wo":1 }
+{ "T":[563, 329634820], "N":"core_repaint_req", "wo":1 }
+{ "T":[563, 333397820], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[563, 333310000] }
+{ "T":[563, 342645340], "N":"core_repaint_begin", "wo":1 }
+{ "T":[563, 362945140], "N":"core_repaint_posted", "wo":1 }
+{ "T":[563, 363146660], "N":"core_repaint_req", "wo":1 }
+{ "T":[563, 366740400], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[563, 366644000] }
+{ "T":[563, 376060540], "N":"core_repaint_begin", "wo":1 }
+{ "T":[563, 396119040], "N":"core_repaint_posted", "wo":1 }
+{ "T":[563, 396691480], "N":"core_repaint_req", "wo":1 }
+{ "T":[563, 400071420], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[563, 399977000] }
+{ "T":[563, 409271740], "N":"core_repaint_begin", "wo":1 }
+{ "T":[563, 429463840], "N":"core_repaint_posted", "wo":1 }
+{ "T":[563, 430184220], "N":"core_repaint_req", "wo":1 }
+{ "T":[563, 433404060], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[563, 433310000] }
+{ "T":[563, 442601780], "N":"core_repaint_begin", "wo":1 }
+{ "T":[563, 462721860], "N":"core_repaint_posted", "wo":1 }
+{ "T":[563, 462922180], "N":"core_repaint_req", "wo":1 }
+{ "T":[563, 466747380], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[563, 466644000] }
+{ "T":[563, 475940100], "N":"core_repaint_begin", "wo":1 }
+{ "T":[563, 496117460], "N":"core_repaint_posted", "wo":1 }
+{ "T":[563, 496314300], "N":"core_repaint_req", "wo":1 }
+{ "T":[563, 500085000], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[563, 499977000] }
+{ "T":[563, 509282000], "N":"core_repaint_begin", "wo":1 }
+{ "T":[563, 530183060], "N":"core_repaint_posted", "wo":1 }
+{ "T":[563, 530420040], "N":"core_repaint_req", "wo":1 }
+{ "T":[563, 533395460], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[563, 533310000] }
+{ "T":[563, 542551320], "N":"core_repaint_begin", "wo":1 }
+{ "T":[563, 563643800], "N":"core_repaint_posted", "wo":1 }
+{ "T":[563, 563845560], "N":"core_repaint_req", "wo":1 }
+{ "T":[563, 566732640], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[563, 566644000] }
+{ "T":[563, 575902960], "N":"core_repaint_begin", "wo":1 }
+{ "T":[563, 596856620], "N":"core_repaint_posted", "wo":1 }
+{ "T":[563, 597135880], "N":"core_repaint_req", "wo":1 }
+{ "T":[563, 600067420], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[563, 599977000] }
+{ "T":[563, 609218820], "N":"core_repaint_begin", "wo":1 }
+{ "T":[563, 629380040], "N":"core_repaint_posted", "wo":1 }
+{ "T":[563, 629554720], "N":"core_repaint_req", "wo":1 }
+{ "T":[563, 633408280], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[563, 633310000] }
+{ "T":[563, 642613760], "N":"core_repaint_begin", "wo":1 }
+{ "T":[563, 662707460], "N":"core_repaint_posted", "wo":1 }
+{ "T":[563, 662878200], "N":"core_repaint_req", "wo":1 }
+{ "T":[563, 666733260], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[563, 666644000] }
+{ "T":[563, 675912040], "N":"core_repaint_begin", "wo":1 }
+{ "T":[563, 696051080], "N":"core_repaint_posted", "wo":1 }
+{ "T":[563, 696219080], "N":"core_repaint_req", "wo":1 }
+{ "T":[563, 700144560], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[563, 699977000] }
+{ "T":[563, 709318480], "N":"core_repaint_begin", "wo":1 }
+{ "T":[563, 729381500], "N":"core_repaint_posted", "wo":1 }
+{ "T":[563, 729557440], "N":"core_repaint_req", "wo":1 }
+{ "T":[563, 733402040], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[563, 733310000] }
+{ "T":[563, 742618260], "N":"core_repaint_begin", "wo":1 }
+{ "T":[563, 762706520], "N":"core_repaint_posted", "wo":1 }
+{ "T":[563, 762879300], "N":"core_repaint_req", "wo":1 }
+{ "T":[563, 766745200], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[563, 766644000] }
+{ "T":[563, 775940640], "N":"core_repaint_begin", "wo":1 }
+{ "T":[563, 796056480], "N":"core_repaint_posted", "wo":1 }
+{ "T":[563, 796229880], "N":"core_repaint_req", "wo":1 }
+{ "T":[563, 800088020], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[563, 799977000] }
+{ "T":[563, 809310400], "N":"core_repaint_begin", "wo":1 }
+{ "T":[563, 829385840], "N":"core_repaint_posted", "wo":1 }
+{ "T":[563, 829557920], "N":"core_repaint_req", "wo":1 }
+{ "T":[563, 833412280], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[563, 833310000] }
+{ "T":[563, 842635940], "N":"core_repaint_begin", "wo":1 }
+{ "T":[563, 862723060], "N":"core_repaint_posted", "wo":1 }
+{ "T":[563, 862896480], "N":"core_repaint_req", "wo":1 }
+{ "T":[563, 866734220], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[563, 866644000] }
+{ "T":[563, 875933840], "N":"core_repaint_begin", "wo":1 }
+{ "T":[563, 896560460], "N":"core_repaint_posted", "wo":1 }
+{ "T":[563, 896867920], "N":"core_repaint_req", "wo":1 }
+{ "T":[563, 900075380], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[563, 899977000] }
+{ "T":[563, 909222600], "N":"core_repaint_begin", "wo":1 }
+{ "T":[563, 929406140], "N":"core_repaint_posted", "wo":1 }
+{ "T":[563, 929640540], "N":"core_repaint_req", "wo":1 }
+{ "T":[563, 933393100], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[563, 933310000] }
+{ "T":[563, 942582880], "N":"core_repaint_begin", "wo":1 }
+{ "T":[563, 962737140], "N":"core_repaint_posted", "wo":1 }
+{ "T":[563, 962902840], "N":"core_repaint_req", "wo":1 }
+{ "T":[563, 966736340], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[563, 966644000] }
+{ "T":[563, 975946700], "N":"core_repaint_begin", "wo":1 }
+{ "T":[563, 996381740], "N":"core_repaint_posted", "wo":1 }
+{ "T":[563, 996544200], "N":"core_repaint_req", "wo":1 }
+{ "T":[564, 66540], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[563, 999977000] }
+{ "T":[564, 9237760], "N":"core_repaint_begin", "wo":1 }
+{ "T":[564, 29686360], "N":"core_repaint_posted", "wo":1 }
+{ "T":[564, 29851440], "N":"core_repaint_req", "wo":1 }
+{ "T":[564, 33399420], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[564, 33310000] }
+{ "T":[564, 42603680], "N":"core_repaint_begin", "wo":1 }
+{ "T":[564, 62708840], "N":"core_repaint_posted", "wo":1 }
+{ "T":[564, 62872940], "N":"core_repaint_req", "wo":1 }
+{ "T":[564, 66743640], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[564, 66644000] }
+{ "T":[564, 75963880], "N":"core_repaint_begin", "wo":1 }
+{ "T":[564, 96066840], "N":"core_repaint_posted", "wo":1 }
+{ "T":[564, 96239220], "N":"core_repaint_req", "wo":1 }
+{ "T":[564, 100068480], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[564, 99977000] }
+{ "T":[564, 109269660], "N":"core_repaint_begin", "wo":1 }
+{ "T":[564, 129375780], "N":"core_repaint_posted", "wo":1 }
+{ "T":[564, 129613220], "N":"core_repaint_req", "wo":1 }
+{ "T":[564, 133396260], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[564, 133310000] }
+{ "T":[564, 142581060], "N":"core_repaint_begin", "wo":1 }
+{ "T":[564, 162716660], "N":"core_repaint_posted", "wo":1 }
+{ "T":[564, 162888240], "N":"core_repaint_req", "wo":1 }
+{ "T":[564, 166741360], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[564, 166644000] }
+{ "T":[564, 175966020], "N":"core_repaint_begin", "wo":1 }
+{ "T":[564, 196339640], "N":"core_repaint_posted", "wo":1 }
+{ "T":[564, 196510380], "N":"core_repaint_req", "wo":1 }
+{ "T":[564, 200067280], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[564, 199977000] }
+{ "T":[564, 209243720], "N":"core_repaint_begin", "wo":1 }
+{ "T":[564, 229384720], "N":"core_repaint_posted", "wo":1 }
+{ "T":[564, 229622620], "N":"core_repaint_req", "wo":1 }
+{ "T":[564, 233397560], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[564, 233310000] }
+{ "T":[564, 242594120], "N":"core_repaint_begin", "wo":1 }
+{ "T":[564, 263048600], "N":"core_repaint_posted", "wo":1 }
+{ "T":[564, 263216140], "N":"core_repaint_req", "wo":1 }
+{ "T":[564, 266734900], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[564, 266644000] }
+{ "T":[564, 275932040], "N":"core_repaint_begin", "wo":1 }
+{ "T":[564, 296051760], "N":"core_repaint_posted", "wo":1 }
+{ "T":[564, 296288320], "N":"core_repaint_req", "wo":1 }
+{ "T":[564, 300072160], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[564, 299977000] }
+{ "T":[564, 309248660], "N":"core_repaint_begin", "wo":1 }
+{ "T":[564, 329417680], "N":"core_repaint_posted", "wo":1 }
+{ "T":[564, 329590840], "N":"core_repaint_req", "wo":1 }
+{ "T":[564, 333400080], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[564, 333310000] }
+{ "T":[564, 342577100], "N":"core_repaint_begin", "wo":1 }
+{ "T":[564, 363468280], "N":"core_repaint_posted", "wo":1 }
+{ "T":[564, 363639160], "N":"core_repaint_req", "wo":1 }
+{ "T":[564, 366725780], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[564, 366644000] }
+{ "T":[564, 375901240], "N":"core_repaint_begin", "wo":1 }
+{ "T":[564, 396929920], "N":"core_repaint_posted", "wo":1 }
+{ "T":[564, 397108000], "N":"core_repaint_req", "wo":1 }
+{ "T":[564, 400059360], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[564, 399977000] }
+{ "T":[564, 409204020], "N":"core_repaint_begin", "wo":1 }
+{ "T":[564, 429927740], "N":"core_repaint_posted", "wo":1 }
+{ "T":[564, 430135480], "N":"core_repaint_req", "wo":1 }
+{ "T":[564, 433397420], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[564, 433310000] }
+{ "T":[564, 442612700], "N":"core_repaint_begin", "wo":1 }
+{ "T":[564, 462708520], "N":"core_repaint_posted", "wo":1 }
+{ "T":[564, 462971080], "N":"core_repaint_req", "wo":1 }
+{ "T":[564, 466728520], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[564, 466644000] }
+{ "T":[564, 475915660], "N":"core_repaint_begin", "wo":1 }
+{ "T":[564, 496049800], "N":"core_repaint_posted", "wo":1 }
+{ "T":[564, 496218180], "N":"core_repaint_req", "wo":1 }
+{ "T":[564, 500081920], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[564, 499977000] }
+{ "T":[564, 509287020], "N":"core_repaint_begin", "wo":1 }
+{ "T":[564, 529382740], "N":"core_repaint_posted", "wo":1 }
+{ "T":[564, 529550360], "N":"core_repaint_req", "wo":1 }
+{ "T":[564, 533410580], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[564, 533310000] }
+{ "T":[564, 542630660], "N":"core_repaint_begin", "wo":1 }
+{ "T":[564, 562728960], "N":"core_repaint_posted", "wo":1 }
+{ "T":[564, 562959900], "N":"core_repaint_req", "wo":1 }
+{ "T":[564, 566731200], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[564, 566644000] }
+{ "T":[564, 575917300], "N":"core_repaint_begin", "wo":1 }
+{ "T":[564, 596496580], "N":"core_repaint_posted", "wo":1 }
+{ "T":[564, 596664800], "N":"core_repaint_req", "wo":1 }
+{ "T":[564, 600080520], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[564, 599977000] }
+{ "T":[564, 609274420], "N":"core_repaint_begin", "wo":1 }
+{ "T":[564, 629675980], "N":"core_repaint_posted", "wo":1 }
+{ "T":[564, 629853980], "N":"core_repaint_req", "wo":1 }
+{ "T":[564, 634206740], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[564, 633310000] }
+{ "T":[564, 642443700], "N":"core_repaint_begin", "wo":1 }
+{ "T":[564, 663040800], "N":"core_repaint_posted", "wo":1 }
+{ "T":[564, 663212300], "N":"core_repaint_req", "wo":1 }
+{ "T":[564, 666732680], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[564, 666644000] }
+{ "T":[564, 675954260], "N":"core_repaint_begin", "wo":1 }
+{ "T":[564, 696140020], "N":"core_repaint_posted", "wo":1 }
+{ "T":[564, 696425040], "N":"core_repaint_req", "wo":1 }
+{ "T":[564, 700047360], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[564, 699977000] }
+{ "T":[564, 709198220], "N":"core_repaint_begin", "wo":1 }
+{ "T":[564, 729451040], "N":"core_repaint_posted", "wo":1 }
+{ "T":[564, 729696280], "N":"core_repaint_req", "wo":1 }
+{ "T":[564, 733394740], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[564, 733310000] }
+{ "T":[564, 742563780], "N":"core_repaint_begin", "wo":1 }
+{ "T":[564, 762698640], "N":"core_repaint_posted", "wo":1 }
+{ "T":[564, 762936460], "N":"core_repaint_req", "wo":1 }
+{ "T":[564, 766735440], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[564, 766644000] }
+{ "T":[564, 776046920], "N":"core_repaint_begin", "wo":1 }
+{ "T":[564, 796518420], "N":"core_repaint_posted", "wo":1 }
+{ "T":[564, 796689560], "N":"core_repaint_req", "wo":1 }
+{ "T":[564, 800094940], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[564, 799977000] }
+{ "T":[564, 809285140], "N":"core_repaint_begin", "wo":1 }
+{ "T":[564, 829366000], "N":"core_repaint_posted", "wo":1 }
+{ "T":[564, 829600580], "N":"core_repaint_req", "wo":1 }
+{ "T":[564, 833396520], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[564, 833310000] }
+{ "T":[564, 842600700], "N":"core_repaint_begin", "wo":1 }
+{ "T":[564, 862696240], "N":"core_repaint_posted", "wo":1 }
+{ "T":[564, 862869940], "N":"core_repaint_req", "wo":1 }
+{ "T":[564, 866737080], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[564, 866644000] }
+{ "T":[564, 876124400], "N":"core_repaint_begin", "wo":1 }
+{ "T":[564, 896037520], "N":"core_repaint_posted", "wo":1 }
+{ "T":[564, 896270740], "N":"core_repaint_req", "wo":1 }
+{ "T":[564, 900227400], "N":"core_repaint_finished", "wo":1, "vblank_monotonic":[564, 899977000] }
+Terminated

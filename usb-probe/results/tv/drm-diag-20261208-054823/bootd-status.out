@@ -1,0 +1,19 @@
+{
+    "firstAppId": "",
+    "returnValue": true,
+    "powerStatus": "unknown",
+    "signals": {
+        "datastore-init-start": true,
+        "data-migration-start": false,
+        "rest-boot-done": false,
+        "boot-done": false,
+        "init-boot-done": false,
+        "core-boot-done": false,
+        "minimal-boot-done": false,
+        "snapshot-resume-done": true
+    },
+    "subscribed": false,
+    "bootStatus": "normal",
+    "firstAppLaunched": false,
+    "bootTarget": "hardware"
+}

@@ -1,0 +1,45 @@
+[185.729861080] [DEBUG] COMMAND : initctl emit --no-wait lsm-ready 
+[185.729909920] [DEBUG] TOUCH : lsm-ready
+[185.729913880] [DEBUG] Exec : /bin/touch /tmp/lsm-ready
+[185.742895500] [INFO] NOTIFY : surface-manager
+[185.748363020] [DEBUG] name(surface-manager) / pid(1871)
+[185.757649240] [FATAL] Failed in sd_pid_notify
+[185.757677160] [DEBUG] EXIT
+
+[196.764260460] [DEBUG] COMMAND : initctl emit --no-wait nyxconfig-data-ready 
+[196.764307960] [DEBUG] TOUCH : nyxconfig-data-ready
+[196.764311540] [DEBUG] Exec : /bin/touch /tmp/nyxconfig-data-ready
+[196.776408060] [DEBUG] EXIT
+
+[196.899097700] [DEBUG] COMMAND : initctl emit --no-wait hwconfig-data-ready 
+[196.899143540] [DEBUG] TOUCH : hwconfig-data-ready
+[196.899147140] [DEBUG] Exec : /bin/touch /tmp/hwconfig-data-ready
+[196.906170640] [DEBUG] EXIT
+
+[197.044693520] [DEBUG] COMMAND : initctl emit --no-wait nyxconfig-data-ready 
+[197.044737380] [DEBUG] TOUCH : nyxconfig-data-ready
+[197.044741860] [DEBUG] Exec : /bin/touch /tmp/nyxconfig-data-ready
+[197.064189100] [DEBUG] EXIT
+
+[197.114380960] [DEBUG] COMMAND : initctl emit --no-wait hwconfig-data-ready 
+[197.114406520] [DEBUG] TOUCH : hwconfig-data-ready
+[197.114410560] [DEBUG] Exec : /bin/touch /tmp/hwconfig-data-ready
+[197.133240600] [DEBUG] EXIT
+
+[197.619419580] [DEBUG] COMMAND : initctl emit --no-wait nyxconfig-data-ready 
+[197.619445380] [DEBUG] TOUCH : nyxconfig-data-ready
+[197.619449200] [DEBUG] Exec : /bin/touch /tmp/nyxconfig-data-ready
+[197.639074280] [DEBUG] EXIT
+
+[197.686365540] [DEBUG] COMMAND : initctl emit --no-wait hwconfig-data-ready 
+[197.686390040] [DEBUG] TOUCH : hwconfig-data-ready
+[197.686393780] [DEBUG] Exec : /bin/touch /tmp/hwconfig-data-ready
+[197.705643200] [DEBUG] EXIT
+
+[208.264983500] [DEBUG] COMMAND : /sbin/initctl emit --no-wait data-migration-start 
+[208.265026860] [DEBUG] TOUCH : data-migration-start
+[208.265030540] [DEBUG] Exec : /bin/touch /tmp/data-migration-start
+[208.271294260] [INFO] NOBLOCK UNIT : data-migration.target
+[208.271326740] [DEBUG] Exec : systemctl start --no-block data-migration.target
+[208.385095420] [DEBUG] EXIT
+

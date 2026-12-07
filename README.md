@@ -25,7 +25,7 @@ github.com/openlgtv/epk2extract), built binaries in `usb-probe/bin/`.
 | `w26c1shim.c` | gbm stubs, LG luna-service2 compat, Qt 5.12.3↔5.12.12 font-engine forwarders |
 | `fakedrm.c` | user-space DRM/KMS + GBM + udev emulation → Weston drm-backend on Mali fbdev |
 | `eglcompat.c` | hide `EGL_EXT_platform_base`; retry Wayland-buffer EGLImage import without `PLANE_WL` |
-| `faketvpower.c` | stand-in `com.webos.service.tvpower` reporting "Active"; never touches hardware |
+| `fakesvc.c` | stand-in services, role by install name: `tvpowerd` (power "Active", never acts on power requests), `memchute` (memory manager, approves requests, no cgroups/kills), `servicemanager` (prerequisite services "launched") |
 | `nullsafe.c` | debug preload: `strlen(NULL)` → 0 (LG compositor logs a NULL string) |
 | `qmltest.c` | header-less QML viewer (QQuickView or QQmlApplicationEngine) against webOS 26 Qt |
 | `gfxtest.c` | EGL pbuffer and plugin-load probe |
@@ -48,7 +48,7 @@ Copy `usb-probe/` to the stick (with `webos26-rootfs-k44.sqfs` and `bin/`), then
 ```sh
 sh drm-test.sh diag                       # webOS 26 compositor on fake DRM, C1 UI keeps running
 CLIENT=qmlwin sh drm-test.sh exclusive    # C1 UI stopped, webOS 26 compositor + test app on screen, C1 UI restored
-CLIENT=sam SECS=90 sh drm-test.sh diag    # + core services (w26svc.sh), ask sam to launch the Flutter system UI
+W26_FIRSTUSE=1 CLIENT=sam SECS=60 sh drm-test.sh diag   # + core services (w26svc.sh); sam launches the Flutter system UI and home
 ```
 
 Logs land in `drm-<mode>-<time>/` on the stick. Nothing is written to the TV's flash; a reboot clears everything.

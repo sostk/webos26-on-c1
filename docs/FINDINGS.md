@@ -38,9 +38,11 @@ Source files (sha256):
 | **webOS 26 compositor on its real DRM backend** | **works, on screen, ~60 fps** | `libfakedrm.so` (user-space DRM/KMS/GBM → Mali fbdev) |
 | webOS 26 app windows (Qt, `webos` shell integration, appId, GPU buffers) | **works, on screen** | `libeglcompat.so` for a Mali import quirk |
 | Core services: PmLogDaemon, configd, systemprofile, SettingsService, db8, bootd, sam | **running**, 27 services on the bus | `w26svc.sh` |
-| Power service | faked (`faketvpower`, reports "Active") | real `tvpowerd` drives power hardware |
-| Boot sequence (bootd) | reaches `core-boot-done`; was stuck in first-use mode | `ran-firstuse` flag added — untested yet |
-| Flutter system UI / home screen | starts, creates its SYSTEM_UI window and GPU buffers, waits for boot | in progress |
+| Power, memory manager, service manager | faked (`fakesvc`) | real ones drive power hardware / write cgroups and kill processes / use systemd |
+| Model/factory config (`tv.model.*`) | copied from the C1's RAM copy (`/var/run/tvconfig/lls`) | normally written by `lowlevelstorage` from raw flash (not run) |
+| Boot sequence (bootd) | `core-boot-done` in first-use mode (`W26_FIRSTUSE=1`); normal mode stops at Live TV (`utp.boot`, no tuner service) | see §4 |
+| **sam app launches** | **works**: prerequisites met, full app scan, native Flutter apps launched | `fakesvc` + tv.model config |
+| **Flutter system UI + home screen** | **running**, both mapped full screen with GPU buffers in the webOS 26 compositor (home focused, foreground) | not yet watched on screen |
 | Remote / keyboard input | not started | LG `starfish-input` module + evdev |
 | Live TV, HDMI inputs, video playback, audio | out of scope for now | needs LG hardware services (o22 builds vs o20n drivers) |
 
@@ -99,14 +101,30 @@ Source files (sha256):
   answers `Active`, ignores reboot/power-off/screen-off). With it bootd reads `state(Active)`, shows the boot
   spinner, emits `core-boot-done`/`init-boot-done`, then waits in `BOOTMODE=firstuse` for the setup wizard.
   Next run sets `/var/luna/preferences/ran-firstuse` for a normal boot (first app `com.webos.app.home`).
-- The Flutter system UI (`flutter-client -i com.webos.app.starfish_flutter_systemui`) connects, binds the
-  webOS protocols, creates a `_WEBOS_WINDOW_TYPE_SYSTEM_UI` surface and allocates GPU buffers, then waits
-  for the boot/app-manager state before drawing.
+- Boot markers (all in the chroot's RAM overlay): `/var/luna/preferences/ran-firstuse` (skips the setup
+  wizard), `/mnt/lg/cmn_data/platform_upgrade/ran_data_migration` and `ran_broadcast_data_migration`
+  (bootd waits 60 s for them otherwise).
+- Normal boot: bootd picks the first app from `/var/luna/preferences/general` (`physicalLastInputApp`,
+  default Live TV) and asks `com.webos.service.utp.boot` to start it — no tuner service here, so it waits.
+  Something at startup also deletes a pre-seeded `general`. First-use mode (`W26_FIRSTUSE=1`) avoids
+  this: bootd emits `core-boot-done` early, which is what sam's `BootStatus` prerequisite needs.
+- sam's prerequisites: BootStatus, core ConfigInfo, TV ConfigInfo, HWInfo. Until all are met every request
+  is queued ("received message, but will handle later"). ConfigInfo needs `tv.model.supportDvrReady`, which
+  comes from configd's `/var/run/tvconfig/lls` layer → copied from the C1's own RAM copy.
+- sam's launch pipeline: prelaunch → service prelauncher (`servicemanager/launchPrerequisiteServices`) →
+  memory check (`memorymanager/setRequiredMemory`) → native launch. Both services are `fakesvc` roles.
+- Result: sam forks `flutter-client -i com.webos.app.starfish_flutter_systemui` and `-i com.webos.app.home`;
+  both connect, map full-screen surfaces (`SYSTEM_UI`, `CARD`) with EGL buffers; home is the focused
+  foreground app. bootd additionally asks for `com.palm.app.firstuse` (a web app; no web runtime yet).
+- The chroot shares the host PID namespace: bootd's priority manager renices processes by name, including
+  the C1's own `sam`/`surface-manager` (harmless, reset by reboot). A PID namespace would avoid it.
+- Logs: the chroot's PmLogDaemon writes to `/tmp/var/log/dbg-log` inside the chroot (collected into
+  `w26-logs/` by drm-test.sh).
 - `sdx` (LG server data exchange) gets bus-activated once sam runs; it talks to LG's servers like on a real TV.
 
 ## Plan
 
-1. Finish the boot: normal boot mode → `sam` launches home + Flutter system UI.
+1. ~~Finish the boot: `sam` launches home + Flutter system UI~~ (done in diag mode); watch it on screen.
 2. Remote input (LG `starfish-input` module, evdev devices).
 3. Persistent data on USB (ext4 image on the stick as the overlay upper layer).
 4. "Dual boot" by USB takeover: a small Homebrew Channel startup hook that, only when the webOS 26 stick is

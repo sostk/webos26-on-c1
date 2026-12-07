@@ -1,0 +1,240 @@
+INFO(376.277876940) : Utils) No HW Timer support. Use System Time
+PERFORMANCE(376.278051080) : Boot) BOOTD_START
+INFO(376.278106980) : BootSequencer) Create StarfishBootSequencer
+INFO(376.280638720) : Settings) --DeviceType=o22
+INFO(376.280766720) : Settings) --Distro=starfish
+INFO(376.280795180) : Settings) --DistroVariant=normal
+INFO(376.280821800) : Settings) --Snapshot=YES
+INFO(376.280847780) : Settings) --NFSBoot=NO
+INFO(376.280872820) : Settings) --FirstUse=NO
+INFO(376.280898180) : Settings) --Emulator=NO
+INFO(376.280923260) : Settings) --FactoryMode=NO
+INFO(376.280948880) : Settings) --NeedDataStoreInit=Needed
+INFO(376.280975600) : Settings) --TimeDiff=0.0(s) 
+ERROR(376.281153900) : BootSequencer) Failed micom_timer_Get_RTCTime
+DEBUG(377.000658060) : BootSequencer) WESTON_ENABLED
+DEBUG(377.000700400) : BootSequencer) Start StarfishBootSequencer
+DEBUG(377.000868380) : Client) registerServerStatus : com.webos.applicationManager
+DEBUG(377.001295880) : Client) registerServerStatus : com.webos.service.tvpower
+DEBUG(377.001369260) : Client) registerServerStatus : com.webos.coverUI
+DEBUG(377.001412580) : Client) registerServerStatus : com.webos.settingsservice
+PERFORMANCE(377.001453920) : Boot) check soc LM21:false
+DEBUG(377.001783440) : Client) Call luna://com.webos.service.config/getConfigs
+DEBUG(377.001851980) : Client) Request: {"configNames":["com.webos.bootManager.actionConditionConfPath"]}
+DEBUG(377.002501620) : Service) Handle-getBootStatus:Sender(com.webos.starfish.keyfilters)/Subscribed(true)
+DEBUG(377.002651660) : Service) Handle-getBootStatus:Sender(com.webos.starfish.keyfilters)/Subscribed(true)
+DEBUG(377.002804140) : Service) Handle-getBootStatus:Sender(com.webos.starfish.keyfilters)/Subscribed(true)
+DEBUG(377.002936780) : Service) Handle-getBootStatus:Sender(com.webos.starfish.keyfilters)/Subscribed(true)
+DEBUG(377.003068820) : Service) Handle-getBootStatus:Sender(com.webos.starfish.keyfilters)/Subscribed(true)
+DEBUG(377.003273180) : Service) Handle-getBootStatus:Sender(com.webos.platformstarfish)/Subscribed(true)
+DEBUG(377.003435420) : Service) Handle-getBootStatus:Sender(com.webos.service.config)/Subscribed(true)
+DEBUG(377.006017040) : BootSequencer) Same server status: 'com.webos.applicationManager' (down)
+DEBUG(377.006060440) : BootSequencer) 'com.webos.service.tvpower' is up
+DEBUG(377.006069520) : Client) Call luna://com.webos.service.tvpower/power2/getPowerState
+DEBUG(377.006187020) : BootSequencer) Same server status: 'com.webos.coverUI' (down)
+DEBUG(377.006212220) : BootSequencer) 'com.webos.settingsservice' is up
+DEBUG(377.006226740) : Client) luna://com.webos.settingsservice/batch: Request: {
+                                    "operations":[
+                                    {
+                                        "method":"getSystemSettings",
+                                        "params":{
+                                            "category":"option",
+                                            "keys":[
+                                                "quickStartMode"
+                                            ],
+                                            "subscribe":true
+                                        }
+                                    },
+                                    {
+                                        "method":"getSystemSettings",
+                                        "params":{
+                                            "category":"general",
+                                            "keys":[
+                                                "lifeOnScreenMode",
+                                            
+DEBUG(377.006595460) : Client) Response: {"missingConfigs":["com.webos.bootManager.actionConditionConfPath"],"returnValue":true,"subscribed":false}
+INFO(377.006655100) : Condition) Read configuration (/etc/palm/action-condition-weston.json)
+INFO(377.013589840) : Action) Read configuration (/etc/palm/action-condition-weston.json)
+DEBUG(377.016501900) : BootSequencer) wait file 'ran_data_migration'
+DEBUG(377.016537280) : Event) '/mnt/lg/cmn_data/platform_upgrade/ran_data_migration' file is already created
+DEBUG(377.016591160) : BootSequencer) wait file 'ran_broadcast_data_migration'
+DEBUG(377.016602060) : Event) '/mnt/lg/cmn_data/platform_upgrade/ran_broadcast_data_migration' file is already created
+DEBUG(377.016613440) : Priority) RefreshProcessInfoMap start
+DEBUG(377.032611860) : Priority) RefreshProcessInfoMap finish: Total(143)
+DEBUG(377.032817140) : Priority) Adjust process(sam, 2098) to priority(-19)
+DEBUG(377.032871720) : Priority) Adjust process(surface-manager, 1871) to priority(-19)
+DEBUG(377.032879480) : Priority) Adjust process(surface-manager, 9133) to priority(-19)
+ERROR(377.032889120) : Priority) Cannot find process(flutter-client) info
+DEBUG(377.033052000) : Priority) ClearProcessInfoMap : map size(0)
+PERFORMANCE(377.033069720) : Boot) SIGNAL_datastore-init-start
+DEBUG(377.096071560) : Utils) process (9554)(/sbin/initctl emit --no-wait datastore-init-start) exit success
+DEBUG(377.096522780) : Client) luna://com.webos.service.systemprofile/getProfiles: Request:{"names":["seniorMode","kidsMode","tunerless","defaultApps","rollingScreen","welcomeVideo"],"subscribe":true}
+DEBUG(377.099514540) : BootSequencer) onPowerStatusChange: state(Active), subState(), subProcessing(), nextSubState(), reason(remoteKey)
+DEBUG(377.099571840) : Event) Add new event : 'powerd-ready' [Status : trigger] {}
+DEBUG(377.099582200) : Event) Trigger 'powerd-ready' event ({})
+DEBUG(377.101202420) : Client) Response:{"subscribed":true,"returnValue":true,"missingProfiles":["seniorMode","kidsMode","tunerless","defaultApps","rollingScreen","welcomeVideo"]}
+ERROR(377.101271720) : Client) Fail to parse response from system profile
+DEBUG(377.101377320) : Event) 'powerd-ready' event is already completed
+INFO(377.101384460) : BootSequencer) Register Conditions
+DEBUG(377.101416420) : Condition) Start condition (Auto Browser - Browser)
+DEBUG(377.101432140) : Event) No event status : 'Auto Browser - ON'
+DEBUG(377.101442280) : Condition) Start condition (Auto Browser - Fullscreen)
+DEBUG(377.101448280) : Event) No event status : 'Auto Browser - ON'
+DEBUG(377.101454840) : Condition) Start condition (Auto Browser - OFF)
+ERROR(377.101633500) : Condition) Failed to parse file (/var/luna/preferences/hotelMode)
+DEBUG(377.101685920) : Event) Add new event : 'Auto Browser - OFF' [Status : trigger] {}
+DEBUG(377.101695820) : Event) Trigger 'Auto Browser - OFF' event ({})
+DEBUG(377.101708480) : Condition) Start condition (Auto Browser - ON)
+ERROR(377.101813400) : Condition) Failed to access file (/var/luna/preferences/hotelMode)
+DEBUG(377.101877680) : Event) Add new event : 'Auto Browser - ON', [Status : clear]
+DEBUG(377.101889180) : Condition) Start condition (Auto Browser - Url)
+DEBUG(377.101903300) : Condition) Start condition (BNO - OFF)
+ERROR(377.101991180) : Condition) Failed to parse file (/var/luna/preferences/other)
+DEBUG(377.102039000) : Event) Add new event : 'BNO - OFF' [Status : trigger] {}
+DEBUG(377.102048040) : Event) Trigger 'BNO - OFF' event ({})
+DEBUG(377.102058280) : Condition) Start condition (BNO - ON)
+ERROR(377.102134380) : Condition) Failed to access file (/var/luna/preferences/other)
+DEBUG(377.102180360) : Event) Add new event : 'BNO - ON', [Status : clear]
+DEBUG(377.102190960) : Condition) Start condition (EWBS - OFF)
+DEBUG(377.102200080) : Event) No event status : 'PowerOnReason'
+DEBUG(377.102206560) : Condition) Start condition (EWBS - ON)
+DEBUG(377.102214300) : Event) No event status : 'PowerOnReason'
+DEBUG(377.102219900) : Condition) Start condition (EWBS Channel)
+DEBUG(377.102228120) : Event) No event status : 'EWBS - ON'
+DEBUG(377.102234700) : Condition) Start condition (HotelMode Default App)
+DEBUG(377.102243080) : Event) No event status : 'HotelMode Default Input - ON'
+DEBUG(377.102249360) : Condition) Start condition (HotelMode Default Channel)
+DEBUG(377.102255100) : Event) No event status : 'HotelMode Default Input - ON'
+DEBUG(377.102260520) : Condition) Start condition (HotelMode Default Input - OFF)
+ERROR(377.102382480) : Condition) Failed to parse file (/var/luna/preferences/hotelMode)
+DEBUG(377.102440300) : Event) Add new event : 'HotelMode Default Input - OFF' [Status : trigger] {}
+DEBUG(377.102449800) : Event) Trigger 'HotelMode Default Input - OFF' event ({})
+DEBUG(377.102460820) : Condition) Start condition (HotelMode Default Input - ON)
+ERROR(377.102578000) : Condition) Failed to access file (/var/luna/preferences/hotelMode)
+DEBUG(377.102642680) : Event) Add new event : 'HotelMode Default Input - ON', [Status : clear]
+DEBUG(377.102654360) : Condition) Start condition (HotelMode Volume)
+DEBUG(377.102661860) : Event) No event status : 'HotelMode Volume - ON'
+DEBUG(377.102668620) : Condition) Start condition (HotelMode Volume - ON)
+ERROR(377.102799440) : Condition) Failed to access file (/var/luna/preferences/hotelMode)
+DEBUG(377.102869940) : Event) Add new event : 'HotelMode Volume - ON', [Status : clear]
+DEBUG(377.102881340) : Condition) Start condition (Hotkey)
+DEBUG(377.102888200) : Event) No event status : 'PowerOnReason'
+DEBUG(377.102894100) : Condition) Start condition (Last App AppId)
+ERROR(377.103070480) : Condition) Failed to access file (/var/luna/preferences/last_foreground_app_id.json)
+DEBUG(377.103117900) : Event) Add new event : 'Last App AppId', [Status : clear]
+DEBUG(377.103129800) : Condition) Start condition (Last App Booting)
+DEBUG(377.103136300) : Event) No event status : 'PowerOnReason'
+DEBUG(377.103141360) : Condition) Start condition (Last Input App)
+ERROR(377.103255460) : Condition) Failed to access file (/var/luna/preferences/general)
+DEBUG(377.103322760) : Condition) Set default value ("com.webos.app.livetv")
+DEBUG(377.103354020) : Event) Add new event : 'Last Input App' [Status : trigger] "com.webos.app.livetv"
+DEBUG(377.103363040) : Event) Trigger 'Last Input App' event ("com.webos.app.livetv")
+DEBUG(377.103373440) : Condition) Start condition (OTT GIP)
+ERROR(377.103452620) : Condition) Failed to access file (/var/luna/preferences/general)
+DEBUG(377.103515100) : Event) Add new event : 'OTT GIP' [Status : trigger] {}
+DEBUG(377.103524440) : Event) Trigger 'OTT GIP' event ({})
+DEBUG(377.103542880) : Event) Add new event : 'OTT GIP - OFF' [Status : trigger] {}
+DEBUG(377.103550340) : Event) Trigger 'OTT GIP - OFF' event ({})
+DEBUG(377.103563220) : Event) Add new event : 'OTT GIP - ON', [Status : clear]
+DEBUG(377.103573360) : Condition) Start condition (OnTimer - OFF)
+DEBUG(377.103582120) : Event) No event status : 'PowerOnReason'
+DEBUG(377.103587740) : Condition) Start condition (OnTimer - ON)
+DEBUG(377.103595820) : Event) No event status : 'PowerOnReason'
+DEBUG(377.103600800) : Condition) Start condition (OnTimer AppId)
+DEBUG(377.103607820) : Event) No event status : 'OnTimer - ON'
+DEBUG(377.103613820) : Condition) Start condition (OnTimer Channel)
+DEBUG(377.103619380) : Event) No event status : 'OnTimer - ON'
+DEBUG(377.103624840) : Condition) Start condition (OnTimer GIP - OFF)
+DEBUG(377.103632320) : Event) No event status : 'OnTimer - ON'
+DEBUG(377.103637800) : Condition) Start condition (OnTimer GIP - ON)
+DEBUG(377.103644720) : Event) No event status : 'OnTimer - ON'
+DEBUG(377.103649760) : Condition) Start condition (OnTimer Volume)
+DEBUG(377.103656500) : Event) No event status : 'OnTimer - ON'
+DEBUG(377.103661480) : Condition) Start condition (PowerOnReason)
+DEBUG(377.103747880) : Client) Call luna://com.webos.service.tvpower/power/getPowerOnReason
+DEBUG(377.104072560) : Client) Request : {}
+DEBUG(377.104204980) : Client) Response : Success ({"returnValue":true,"subscribed":false,"reason":"remoteKey","powerOnReason":"remoteKey"})
+DEBUG(377.104240540) : Event) Add new event : 'PowerOnReason' [Status : trigger] {"subscribed":false,"returnValue":true,"reason":"remoteKey","powerOnReason":"remoteKey"}
+DEBUG(377.104251560) : Event) Trigger 'PowerOnReason' event ({"subscribed":false,"returnValue":true,"reason":"remoteKey","powerOnReason":"remoteKey"})
+DEBUG(377.104265720) : Condition) Condition (EWBS - OFF) is ready to execute
+DEBUG(377.104427520) : Event) Add new event : 'EWBS - OFF' [Status : trigger] "remoteKey"
+DEBUG(377.104437000) : Event) Trigger 'EWBS - OFF' event ("remoteKey")
+DEBUG(377.104462600) : Condition) Condition (EWBS - ON) is ready to execute
+DEBUG(377.104580100) : Event) Add new event : 'EWBS - ON', [Status : clear]
+DEBUG(377.104594520) : Condition) Condition (Hotkey) is ready to execute
+DEBUG(377.104730220) : Settings) path not exist
+DEBUG(377.104758680) : Event) Add new event : 'Hotkey' [Status : trigger] {}
+DEBUG(377.104766980) : Event) Trigger 'Hotkey' event ({})
+DEBUG(377.104784500) : Event) Add new event : 'Hotkey - OFF' [Status : trigger] {}
+DEBUG(377.104792100) : Event) Trigger 'Hotkey - OFF' event ({})
+DEBUG(377.104804760) : Event) Add new event : 'Hotkey - ON', [Status : clear]
+DEBUG(377.104818080) : Condition) Condition (Last App Booting) is ready to execute
+DEBUG(377.104931620) : Event) Add new event : 'Last App Booting' [Status : trigger] {}
+DEBUG(377.104940940) : Event) Trigger 'Last App Booting' event ({})
+DEBUG(377.104960980) : Event) Add new event : 'Last App Booting - OFF' [Status : trigger] {}
+DEBUG(377.104968680) : Event) Trigger 'Last App Booting - OFF' event ({})
+DEBUG(377.104983180) : Event) Add new event : 'Last App Booting - ON', [Status : clear]
+DEBUG(377.104996800) : Condition) Condition (OnTimer - OFF) is ready to execute
+DEBUG(377.105119580) : Event) Add new event : 'OnTimer - OFF' [Status : trigger] "remoteKey"
+DEBUG(377.105129260) : Event) Trigger 'OnTimer - OFF' event ("remoteKey")
+DEBUG(377.105141820) : Condition) Condition (OnTimer - ON) is ready to execute
+DEBUG(377.105246300) : Event) Add new event : 'OnTimer - ON', [Status : clear]
+DEBUG(377.105258040) : Condition) Start condition (Remind - OFF)
+DEBUG(377.105267800) : Condition) Condition (Remind - OFF) is ready to execute
+DEBUG(377.105374440) : Event) Add new event : 'Remind - OFF' [Status : trigger] "remoteKey"
+DEBUG(377.105384580) : Event) Trigger 'Remind - OFF' event ("remoteKey")
+DEBUG(377.105393900) : Condition) Start condition (Remind - ON)
+DEBUG(377.105403780) : Condition) Condition (Remind - ON) is ready to execute
+DEBUG(377.105508820) : Event) Add new event : 'Remind - ON', [Status : clear]
+DEBUG(377.105519800) : Condition) Start condition (Remind AppId)
+DEBUG(377.105530840) : Condition) Start condition (Remind Channel)
+DEBUG(377.105540140) : Condition) Start condition (Remind Volume)
+DEBUG(377.105554940) : Client) Call luna://com.webos.service.tvpower/power/getPowerOnReason
+DEBUG(377.105589380) : Client) Request:{}
+DEBUG(377.105913900) : Client) Response:{"returnValue":true,"subscribed":false,"reason":"remoteKey","powerOnReason":"remoteKey"}
+DEBUG(377.105967200) : Action) Check action is ready (Input App)
+DEBUG(377.105990480) : Action) Action (Input App) - condition (Hotkey - OFF) : ok
+DEBUG(377.105998860) : Action) Action (Input App) - condition (OTT GIP - OFF) : ok
+DEBUG(377.106005480) : Action) Action (Input App) - condition (OnTimer - OFF) : ok
+DEBUG(377.106011940) : Action) Action (Input App) - condition (Remind - OFF) : ok
+DEBUG(377.106018300) : Action) Action (Input App) - condition (EWBS - OFF) : ok
+DEBUG(377.106026680) : Action) Action (Input App) - condition (BNO - OFF) : ok
+DEBUG(377.106035100) : Action) Action (Input App) - condition (Auto Browser - OFF) : ok
+DEBUG(377.106043320) : Action) Action (Input App) - condition (HotelMode Default Input - OFF) : ok
+DEBUG(377.106050520) : Action) Action (Input App) - condition (Last App Booting - OFF) : ok
+DEBUG(377.106057900) : Action) Action (Input App) - condition (Last Input App) : ok
+DEBUG(377.106073520) : Client) Call luna://com.webos.service.config/getConfigs
+DEBUG(377.106171900) : Client) Request: {"configNames":["com.webos.service.tvpower.fullHomeBootingPowerOnReasons"]}
+DEBUG(377.107023240) : Client) Response: {"subscribed":false,"configs":{"com.webos.service.tvpower.fullHomeBootingPowerOnReasons":["aiKey","commerAlram","homing","lastPowerOn","localKey","micomPower","remoteKey","seniorHelp"]},"returnValue":true}
+ERROR(377.107120020) : Settings) getHomeAutoLaunch: homeAutoLaunch not get
+ERROR(377.107187320) : Settings) File Access Failed(/var/luna/preferences/general)
+DEBUG(377.107215220) : Settings) getHomeAutoLaunch: homeAutoLaunch : 
+ERROR(377.107234860) : Settings) getSelectedInputApp: selectedInputApp not get
+ERROR(377.107267420) : Settings) File Access Failed(/var/luna/preferences/general)
+DEBUG(377.107293620) : Settings) getSelectedInputApp: selectedInputApp : 
+ERROR(377.107302720) : Settings) File Access Failed(/var/luna/preferences/general)
+DEBUG(377.107329580) : Action) Check action is ready (Input App)
+DEBUG(377.107349580) : Action) Action (Input App) - condition (Hotkey - OFF) : ok
+DEBUG(377.107358740) : Action) Action (Input App) - condition (OTT GIP - OFF) : ok
+DEBUG(377.107365640) : Action) Action (Input App) - condition (OnTimer - OFF) : ok
+DEBUG(377.107372200) : Action) Action (Input App) - condition (Remind - OFF) : ok
+DEBUG(377.107379100) : Action) Action (Input App) - condition (EWBS - OFF) : ok
+DEBUG(377.107387120) : Action) Action (Input App) - condition (BNO - OFF) : ok
+DEBUG(377.107395360) : Action) Action (Input App) - condition (Auto Browser - OFF) : ok
+DEBUG(377.107403400) : Action) Action (Input App) - condition (HotelMode Default Input - OFF) : ok
+DEBUG(377.107411120) : Action) Action (Input App) - condition (Last App Booting - OFF) : ok
+DEBUG(377.107418000) : Action) Action (Input App) - condition (Last Input App) : ok
+ERROR(377.107430460) : Settings) File Access Failed(/var/luna/preferences/option)
+ERROR(377.107509940) : Settings) getLgChannelAutoLaunch: lgChannelAutoLaunch not get
+ERROR(377.107543180) : Settings) File Access Failed(/var/luna/preferences/general)
+DEBUG(377.107568740) : Settings) getLgChannelAutoLaunch: lgChannelAutoLaunch : 
+DEBUG(377.107622520) : Client) Call luna://com.webos.service.utp.boot/boot
+DEBUG(377.107698760) : Client) Request:{"appId":"com.webos.app.livetv","channelId":"","deviceId":"DTV"}
+DEBUG(378.238282120) : BootSequencer) 'com.webos.applicationManager' is up
+DEBUG(378.238340520) : Event) Add new event : 'sam-ready' [Status : trigger] {}
+DEBUG(378.238350320) : Event) Trigger 'sam-ready' event ({})
+DEBUG(378.238384720) : Client) Call luna://com.webos.applicationManager/getForegroundAppInfo
+DEBUG(378.300451940) : Service) Handle-getBootStatus:Sender(com.webos.applicationManager)/Subscribed(true)
+DEBUG(378.302953300) : Respawn) foregroundAppId:
+DEBUG(378.303341700) : BootSequencer) foreground is empty
+DEBUG(382.537192080) : Service) Handle-getBootStatus:Sender(com.webos.lunasend-9608)/Subscribed(false)

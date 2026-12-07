@@ -1,0 +1,32 @@
+HUB CLIENTS:
+PID       	SERVICE NAME                  	EXE                                	TYPE                	UNIQUE NAME         
+13597     	com.webos.service.systemprofile	/usr/sbin/systemprofile            	static              	mxG4f1lF            
+13204     	com.webos.service.systemUIManager	/usr/bin/surface-manager           	static              	PxvtCaeH            
+13313     	com.webos.service.config      	/usr/sbin/configd                  	static              	LE6aKY84            
+13204     	com.webos.platformstarfish    	/usr/bin/surface-manager           	unknown/client only 	JgmIS6sb            
+13674     	com.webos.service.servicemanager	/usr/sbin/servicemanager           	static              	V5g2TfHn            
+13708     	com.webos.applicationManager  	/usr/sbin/sam                      	static              	PVdq8se2            
+13762     	com.webos.monitor13762        	/usr/sbin/ls-monitor               	unknown/client only 	V3PGBSzx            
+13204     	com.webos.surfacemanager.extended	/usr/bin/surface-manager           	static              	c9YPtAtr            
+13204     	com.webos.surfacemanager.screenSaver	/usr/bin/surface-manager           	static              	cianHE4j            
+13204     	com.webos.surfacemanager.input	/usr/bin/surface-manager           	static              	SQ7rojeU            
+13683     	com.webos.bootManager         	/usr/sbin/bootd                    	static              	E08XaH3M            
+13204     	com.webos.surfacemanager.home 	/usr/bin/surface-manager           	static              	yANFH5Ua            
+13204     	com.webos.service.recent      	/usr/bin/surface-manager           	static              	mErCKhnj            
+13204     	com.webos.surfacemanager      	/usr/bin/surface-manager           	static              	vDwZzlMa            
+13204     	com.webos.surfacemanager.windowext	/usr/bin/surface-manager           	unknown/client only 	6tmsPQem            
+13204     	com.webos.starfish.keyfilters 	/usr/bin/surface-manager           	static              	iEWsJ8kE            
+13711     	com.webos.smc.13711.sync      	/usr/sbin/sdx                      	unknown/client only 	lXlrpZSE            
+13204     	com.webos.keyfilter.magicnumber	/usr/bin/surface-manager           	static              	BJ4JWHfl            
+13611     	com.lge.settingsservice       	/usr/sbin/SettingsService          	static              	kL2zZ4gA            
+13611     	com.webos.service.settings    	/usr/sbin/SettingsService          	static              	EEZ5PQwi            
+13656     	com.webos.service.tvpower     	/usr/sbin/tvpowerd                 	static              	RHv0JZ8V            
+13665     	com.webos.memorymanager       	/usr/sbin/memchute                 	static              	ohaB8Wrl            
+13611     	com.webos.settingsservice     	/usr/sbin/SettingsService          	static              	f0GxXOzH            
+13633     	com.palm.db                   	/usr/sbin/mojodb-luna              	static              	MFMzG7Ey            
+13711     	com.webos.smc.13711           	/usr/sbin/sdx                      	unknown/client only 	233BwfBS            
+13708     	com.webos.service.systemmanager	/usr/sbin/sam                      	static              	ydV48Kpb            
+13708     	com.webos.service.applicationManager	/usr/sbin/sam                      	static              	WO9FNCNb            
+13708     	com.webos.service.applicationmanager	/usr/sbin/sam                      	static              	CV7kmA4j            
+13711     	com.webos.service.sdx.init    	/usr/sbin/sdx                      	unknown/client only 	3KfPW2yh            
+

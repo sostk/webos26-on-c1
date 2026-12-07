@@ -1,0 +1,16 @@
+Error: Ignoring unknown command line arguments - "-F "
+[   843.484724]::nyxconfig-gen(1.0.0-0)
+nyxconfig-gen status=0
+[configs_generateNYXConfig] start 
+Skip to generate Nyx configuration. File exist on /var/run/tvconfig//nyx/tv.nyx.json
+[configs_generateNYXConfig] end 
+nyxconfig-gen status=1
+nyxconfig-gen status=3
+Error: Ignoring unknown command line arguments - "-F "
+[   844.255685]::nyxconfig-gen(1.0.0-0)
+nyxconfig-gen status=0
+[configs_generateNYXConfig] start 
+Skip to generate Nyx configuration. File exist on /var/run/tvconfig//nyx/tv.nyx.json
+[configs_generateNYXConfig] end 
+nyxconfig-gen status=1
+nyxconfig-gen status=3

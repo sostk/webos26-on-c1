@@ -1,0 +1,14 @@
+total 5
+drwxr-xr-x    1 root     root            80 Dec  7 19:14 .
+drwxr-xr-x    1 root     root            60 Mar  9  2018 ..
+-rw-r--r--    1 root     root             0 Dec  7 19:13 jailer_disabled
+-rw-r--r--    1 root     root            30 Dec  7 19:14 last_foreground_app_id.json
+lrwxrwxrwx    1 root     root            29 Mar  9  2018 localtime -> /usr/share/zoneinfo/Universal
+-rw-r--r--    1 root     root            10 Mar  9  2018 timezone
+drwxr-xr-x    3 root     root            26 Mar  9  2018 zoneinfo
+== general
+head: /var/luna/preferences/general: No such file or directory
+
+== option
+head: /var/luna/preferences/option: No such file or directory
+

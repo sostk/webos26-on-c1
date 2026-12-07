@@ -1,0 +1,4 @@
+fakesvc: registered com.webos.service.servicemanager (as servicemanager), reporting prerequisite services as launched
+fakesvc: //launchPrerequisiteServices from com.webos.applicationManager payload={"id":"com.webos.app.starfish_flutter_systemui"}
+fakesvc: //launchPrerequisiteServices from com.webos.applicationManager payload={"id":"com.palm.app.firstuse"}
+Terminated

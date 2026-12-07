@@ -1,0 +1,19 @@
+fakesvc: registered com.webos.service.tvpower (as tvpowerd), reporting state Active
+fakesvc: /power2/getPowerState from com.webos.service.systemUIManager payload={"subscribe":true}
+fakesvc: /power2/getPowerState from com.webos.surfacemanager payload={"subscribe":true}
+fakesvc: /power2/registerPreparePowerOff from com.webos.surfacemanager payload={"clientName":"com.webos.surfacemanager","subscribe":true}
+fakesvc: /power2/registerPreparePowerOn from com.webos.surfacemanager payload={"clientName":"com.webos.surfacemanager","subscribe":true}
+fakesvc: /power2/getPowerState from com.webos.platformstarfish payload={"subscribe":true}
+fakesvc: /power2/getPowerState from com.webos.service.config payload={"subscribe":true}
+fakesvc: /power2/getPowerState from com.webos.starfish.keyfilters payload={"subscribe":true}
+fakesvc: /power2/getPowerState from com.webos.starfish.keyfilters payload={"subscribe":true}
+fakesvc: /power2/getPowerState from com.webos.bootManager payload={ "subscribe" : true }
+fakesvc: /power2/registerPreparePowerOff from com.webos.applicationManager payload={"clientName":"com.webos.applicationManager","subscribe":true}
+fakesvc: /power2/registerPreparePowerOn from com.webos.applicationManager payload={"clientName":"com.webos.applicationManager","subscribe":true}
+fakesvc: /power2/getPowerState from com.webos.applicationManager payload={"subscribe":true}
+fakesvc: /power2/getPowerState from com.webos.app.starfish_flutter_systemui-13823 payload={"subscribe":true}
+fakesvc: /power2/getPowerState from com.webos.app.starfish_flutter_systemui-13823 payload={"subscribe":true}
+fakesvc: /power2/getPowerState from com.webos.app.starfish_flutter_systemui-13823 payload={"subscribe":true}
+fakesvc: /power2/getPowerState from com.webos.flutter.embedder-13857 payload={"subscribe":true}
+fakesvc: /power2/getPowerState from com.webos.service.accountmanager payload={"subscribe":true}
+Terminated

@@ -1,0 +1,14 @@
+Dec  7 18:48:38 user.crit hw-option-gen 9236 (hw-option-gen) PBNJSON src/pbnjson_c/jobject.c:368 :: reference counter messed up - memory corruption and/or random crashes are possible
+Dec  7 18:48:40 user.crit profile_generator 9507 (profile_generator) PBNJSON src/pbnjson_c/jobject.c:674 :: Attempt to cast null 0xf71be218 to object
+Dec  7 18:48:40 user.crit surface-manager 9133 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:674 :: Attempt to cast null 0xf62cd218 to object
+Dec  7 18:48:40 user.crit surface-manager 9133 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:674 :: Attempt to cast null 0xf62cd218 to object
+Dec  7 18:48:40 user.crit surface-manager 9133 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:675 :: Attempt to cast type 4 to object (5)
+Dec  7 18:48:40 user.crit surface-manager 9133 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:674 :: Attempt to cast null 0xf62cd218 to object
+Dec  7 18:48:40 user.crit surface-manager 9133 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:674 :: Attempt to cast null 0xf62cd218 to object
+Dec  7 18:48:40 user.crit surface-manager 9133 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:674 :: Attempt to cast null 0xf62cd218 to object
+Dec  7 18:48:40 user.crit surface-manager 9133 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:674 :: Attempt to cast null 0xf62cd218 to object
+Dec  7 18:48:42 user.crit SettingsService 9517 (SettingsService) PBNJSON src/pbnjson_c/jobject.c:674 :: Attempt to cast null 0xf6fbe238 to object
+Dec  7 18:48:42 user.crit SettingsService 9517 (SettingsService) PBNJSON src/pbnjson_c/jobject.c:674 :: Attempt to cast null 0xf6fbe218 to object
+Dec  7 18:48:42 user.crit SettingsService 9517 (SettingsService) PBNJSON src/pbnjson_c/jobject.c:674 :: Attempt to cast null 0xf6fbe218 to object
+Dec  7 18:48:50 user.crit surface-manager 9133 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:1016 :: Attempt to get array size of non-array 0xf62cd238
+Dec  7 18:48:50 user.crit surface-manager 9133 (surface-manager) PBNJSON src/pbnjson_c/jobject.c:1016 :: Attempt to get array size of non-array 0xf62cd238

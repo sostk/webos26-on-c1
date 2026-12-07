@@ -1,0 +1,118 @@
+[2026-12-07T19:14:28Z:992.855171080] Error (com.webos.app.home) - {} [SettingsNotifier] read file error option 
+[2026-12-07T19:14:28Z:992.855594300] Error (com.webos.app.home) - {} [SettingsNotifier] read file error eula 
+[2026-12-07T19:14:28Z:992.855832620] Error (com.webos.app.home) - {} [SettingsNotifier] read file error localeInfo 
+[2026-12-07T19:14:28Z:992.856043300] Error (com.webos.app.home) - {} [SettingsNotifier] read file error other 
+[2026-12-07T19:14:28Z:992.856247720] Error (com.webos.app.home) - {} [SettingsNotifier] read file error general 
+[2026-12-07T19:14:28Z:992.856496300] Error (com.webos.app.home) - {} [SettingsNotifier] read file error lock 
+[2026-12-07T19:14:28Z:992.856702440] Error (com.webos.app.home) - {} [SettingsNotifier] read file error network 
+[2026-12-07T19:14:28Z:992.856912900] Error (com.webos.app.home) - {} [SettingsNotifier] read file error commercial 
+[2026-12-07T19:14:28Z:992.860915460] Error (com.webos.app.home) - {} [SettingsNotifier] read file error eula 
+[2026-12-07T19:14:28Z:992.861316760] Error (com.webos.app.home) - {} [SettingsNotifier] read file error option 
+[2026-12-07T19:14:28Z:992.861552560] Error (com.webos.app.home) - {} [SettingsNotifier] read file error network 
+[2026-12-07T19:14:28Z:992.861861520] Error (com.webos.app.home) - {} [SettingsNotifier] read file error lock 
+[2026-12-07T19:14:28Z:992.863072880] Error (com.webos.app.home) - {} [SettingsNotifier] read file error other 
+[2026-12-07T19:14:28Z:992.863614600] Error (com.webos.app.home) - {} [SettingsNotifier] read file error localeInfo 
+[2026-12-07T19:14:28Z:992.863979200] Error (com.webos.app.home) - {} [SettingsNotifier] read file error general 
+[2026-12-07T19:14:28Z:992.864261380] Error (com.webos.app.home) - {} [SettingsNotifier] read file error commercial 
+[2026-12-07T19:14:28Z:992.865690120] Error (com.webos.app.home) - {} [SettingsNotifier] read file error commercial 
+[2026-12-07T19:14:28Z:992.865953520] Error (com.webos.app.home) - {} [SettingsNotifier] read file error hotelMode 
+[2026-12-07T19:14:28Z:992.866474100] Error (com.webos.app.home) - {} [SettingsNotifier] read file error commercial 
+[2026-12-07T19:14:28Z:992.877455540] Error (com.webos.app.home) - {} [SettingsCache] read file error hotelMode 
+[2026-12-07T19:14:28Z:992.939168500] Info (com.webos.app.home) - {} [appLocaleResolutionCallback] Requested Locale : null 
+[2026-12-07T19:14:28Z:992.939506500] Info (com.webos.app.home) - {} [appLocaleResolutionCallback] Requested Locale is Null : Change language to fallback en 
+[2026-12-07T19:14:28Z:992.939636040] Info (com.webos.app.home) - {} [appLocaleResolutionCallback] Changed from en to en 
+[2026-12-07T19:14:28Z:992.954973280] Info (com.webos.app.home) - {} [getSystemSettingsOptionProvider] _getSystemSettings/start 
+[2026-12-07T19:14:28Z:992.956372100] Info (com.webos.app.home) - {} [AppLifeCycleManager] - create 
+[2026-12-07T19:14:28Z:992.956714180] Info (com.webos.app.home) - {} [commonManagerProvider] closeAnimation bootlogo 
+[2026-12-07T19:14:28Z:992.956824240] Info (com.webos.app.home) - {} closeByAppIdSystemUI appId : com.webos.app.bootlogo 
+[2026-12-07T19:14:28Z:992.960278940] Debug (com.webos.app.home) - {} [AccountProvider] create 
+[2026-12-07T19:14:28Z:992.960605900] Info (com.webos.app.home) - {} [AccountProvider] _subscribeUserData 
+[2026-12-07T19:14:28Z:992.965866580] Info (com.webos.app.home) - {} [hiddenSpecManagerProvider] createLegalNoticePopup check > appLifeCycle: AppLifecycleState.detached, country: , homelegalPopup: , supportAvmsd: false, isFirstScreen: false 
+[2026-12-07T19:14:28Z:992.966030120] Info (com.webos.app.home) - {} [hiddenSpecManagerProvider] createApsPopup check > appLifeCycle: AppLifecycleState.detached, countryGroup: , homeAppLaunched: , pictureMode: , isFirstScreen: false 
+[2026-12-07T19:14:28Z:992.966135160] Info (com.webos.app.home) - {} [hiddenSpecManagerProvider] checkAudioGuidanceHome AppLifecycleState.detached 
+[2026-12-07T19:14:28Z:992.968363500] Info (com.webos.app.home) - {} [Container_provider] checkLaunchCMPApp() appLifeCycle : AppLifecycleState.detached, isNetwork : false, launchEulaByHomeStr: , isBootHome : false, isCMPlaunchCall : false 
+[2026-12-07T19:14:28Z:992.969119640] Info (com.webos.app.home) - {} [storeDemoProvider] yearVersionFirstSaleCheck : null, storeModeTypeCheck : null 
+[2026-12-07T19:14:28Z:992.969578820] Info (com.webos.app.home) - {} [getSystemSettingsOtherProvider] _getSystemSettings/start 
+[2026-12-07T19:14:28Z:992.971915540] Info (com.webos.app.home) - {} [getSystemSettingsPictureProvider] _getSystemSettings/start 
+[2026-12-07T19:14:28Z:992.972410360] Info (com.webos.app.home) - {} [getSystemSettingsGeneralProvider] _getSystemSettings/start 
+[2026-12-07T19:14:28Z:992.972823880] Info (com.webos.app.home) - {} [GetstatusNotifier] Constructor called - initializing... 
+[2026-12-07T19:14:28Z:992.972974400] Info (com.webos.app.home) - {} [GetstatusNotifier] _init() starting... 
+[2026-12-07T19:14:28Z:992.973076740] Info (com.webos.app.home) - {} [GetstatusNotifier] _requestGetstatus() starting... 
+[2026-12-07T19:14:28Z:992.973180900] Info (com.webos.app.home) - {} [GetstatusNotifier] Calling Services.getstatusSubscribe with subscribe: true 
+[2026-12-07T19:14:28Z:992.973336560] Info (com.webos.app.home) - {} [Services/getstatusSubscribe] Starting subscription with parameters: {subscribe: true} 
+[2026-12-07T19:14:28Z:992.973581240] Info (com.webos.app.home) - {} [Services/getstatusSubscribe] Stream created, setting up listener 
+[2026-12-07T19:14:28Z:992.973725360] Info (com.webos.app.home) - {} [Services/getstatusSubscribe] Listener set up successfully 
+[2026-12-07T19:14:28Z:992.973822280] Info (com.webos.app.home) - {} [GetstatusNotifier] Services.getstatusSubscribe called successfully 
+[2026-12-07T19:14:28Z:992.974552180] Info (com.webos.app.home) - {} [Container_provider] update new state {endOfScrollType: top} 
+[2026-12-07T19:14:28Z:992.975496760] Info (com.webos.app.home) - {} [HomeTitleBarProvider/init] TitleBarData{accountName: , welcomeMessage: , isNetworkConnect: false, additionalDataAllowed: false, isLogin: false} 
+[2026-12-07T19:14:28Z:992.976197900] Info (com.webos.app.home) - {} [MY_PAGE][HomeTitleBarProvider/update] {isNetworkConnect: false} 
+[2026-12-07T19:14:28Z:992.976387120] Info (com.webos.app.home) - {} [MY_PAGE][HomeTitleBarProvider/update] {additionalDataAllowed: null} 
+[2026-12-07T19:14:28Z:992.976647600] Info (com.webos.app.home) - {} [HomeTitleBarModeProvider] Updating titlebar mode from HomeTitleBarMode.focused to HomeTitleBarMode.focused (myPageMode: MyPageMode.normal, network: false, terms: false, login: false) 
+[2026-12-07T19:14:28Z:992.980251340] Info (com.webos.app.home) - {} [ChannelProvider]  init 
+[2026-12-07T19:14:28Z:992.982778840] Info (com.webos.app.home) - {} [ChannelProvider]  getLastChannelId  
+[2026-12-07T19:14:28Z:992.983368140] Info (com.webos.app.home) - {} [ChannelProvider]  restartUpdateCapture  
+[2026-12-07T19:14:28Z:992.987753900] Info (com.webos.app.home) - {} [GetProfilesNotifier/update] isAlreadySetMock: false, response: {subscribed: true, returnValue: true, missingProfiles: [seniorMode, storeDemo, customization, monitor, projector, lgShield, home, cachePolicy], _LSCALL_ID: 239980549} 
+[2026-12-07T19:14:28Z:992.988018340] Info (com.webos.app.home) - {} [commonManagerProvider] setIsSenior false 
+[2026-12-07T19:14:28Z:992.997737280] Info (com.webos.app.home) - {} [CommonManagerNotifier/update] {isSenior: false} 
+[2026-12-07T19:14:28Z:992.998157860] Info (com.webos.app.home) - {} [hiddenSpecManagerProvider] createLegalNoticePopup check > appLifeCycle: AppLifecycleState.detached, country: , homelegalPopup: , supportAvmsd: false, isFirstScreen: true 
+[2026-12-07T19:14:28Z:992.998348840] Info (com.webos.app.home) - {} [hiddenSpecManagerProvider] createApsPopup check > appLifeCycle: AppLifecycleState.detached, countryGroup: , homeAppLaunched: , pictureMode: , isFirstScreen: true 
+[2026-12-07T19:14:28Z:992.998540740] Info (com.webos.app.home) - {} [Container_provider] next popupLayerArray : [] 
+[2026-12-07T19:14:28Z:992.998853080] Info (com.webos.app.home) - {} [Container_provider] update new state {popupLayerWidgetArray: [], fullScreenById: , focusById: , isPossiblePageInxChange: true} 
+[2026-12-07T19:14:28Z:992.999917900] Info (com.webos.app.home) - {} [GetConfigsNotifier/update] response: {subscribed: true, configs: {tv.hw.panelResolution: UD}, returnValue: true, _LSCALL_ID: 326982626} 
+[2026-12-07T19:14:28Z:993.011871180] Info (com.webos.app.home) - {} [ChannelProvider]  requestChannelList 
+[2026-12-07T19:14:28Z:993.017134620] Info (com.webos.app.home) - {} [homeLaunchParamsManagerProvider] updateLaunchParams ===> {} 
+[2026-12-07T19:14:28Z:993.017368860] Info (com.webos.app.home) - {} [homeLaunchParamsManagerProvider/update] {launchParam: {}} 
+[2026-12-07T19:14:28Z:993.017572000] Info (com.webos.app.home) - {} [Container_provider] checkLaunchEulaByHome false, false 
+[2026-12-07T19:14:28Z:993.020406480] Info (com.webos.app.home) - {} [Container_provider] checkLaunchCMPApp() appLifeCycle : AppLifecycleState.detached, isNetwork : false, launchEulaByHomeStr: , isBootHome : false, isCMPlaunchCall : false 
+[2026-12-07T19:14:28Z:993.020614940] Info (com.webos.app.home) - {} [homeLaunchParamsManagerProvider/update] {isIdleLaunch: true} 
+[2026-12-07T19:14:28Z:993.024211540] Info (com.webos.app.home) - {} [Container_provider] checkLaunchEulaByHome false, false 
+[2026-12-07T19:14:28Z:993.024665260] Info (com.webos.app.home) - {} [Container_provider] checkLaunchCMPApp() appLifeCycle : AppLifecycleState.detached, isNetwork : false, launchEulaByHomeStr: , isBootHome : false, isCMPlaunchCall : false 
+[2026-12-07T19:14:28Z:993.024972360] Info (com.webos.app.home) - {"launch_type":"idle"} 
+[2026-12-07T19:14:28Z:993.025864220] Info (com.webos.app.home) - {} [container] _onPointerStatus visibility=false (was isPointer=false) scrollingToWidget=false 
+[2026-12-07T19:14:28Z:993.026296560] Info (com.webos.app.home) - {} [AppLifeCycleManager] - value=AppLifecycleState.resumed 
+[2026-12-07T19:14:28Z:993.026527960] Info (com.webos.app.home) - {} [commonManagerProvider] appLifeCycleManagerProvider AppLifecycleState.resumed 
+[2026-12-07T19:14:28Z:993.026667860] Info (com.webos.app.home) - {} [CommonManagerNotifier/update] {isHomeForeground: true, hasUserInteractedSinceResume: false} 
+[2026-12-07T19:14:28Z:993.026889440] Info (com.webos.app.home) - {} [hiddenSpecManagerProvider] createLegalNoticePopup check > appLifeCycle: AppLifecycleState.detached, country: , homelegalPopup: , supportAvmsd: false, isFirstScreen: true 
+[2026-12-07T19:14:28Z:993.027011100] Info (com.webos.app.home) - {} [hiddenSpecManagerProvider] createApsPopup check > appLifeCycle: AppLifecycleState.detached, countryGroup: , homeAppLaunched: , pictureMode: , isFirstScreen: true 
+[2026-12-07T19:14:28Z:993.027198740] Info (com.webos.app.home) - {} [CommonManagerNotifier/update] {focusById: applist_first_item} 
+[2026-12-07T19:14:28Z:993.027395620] Info (com.webos.app.home) - {} [hiddenSpecManagerProvider] createLegalNoticePopup check > appLifeCycle: AppLifecycleState.detached, country: , homelegalPopup: , supportAvmsd: false, isFirstScreen: true 
+[2026-12-07T19:14:28Z:993.027560500] Info (com.webos.app.home) - {} [hiddenSpecManagerProvider] createApsPopup check > appLifeCycle: AppLifecycleState.detached, countryGroup: , homeAppLaunched: , pictureMode: , isFirstScreen: true 
+[2026-12-07T19:14:28Z:993.027693480] Info (com.webos.app.home) - {} [Container_provider] next popupLayerArray : [] 
+[2026-12-07T19:14:28Z:993.027863100] Info (com.webos.app.home) - {} [Container_provider] update new state {popupLayerWidgetArray: [], fullScreenById: , focusById: applist_first_item, isPossiblePageInxChange: true} 
+[2026-12-07T19:14:28Z:993.028026460] Info (com.webos.app.home) - {} [Container_provider] next popupLayerArray : [] 
+[2026-12-07T19:14:28Z:993.028170120] Info (com.webos.app.home) - {} [Container_provider] update new state {popupLayerWidgetArray: [], fullScreenById: , focusById: , isPossiblePageInxChange: true} 
+[2026-12-07T19:14:28Z:993.028307180] Info (com.webos.app.home) - {} [CommonManagerNotifier/update] {isHomeForegroundIncludeInactive: true} 
+[2026-12-07T19:14:28Z:993.028445900] Info (com.webos.app.home) - {} [hiddenSpecManagerProvider] createLegalNoticePopup check > appLifeCycle: AppLifecycleState.detached, country: , homelegalPopup: , supportAvmsd: false, isFirstScreen: true 
+[2026-12-07T19:14:28Z:993.028591140] Info (com.webos.app.home) - {} [hiddenSpecManagerProvider] createApsPopup check > appLifeCycle: AppLifecycleState.detached, countryGroup: , homeAppLaunched: , pictureMode: , isFirstScreen: true 
+[2026-12-07T19:14:28Z:993.028784040] Info (com.webos.app.home) - {} [RequestKnowmeNotifier/_determineRequestKnowme] isZeMe: false, isHomeForeground: true 
+[2026-12-07T19:14:28Z:993.028889800] Info (com.webos.app.home) - {} [RequestKnowmeNotifier/_determineRequestKnowme] Conditions not met. Not subscribing to RequestKnowme. 
+[2026-12-07T19:14:28Z:993.033207340] Info (com.webos.app.home) - {} [Container_provider] next popupLayerArray : [] 
+[2026-12-07T19:14:28Z:993.033535600] Info (com.webos.app.home) - {} [Container_provider] update new state {popupLayerWidgetArray: [], fullScreenById: , focusById: applist_first_item, isPossiblePageInxChange: true} 
+[2026-12-07T19:14:28Z:993.036404580] Info (com.webos.app.home) - {} [hiddenSpecManagerProvider] appLifeCycleManagerProvider AppLifecycleState.resumed 
+[2026-12-07T19:14:28Z:993.036577880] Info (com.webos.app.home) - {} [hiddenSpecManagerProvider] createLegalNoticePopup check > appLifeCycle: AppLifecycleState.resumed, country: , homelegalPopup: , supportAvmsd: false, isFirstScreen: true 
+[2026-12-07T19:14:28Z:993.036695120] Info (com.webos.app.home) - {} [hiddenSpecManagerProvider] createApsPopup check > appLifeCycle: AppLifecycleState.resumed, countryGroup: , homeAppLaunched: , pictureMode: , isFirstScreen: true 
+[2026-12-07T19:14:28Z:993.036800480] Info (com.webos.app.home) - {} [hiddenSpecManagerProvider] checkAudioGuidanceHome AppLifecycleState.resumed 
+[2026-12-07T19:14:28Z:993.037142000] Info (com.webos.app.home) - {} [Container_provider] checkLaunchCMPApp() appLifeCycle : AppLifecycleState.resumed, isNetwork : false, launchEulaByHomeStr: , isBootHome : false, isCMPlaunchCall : false 
+[2026-12-07T19:14:28Z:993.037292360] Info (com.webos.app.home) - {} [storeDemoProvider] checkStoreUsb() 
+[2026-12-07T19:14:28Z:993.037406260] Info (com.webos.app.home) - {} [quickGuideProvider] appLifeCycleManagerProvider AppLifecycleState.resumed 
+[2026-12-07T19:14:28Z:993.037536000] Info (com.webos.app.home) - {} [Container_provider] appLifeCycleManagerProvider AppLifecycleState.resumed 
+[2026-12-07T19:14:28Z:993.038257860] Debug (com.webos.app.home) - {} [AccountProvider] dispose 
+[2026-12-07T19:14:28Z:993.043061540] Info (com.webos.app.home) - {} [ChannelProvider]  supportDMOST : false, supportProgramMode: true 
+[2026-12-07T19:14:28Z:993.043243900] Info (com.webos.app.home) - {} [ChannelProvider]  getChannelModeParam -> dvb channelModeName empty 
+[2026-12-07T19:14:28Z:993.043382000] Info (com.webos.app.home) - {} [ChannelProvider]  getChannelModeParam [Tuner, IP] 
+[2026-12-07T19:14:28Z:993.043482160] Info (com.webos.app.home) - {} [ChannelProvider]  getChannelList 
+[2026-12-07T19:14:28Z:993.087458800] Info (com.webos.app.home) - {} [CommonManagerNotifier/update] {hasUserInteractedSinceResume: true} 
+[2026-12-07T19:14:28Z:993.087921420] Info (com.webos.app.home) - {} [hiddenSpecManagerProvider] createLegalNoticePopup check > appLifeCycle: AppLifecycleState.resumed, country: , homelegalPopup: , supportAvmsd: false, isFirstScreen: true 
+[2026-12-07T19:14:28Z:993.088196780] Info (com.webos.app.home) - {} [hiddenSpecManagerProvider] createApsPopup check > appLifeCycle: AppLifecycleState.resumed, countryGroup: , homeAppLaunched: , pictureMode: , isFirstScreen: true 
+[2026-12-07T19:14:28Z:993.088457900] Info (com.webos.app.home) - {} [Container_provider] next popupLayerArray : [] 
+[2026-12-07T19:14:28Z:993.088749840] Info (com.webos.app.home) - {} [Container_provider] update new state {popupLayerWidgetArray: [], fullScreenById: , focusById: applist_first_item, isPossiblePageInxChange: true} 
+[2026-12-07T19:14:28Z:993.119633040] Info (com.webos.app.home) - {} [ListRecentApi] getListRecents() resp: {"returnValue":true,"ready":true,"recentsAppList":[]} 
+[2026-12-07T19:14:28Z:993.120170440] Info (com.webos.app.home) - {} [ChannelProvider]  restartUpdateCapture  
+[2026-12-07T19:14:28Z:993.127831600] Info (com.webos.app.home) - {} [GetConfigsNotifier/update] {subscribed: true, configs: {tv.nyx.beta: false}, returnValue: true, _LSCALL_ID: 448316900} 
+[2026-12-07T19:14:28Z:993.128305720] Info (com.webos.app.home) - {} [BetaUiDataProvider/update] {isBetaUiVisible: false} 
+[2026-12-07T19:14:28Z:993.421697880] Info (com.webos.app.home) - {} [ChannelProvider]  updateRecentCaptureImage  
+[2026-12-07T19:14:30Z:995.260315000] Info (com.webos.app.home) - {} [GetLoginUserDataNotifier/update] {errorCode: 0001, returnValue: false, errorText: Permission denied, _LSCALL_ID: 999283340} 
+[2026-12-07T19:14:30Z:995.260480180] Info (com.webos.app.home) - {} [GetLoginUserDataNotifier/update] Parsed userData: {} 
+[2026-12-07T19:14:30Z:995.260753660] Info (com.webos.app.home) - {} [HomeTitleBarProvider/getLoginUserData] profileNick: , isLogin: false 
+[2026-12-07T19:14:30Z:995.260889720] Info (com.webos.app.home) - {} [MY_PAGE][HomeTitleBarProvider/update] {accountName: , isLogin: false} 
+[2026-12-07T19:14:38Z:1003.339739580] Info (com.webos.app.home) - {} [Services] getLaunchedSettings timeout 

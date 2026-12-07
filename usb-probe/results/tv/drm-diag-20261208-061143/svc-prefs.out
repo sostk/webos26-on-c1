@@ -1,0 +1,2 @@
+-rw-r--r--    1 root     root             0 Dec  7 19:11 /var/luna/preferences/jailer_disabled
+{"homeAutoLaunch":"on","checkHomeAutoLaunchValue":"default","lastInputApp":"com.webos.app.home","physicalLastInputApp":"com.webos.app.home"}

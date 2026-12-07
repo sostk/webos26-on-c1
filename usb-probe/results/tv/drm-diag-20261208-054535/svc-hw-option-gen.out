@@ -1,0 +1,18 @@
+Cannot load library: libhal_ucom.so.2: cannot open shared object file: No such file or directory
+[   196.878394]::hwconfig-gen(1.0.0-0)
+hwconfig-gen status=0
+hwconfig-gen status=1
+[configs_generateHwOptions] start ^^ 
+[HWOPT_ExportHwOption] nyxDeviceInfo.getCommercialPlatformType Fail: reason(0) 
+[HWOPT_ExportHwOption] nyxDeviceInfo.getCommercialMicomType Fail: reason(0) 
+[HWOPT_ExportHwOption] nyxDeviceInfo.getCommercialBackendIc Fail: reason(0) 
+HW Option file generated in /var/run/tvconfig//hwoption/tv.hw.json
+[configs_generateHwOptions] end 
+hwconfig-gen status=2
+[HWOPT_ID_GenerateSelections] nyxDeviceInfo.getCommercialPlatformType Fail: reason(0) 
+[HWOPT_ID_GenerateSelections] nyxDeviceInfo.getCommercialMicomType Fail: reason(0) 
+commercial platform selection file is generated in /var/run/tvconfig/lls/id.hw.commercialplatform.selector
+commercial micom selection file is generated in /var/run/tvconfig/lls/id.hw.commercialmicom.selector
+commercial model selection file is generated in /var/run/tvconfig/lls/id.hw.commercialmodel.selector
+hwconfig-gen status=5
+hwconfig-gen status=4

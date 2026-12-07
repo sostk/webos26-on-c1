@@ -1,0 +1,45 @@
+[353.773746440] [DEBUG] COMMAND : initctl emit --no-wait lsm-ready 
+[353.773798840] [DEBUG] TOUCH : lsm-ready
+[353.773803080] [DEBUG] Exec : /bin/touch /tmp/lsm-ready
+[353.784322520] [INFO] NOTIFY : surface-manager
+[353.788696740] [DEBUG] name(surface-manager) / pid(1871)
+[353.791579060] [FATAL] Failed in sd_pid_notify
+[353.791606980] [DEBUG] EXIT
+
+[364.929850040] [DEBUG] COMMAND : initctl emit --no-wait nyxconfig-data-ready 
+[364.929896040] [DEBUG] TOUCH : nyxconfig-data-ready
+[364.929899820] [DEBUG] Exec : /bin/touch /tmp/nyxconfig-data-ready
+[364.936373220] [DEBUG] EXIT
+
+[365.024188100] [DEBUG] COMMAND : initctl emit --no-wait hwconfig-data-ready 
+[365.024289160] [DEBUG] TOUCH : hwconfig-data-ready
+[365.024294580] [DEBUG] Exec : /bin/touch /tmp/hwconfig-data-ready
+[365.031946540] [DEBUG] EXIT
+
+[365.165407820] [DEBUG] COMMAND : initctl emit --no-wait nyxconfig-data-ready 
+[365.165432980] [DEBUG] TOUCH : nyxconfig-data-ready
+[365.165437080] [DEBUG] Exec : /bin/touch /tmp/nyxconfig-data-ready
+[365.185189660] [DEBUG] EXIT
+
+[365.236501180] [DEBUG] COMMAND : initctl emit --no-wait hwconfig-data-ready 
+[365.236526880] [DEBUG] TOUCH : hwconfig-data-ready
+[365.236530580] [DEBUG] Exec : /bin/touch /tmp/hwconfig-data-ready
+[365.257429140] [DEBUG] EXIT
+
+[365.772247080] [DEBUG] COMMAND : initctl emit --no-wait nyxconfig-data-ready 
+[365.772273220] [DEBUG] TOUCH : nyxconfig-data-ready
+[365.772277300] [DEBUG] Exec : /bin/touch /tmp/nyxconfig-data-ready
+[365.793266900] [DEBUG] EXIT
+
+[365.852400600] [DEBUG] COMMAND : initctl emit --no-wait hwconfig-data-ready 
+[365.852425980] [DEBUG] TOUCH : hwconfig-data-ready
+[365.852429440] [DEBUG] Exec : /bin/touch /tmp/hwconfig-data-ready
+[365.871747860] [DEBUG] EXIT
+
+[377.041940180] [DEBUG] COMMAND : /sbin/initctl emit --no-wait datastore-init-start 
+[377.041987880] [DEBUG] TOUCH : datastore-init-start
+[377.041992360] [DEBUG] Exec : /bin/touch /tmp/datastore-init-start
+[377.049047420] [INFO] NOBLOCK UNIT : webos-dis.target
+[377.049079220] [DEBUG] Exec : systemctl start --no-block webos-dis.target
+[377.095410720] [DEBUG] EXIT
+

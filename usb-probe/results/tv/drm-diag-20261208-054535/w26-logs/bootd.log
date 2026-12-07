@@ -1,0 +1,73 @@
+INFO(208.190624660) : Utils) No HW Timer support. Use System Time
+PERFORMANCE(208.190757440) : Boot) BOOTD_START
+INFO(208.190809620) : BootSequencer) Create StarfishBootSequencer
+INFO(208.243867720) : Settings) --DeviceType=o22
+INFO(208.243995040) : Settings) --Distro=starfish
+INFO(208.244022640) : Settings) --DistroVariant=normal
+INFO(208.244048980) : Settings) --Snapshot=YES
+INFO(208.244074040) : Settings) --NFSBoot=NO
+INFO(208.244098240) : Settings) --FirstUse=NO
+INFO(208.244122760) : Settings) --Emulator=NO
+INFO(208.244148000) : Settings) --FactoryMode=NO
+INFO(208.244173300) : Settings) --NeedDataStoreInit=Needed
+INFO(208.244198740) : Settings) --TimeDiff=0.0(s) 
+ERROR(208.244372560) : BootSequencer) Failed micom_timer_Get_RTCTime
+DEBUG(208.244439140) : BootSequencer) WESTON_ENABLED
+DEBUG(208.244444600) : BootSequencer) Start StarfishBootSequencer
+DEBUG(208.244526780) : Client) registerServerStatus : com.webos.applicationManager
+DEBUG(208.244879100) : Client) registerServerStatus : com.webos.service.tvpower
+DEBUG(208.244933200) : Client) registerServerStatus : com.webos.coverUI
+DEBUG(208.244974840) : Client) registerServerStatus : com.webos.settingsservice
+PERFORMANCE(208.245015080) : Boot) check soc LM21:false
+DEBUG(208.245237920) : Client) Call luna://com.webos.service.config/getConfigs
+DEBUG(208.245299660) : Client) Request: {"configNames":["com.webos.bootManager.actionConditionConfPath"]}
+DEBUG(208.246199520) : BootSequencer) Same server status: 'com.webos.applicationManager' (down)
+DEBUG(208.246239360) : BootSequencer) 'com.webos.service.tvpower' is up
+DEBUG(208.246248160) : Client) Call luna://com.webos.service.tvpower/power2/getPowerState
+DEBUG(208.246327620) : BootSequencer) Same server status: 'com.webos.coverUI' (down)
+DEBUG(208.246353040) : BootSequencer) 'com.webos.settingsservice' is up
+DEBUG(208.246382360) : Client) luna://com.webos.settingsservice/batch: Request: {
+                                    "operations":[
+                                    {
+                                        "method":"getSystemSettings",
+                                        "params":{
+                                            "category":"option",
+                                            "keys":[
+                                                "quickStartMode"
+                                            ],
+                                            "subscribe":true
+                                        }
+                                    },
+                                    {
+                                        "method":"getSystemSettings",
+                                        "params":{
+                                            "category":"general",
+                                            "keys":[
+                                                "lifeOnScreenMode",
+                                            
+DEBUG(208.246740600) : Service) Handle-getBootStatus:Sender(com.webos.starfish.keyfilters)/Subscribed(true)
+DEBUG(208.246896600) : Service) Handle-getBootStatus:Sender(com.webos.starfish.keyfilters)/Subscribed(true)
+DEBUG(208.247345220) : Service) Handle-getBootStatus:Sender(com.webos.starfish.keyfilters)/Subscribed(true)
+DEBUG(208.247484740) : Service) Handle-getBootStatus:Sender(com.webos.starfish.keyfilters)/Subscribed(true)
+DEBUG(208.247621820) : Service) Handle-getBootStatus:Sender(com.webos.starfish.keyfilters)/Subscribed(true)
+DEBUG(208.247965820) : Service) Handle-getBootStatus:Sender(com.webos.service.config)/Subscribed(true)
+DEBUG(208.249513620) : Service) Handle-getBootStatus:Sender(com.webos.platformstarfish)/Subscribed(true)
+DEBUG(208.249576940) : Client) Response: {"missingConfigs":["com.webos.bootManager.actionConditionConfPath"],"returnValue":true,"subscribed":false}
+INFO(208.249647900) : Condition) Read configuration (/etc/palm/action-condition-weston.json)
+INFO(208.253520900) : Action) Read configuration (/etc/palm/action-condition-weston.json)
+DEBUG(208.256053180) : BootSequencer) 'ran_data_migration' file does not exist
+PERFORMANCE(208.256081320) : Boot) SIGNAL_data-migration-start
+DEBUG(208.385726120) : Utils) process (7747)(/sbin/initctl emit --no-wait data-migration-start) exit success
+DEBUG(208.386116700) : BootSequencer) wait file 'ran_data_migration'
+DEBUG(208.405715340) : Event) EventCore waits file(/mnt/lg/cmn_data/platform_upgrade/ran_data_migration)/timeout(60)
+DEBUG(208.407260940) : BootSequencer) onPowerStatusChange: state(Active), subState(), subProcessing(), nextSubState(), reason(remoteKey)
+DEBUG(208.407324020) : Event) Add new event : 'powerd-ready' [Status : trigger] {}
+DEBUG(208.407334500) : Event) Trigger 'powerd-ready' event ({})
+DEBUG(210.129814940) : BootSequencer) 'com.webos.applicationManager' is up
+DEBUG(210.129879220) : Event) Add new event : 'sam-ready' [Status : trigger] {}
+DEBUG(210.129890260) : Event) Trigger 'sam-ready' event ({})
+DEBUG(210.129923100) : Client) Call luna://com.webos.applicationManager/getForegroundAppInfo
+DEBUG(210.206702260) : Respawn) foregroundAppId:
+DEBUG(210.206893540) : BootSequencer) foreground is empty
+DEBUG(210.207198980) : Service) Handle-getBootStatus:Sender(com.webos.applicationManager)/Subscribed(true)
+DEBUG(214.271089040) : Service) Handle-getBootStatus:Sender(com.webos.lunasend-7802)/Subscribed(false)

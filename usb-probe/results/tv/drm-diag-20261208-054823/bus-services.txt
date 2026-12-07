@@ -1,0 +1,27 @@
+HUB CLIENTS:
+PID       	SERVICE NAME                  	EXE                                	TYPE                	UNIQUE NAME         
+9503      	com.webos.service.systemprofile	/usr/sbin/systemprofile            	static              	YXZNzmsP            
+9133      	com.webos.surfacemanager.extended	/usr/bin/surface-manager           	static              	7x5t1cxj            
+9133      	com.webos.platformstarfish    	/usr/bin/surface-manager           	unknown/client only 	Pkylwgga            
+9133      	com.webos.service.recent      	/usr/bin/surface-manager           	static              	iBqdpUDU            
+9517      	com.lge.settingsservice       	/usr/sbin/SettingsService          	static              	HJNzCCWH            
+9528      	com.palm.db                   	/usr/sbin/mojodb-luna              	static              	w2Jwm9J1            
+9133      	com.webos.surfacemanager.home 	/usr/bin/surface-manager           	static              	jNITh0C5            
+9133      	com.webos.surfacemanager.screenSaver	/usr/bin/surface-manager           	static              	PWT0kupW            
+9133      	com.webos.service.systemUIManager	/usr/bin/surface-manager           	static              	hxJzaGTr            
+9133      	com.webos.surfacemanager.input	/usr/bin/surface-manager           	static              	oD8Ym6X5            
+9133      	com.webos.starfish.keyfilters 	/usr/bin/surface-manager           	static              	JfqDkKhl            
+9133      	com.webos.keyfilter.magicnumber	/usr/bin/surface-manager           	static              	g2JiIdzW            
+9133      	com.webos.surfacemanager.windowext	/usr/bin/surface-manager           	unknown/client only 	IakJkbx1            
+9247      	com.webos.service.config      	/usr/sbin/configd                  	static              	yFCdDPiw            
+9133      	com.webos.surfacemanager      	/usr/bin/surface-manager           	static              	373DOEiu            
+9517      	com.webos.service.settings    	/usr/sbin/SettingsService          	static              	7Z9796q7            
+9517      	com.webos.settingsservice     	/usr/sbin/SettingsService          	static              	L2lZPRTv            
+9542      	com.webos.service.tvpower     	/usr/sbin/tvpowerd                 	static              	QgzcqVux            
+9551      	com.webos.bootManager         	/usr/sbin/bootd                    	static              	t2zIRSEO            
+9565      	com.webos.service.systemmanager	/usr/sbin/sam                      	static              	UVIFcbE0            
+9565      	com.webos.applicationManager  	/usr/sbin/sam                      	static              	HDb5iT0k            
+9565      	com.webos.service.applicationManager	/usr/sbin/sam                      	static              	U3wbvD1o            
+9572      	com.webos.monitor9572         	/usr/sbin/ls-monitor               	unknown/client only 	mIBMtPK8            
+9565      	com.webos.service.applicationmanager	/usr/sbin/sam                      	static              	D15eTH0y            
+

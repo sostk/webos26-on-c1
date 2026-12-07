@@ -67,18 +67,25 @@ if [ $alive = yes ]; then
   if [ "$CLIENT" = sam ]; then
     echo "--- starting core services"
     sh "$HERE/w26svc.sh" "$OUT"
-    for c in sam bootd SAM; do $WD /usr/bin/PmLogCtl set $c debug >> "$OUT/pmlogctl.out" 2>&1; done
+    for c in SAM bootManager sam bootd; do $WD /usr/bin/PmLogCtl set $c debug >> "$OUT/pmlogctl.out" 2>&1; done
     $WD timeout 8 /usr/bin/luna-send -n 1 -w 6000 -f luna://com.webos.applicationManager/running '{}' > "$OUT/sam-running.out" 2>&1
     echo "sam running(): $(head -c 300 "$OUT/sam-running.out" | tr '\n' ' ')"
     $WD timeout 8 /usr/bin/luna-send -n 1 -w 6000 -f luna://com.webos.bootManager/getBootStatus '{}' > "$OUT/bootd-status.out" 2>&1
     echo "bootd getBootStatus(): $(head -c 400 "$OUT/bootd-status.out" | tr '\n' ' ')"
-    echo "--- asking sam to launch the Flutter system UI"
-    $WD timeout 15 /usr/bin/luna-send -n 1 -w 12000 -f luna://com.webos.applicationManager/launch \
-        '{"id":"com.webos.app.starfish_flutter_systemui","preload":"partial"}' > "$OUT/launch.out" 2>&1
-    cat "$OUT/launch.out"
-    sleep 10
-    echo "flutter-client running: $(pgrep -f 'flutter-client' | wc -l)"
+    # sam's view of its prerequisites (pending requests are queued until they are met)
+    $WD /bin/sh -c 'grep -E " sam .*(PREREQ|Prereq|prereq|BOOT|CONFIG|READY|ready|SCAN)" /tmp/var/log/dbg-log | tail -20' > "$OUT/sam-prereq.txt" 2>&1
+    # apps to launch through sam, in order (system UI first, then the home screen)
+    : > "$OUT/launch.out"
+    for app in ${LAUNCH:-com.webos.app.starfish_flutter_systemui com.webos.app.home}; do
+      echo "--- asking sam to launch $app"
+      $WD timeout 15 /usr/bin/luna-send -n 1 -w 12000 -f luna://com.webos.applicationManager/launch \
+          "{\"id\":\"$app\"}" >> "$OUT/launch.out" 2>&1
+      tail -4 "$OUT/launch.out" | tr '\n' ' '; echo
+      sleep ${LAUNCH_GAP:-8}
+    done
+    sleep 5
     for p in $(ls /proc | grep -E '^[0-9]+$'); do [ "$(readlink /proc/$p/root 2>/dev/null)" = "$MNT" ] && echo "$p $(tr '\0' ' ' < /proc/$p/cmdline | cut -c1-150)"; done > "$OUT/chroot-ps.txt"
+    echo "flutter-client running: $(grep -c flutter-client "$OUT/chroot-ps.txt")"
     echo "chroot processes: $(wc -l < "$OUT/chroot-ps.txt")"
     $WD timeout 4 /usr/bin/weston-debug scene-graph > "$OUT/scene.txt" 2>&1
     $WD timeout 3 /usr/bin/weston-debug timeline > "$OUT/timeline.txt" 2>&1
@@ -86,6 +93,8 @@ if [ $alive = yes ]; then
     # chroot /var/log -> /tmp/var/log (chroot tmpfs); read it from inside, NOT via the host path
     $WD cat /tmp/var/log/messages > "$OUT/w26-messages.log" 2>&1
     echo "webOS 26 log lines: $(wc -l < "$OUT/w26-messages.log")"
+    $WD /usr/bin/luna-send -n 1 -w 3000 luna://com.webos.service.config/getConfigs '{"configNames":["tv.model.supportDvrReady","tv.model.*"]}' 2>&1 | head -c 1500 > "$OUT/configs-end.txt"
+    $WD /bin/sh -c 'ls -la /var/luna/preferences/; for f in general option; do echo "== $f"; head -c 600 /var/luna/preferences/$f; echo; done' > "$OUT/prefs-end.txt" 2>&1
     mkdir -p "$OUT/w26-logs"; $WD /bin/sh -c 'cd /tmp/var/log && tar cf - --exclude=messages* . 2>/dev/null' | tar xf - -C "$OUT/w26-logs" 2>/dev/null
     echo "chroot logs: $(ls "$OUT/w26-logs" | tr '\n' ' ')"
   fi

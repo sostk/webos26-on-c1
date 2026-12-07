@@ -1,0 +1,357 @@
+Dec  7 18:48:37 user.info surface-manager [] LSM LSM {} [judgeTimerPolicy]:[INFO] (NoOp) no_timer_policy_item 
+Dec  7 18:48:38 user.err hw-option-gen [] <default-lib> NYX_MODULE_OPEN_ERR {} Cannot open nyx module (/usr/lib/nyx/modules/nyxUcom.module)
+Dec  7 18:48:38 user.err hw-option-gen [] <default-lib> NYX_OBJECT_GET_ERR {} Cannot create nyx object
+Dec  7 18:48:38 user.err hw-option-gen [] <default-lib> NYX_OBJECT_GET_ERR {} Cannot create nyx object
+Dec  7 18:48:38 user.info surface-manager [] LSM LSM {} [ServiceBridge][cbConfigServiceStatus] messagePayload = {"serviceName":"com.webos.service.config","connected":true}, connected = true 
+Dec  7 18:48:38 user.info surface-manager [] LSM LSM {} [ServiceBridge][registerGetConfigCallback] LSCall succeeded! service = com.webos.service.config, method = /getConfigs 
+Dec  7 18:48:38 user.err hw-option-gen [] <default-lib> NYX_MODULE_OPEN_ERR {} Cannot open nyx module (/usr/lib/nyx/modules/nyxUcom.module)
+Dec  7 18:48:39 user.info configd [] snapshot-boot libsnapshot-boot {} process:configd snapshot boot ready call.
+Dec  7 18:48:39 user.info configd [] snapshot-boot libsnapshot-boot {} process:configd snapshot boot ready done.
+Dec  7 18:48:39 user.err hw-option-gen [] <default-lib> NYX_MODULE_OPEN_ERR {} Cannot open nyx module (/usr/lib/nyx/modules/nyxUcom.module)
+Dec  7 18:48:39 user.info configd [] configd CONFIGDSERVICE {} [getConfigs] : Client (com.webos.surfacemanager) Request ({   "subscribe": true,   "configNames": [     "com.webos.surfacemanager.userActivityTimeout",     "com.webos.surfacemanager.pinnedAppsOnAODBoot",     "tv.model.toolType"   ] } )
+Dec  7 18:48:39 user.info configd [] configd CONFIGDSERVICE {} [getConfigs] : Client (com.webos.surfacemanager) Response ({   "missingConfigs": [     "tv.model.toolType"   ],   "configs": {     "com.webos.surfacemanager.pinnedAppsOnAODBoot": [       "alibaba.genie",       "amazon.alexapr",       "com.webos.app.voice",       "google.assistant",       "yandex.alice",       "com.webos.app.aiplatform",       "com.webos.app.aipromotion",       "com.webos.app.aiagent"     ],     "com.webos.surfacemanager.userActivityTimeout": 120000   },   "returnValue": true,   "subscribed": true } )
+Dec  7 18:48:39 user.info configd [] configd CONFIGDSERVICE {} [getConfigs] : Client (com.webos.surfacemanager) Request ({   "configNames": [     "tv.hw.supportNMRM"   ],   "subscribe": true } )
+Dec  7 18:48:39 user.info configd [] configd CONFIGDSERVICE {} [getConfigs] : Client (com.webos.surfacemanager) Response ({   "subscribed": true,   "configs": {     "tv.hw.supportNMRM": false   },   "returnValue": true } )
+Dec  7 18:48:39 user.info configd [] configd CONFIGDSERVICE {} [getConfigs] : Client (com.webos.surfacemanager) Request ({   "subscribe": true,   "configNames": [     "com.webos.surfacemanager.inputCandidatesForRecents",     "com.webos.surfacemanager.disableCapture"   ] } )
+Dec  7 18:48:39 user.info configd [] configd CONFIGDSERVICE {} [getConfigs] : Client (com.webos.surfacemanager) Response ({   "subscribed": true,   "configs": {     "com.webos.surfacemanager.inputCandidatesForRecents": [       "com.webos.app.livetv",       "com.webos.app.hdmi1",       "com.webos.app.hdmi2",       "com.webos.app.hdmi3",       "com.webos.app.hdmi4",       "com.webos.app.dp1",       "com.webos.app.dp2",       "com.webos.app.usbc1",       "com.webos.app.usbc2",       "com.webos.app.hdmioptical",       "com.webos.app.externalinput.av1",       "com.webos.app.externalinput.av2",       "com.webos.app.externalinput.component",       "com.webos.app.externalinput.scart"     ],     "com.webos.surfacemanager.disableCapture": false   },   "returnValue": true } )
+Dec  7 18:48:39 user.info configd [] configd CONFIGDSERVICE {} [getConfigs] : Client (com.webos.platformstarfish) Request ({   "configNames": [     "system.enableHIDDevice",     "com.webos.keyaction.volume",     "com.webos.keyaction.volumeLongPress",     "com.webos.service.alwaysready.supportedLowPowerMode",     "com.webos.surfacemanager.pointerResourceStyle",     "com.webos.surfacemanager.cursorHoverHandlers",     "tv.model.3dSupportType",     "tv.hw.supportNMRM"   ],   "subscribe": true } )
+Dec  7 18:48:39 user.info configd [] configd CONFIGDSERVICE {} [getConfigs] : Client (com.webos.platformstarfish) Response ({   "missingConfigs": [     "tv.model.3dSupportType"   ],   "configs": {     "com.webos.surfacemanager.pointerResourceStyle": "LG",     "system.enableHIDDevice": true,     "com.webos.keyaction.volume": {       "action": "ignore"     },     "com.webos.service.alwaysready.supportedLowPowerMode": "all",     "com.webos.surfacemanager.cursorHoverHandlers": [      ],     "tv.hw.supportNMRM": false,     "com.webos.keyaction.volumeLongPress": {       "action": "ignore"     }   },   "returnValue": true,   "subscribed": true } )
+Dec  7 18:48:39 user.info surface-manager [] LSM NL_LOG_BLOCKED {"module_name":"surface-manager"}
+Dec  7 18:48:39 user.info surface-manager [] LSM LSM {} [9153](com.webos.starfish.keyfilters/1) === serviceResponse (/getConfigs) params: {"subscribed":true,"configs":{"com.webos..., token 2 
+Dec  7 18:48:39 user.info surface-manager [] LSM LSM {} [9147](com.webos.keyfilter.magicnumber/6) === serviceResponse (/getConfigs) params: {"missingConfigs":["tv.rmm.grpCodeName"]..., token 2 
+Dec  7 18:48:39 user.info configd [] configd CONFIGURE {} [onGetStatus] (Broadcast Country Code) : Get server status but com.lge.settingsservice service isn't running yet
+Dec  7 18:48:39 user.info configd [] configd CONFIGURE {} [onGetStatus] (Smart Service Country Code) : Get server status but com.lge.settingsservice service isn't running yet
+Dec  7 18:48:39 user.info configd [] configd CONFIGURE {} [onGetStatus] (Consumer Hotel Mode for DVB) : Get server status but com.lge.settingsservice service isn't running yet
+Dec  7 18:48:39 user.info configd [] configd CONFIGURE {} [onGetStatus] (TV Region Manager Options) : Get server status but com.lge.settingsservice service isn't running yet
+Dec  7 18:48:39 user.info configd [] configd CONFIGDSERVICE {} [getConfigs] : Client (com.webos.starfish.keyfilters) Request ({   "configNames": [     "tv.model.hwSettingGroup"   ],   "subscribe": true } )
+Dec  7 18:48:39 user.info configd [] configd CONFIGDSERVICE {} [getConfigs] : Client (com.webos.starfish.keyfilters) Response ({   "missingConfigs": [     "tv.model.hwSettingGroup"   ],   "returnValue": true,   "subscribed": true } )
+Dec  7 18:48:39 user.info configd [] configd CONFIGDSERVICE {} [getConfigs] : Client (com.webos.starfish.keyfilters) Request ({   "configNames": [     "com.webos.surfacemanager.blockKeyFilterNonCardTypeApps"   ],   "subscribe": true } )
+Dec  7 18:48:39 user.info configd [] configd CONFIGDSERVICE {} [getConfigs] : Client (com.webos.starfish.keyfilters) Response ({   "subscribed": true,   "configs": {     "com.webos.surfacemanager.blockKeyFilterNonCardTypeApps": [       "com.webos.app.remotecontrolguide"     ]   },   "returnValue": true } )
+Dec  7 18:48:39 user.info configd [] configd CONFIGDSERVICE {} [getConfigs] : Client (com.webos.starfish.keyfilters) Request ({   "configNames": [     "com.webos.surfacemanager.unifiedAppLifeCycleSupport"   ],   "subscribe": true } )
+Dec  7 18:48:39 user.info configd [] configd CONFIGDSERVICE {} [getConfigs] : Client (com.webos.starfish.keyfilters) Response ({   "subscribed": true,   "configs": {     "com.webos.surfacemanager.unifiedAppLifeCycleSupport": {       "relaunch": true     }   },   "returnValue": true } )
+Dec  7 18:48:39 user.info configd [] configd CONFIGDSERVICE {} [getConfigs] : Client (com.webos.starfish.keyfilters) Request ({   "configNames": [     "tv.hw.supportWirelessAV"   ],   "subscribe": true } )
+Dec  7 18:48:39 user.info configd [] configd CONFIGDSERVICE {} [getConfigs] : Client (com.webos.starfish.keyfilters) Response ({   "subscribed": true,   "configs": {     "tv.hw.supportWirelessAV": false   },   "returnValue": true } )
+Dec  7 18:48:39 user.info configd [] configd CONFIGDSERVICE {} [getConfigs] : Client (com.webos.starfish.keyfilters) Request ({   "configNames": [     "tv.rmm.codeName",     "tv.hw.supportNMRM",     "com.webos.surfacemanager.supportMagnifierUI",     "com.webos.surfacemanager.disableHome",     "tv.rmm.grpCodeName"   ],   "subscribe": true } )
+Dec  7 18:48:39 user.info configd [] configd CONFIGDSERVICE {} [getConfigs] : Client (com.webos.starfish.keyfilters) Response ({   "missingConfigs": [     "tv.rmm.codeName",     "tv.rmm.grpCodeName"   ],   "configs": {     "tv.hw.supportNMRM": false,     "com.webos.surfacemanager.supportMagnifierUI": false,     "com.webos.surfacemanager.disableHome": false   },   "returnValue": true,   "subscribed": true } )
+Dec  7 18:48:39 user.info configd [] configd CONFIGDSERVICE {} [getConfigs] : Client (com.webos.starfish.keyfilters) Request ({   "configNames": [     "tv.rmm.grpCodeName"   ],   "subscribe": true } )
+Dec  7 18:48:39 user.info configd [] configd CONFIGDSERVICE {} [getConfigs] : Client (com.webos.starfish.keyfilters) Response ({   "missingConfigs": [     "tv.rmm.grpCodeName"   ],   "returnValue": true,   "subscribed": true } )
+Dec  7 18:48:39 user.info configd [] configd CONFIGDSERVICE {} [getConfigs] : Client (com.webos.starfish.keyfilters) Request ({   "configNames": [     "tv.hw.atsc30legacybox"   ],   "subscribe": true } )
+Dec  7 18:48:39 user.info configd [] configd CONFIGDSERVICE {} [getConfigs] : Client (com.webos.starfish.keyfilters) Response ({   "subscribed": true,   "configs": {     "tv.hw.atsc30legacybox": "ATSC30_LEGACYBOX_NONE"   },   "returnValue": true } )
+Dec  7 18:48:39 user.info configd [] configd CONFIGDSERVICE {} [getConfigs] : Client (com.webos.starfish.keyfilters) Request ({   "configNames": [     "tv.hw.supportNMRM"   ],   "subscribe": true } )
+Dec  7 18:48:39 user.info configd [] configd CONFIGDSERVICE {} [getConfigs] : Client (com.webos.starfish.keyfilters) Response ({   "subscribed": true,   "configs": {     "tv.hw.supportNMRM": false   },   "returnValue": true } )
+Dec  7 18:48:39 user.info configd [] configd CONFIGDSERVICE {} [getConfigs] : Client (com.webos.starfish.keyfilters) Request ({   "configNames": [     "tv.model.3dSupportType"   ],   "subscribe": true } )
+Dec  7 18:48:39 user.info configd [] configd CONFIGDSERVICE {} [getConfigs] : Client (com.webos.starfish.keyfilters) Response ({   "missingConfigs": [     "tv.model.3dSupportType"   ],   "returnValue": true,   "subscribed": true } )
+Dec  7 18:48:40 user.info systemprofile [] systemprofile SERVICE_INIT {"status":"starting"} 
+Dec  7 18:48:40 user.info systemprofile [] systemprofile SERVICE_OBSERVER_INFORM {"event":"item_added"} service: com.webos.service.pkgInstall
+Dec  7 18:48:40 user.info systemprofile [] systemprofile SERVICE_OBSERVER_INFORM {"event":"enquiring"} service: com.webos.service.pkgInstall
+Dec  7 18:48:40 user.info systemprofile [] systemprofile SERVICE_OBSERVER_INFORM {"event":"item_added"} service: com.webos.service.pkgUpdate
+Dec  7 18:48:40 user.info systemprofile [] systemprofile SERVICE_OBSERVER_INFORM {"event":"enquiring"} service: com.webos.service.pkgUpdate
+Dec  7 18:48:40 user.info systemprofile [] systemprofile SERVICE_OBSERVER_INFORM {"event":"item_added"} service: com.webos.settingsservice
+Dec  7 18:48:40 user.info systemprofile [] systemprofile SERVICE_OBSERVER_INFORM {"event":"enquiring"} service: com.webos.settingsservice
+Dec  7 18:48:40 user.info systemprofile [] systemprofile LOAD_SELECTORS {"init_machine":"o22","distro_variant":"normal"} 
+Dec  7 18:48:40 user.info systemprofile [] systemprofile LOAD_SELECTORS {"load_selectors":"start"} 
+Dec  7 18:48:40 user.info systemprofile [] systemprofile LOAD_SELECTORS {"machine":"o22"} 
+Dec  7 18:48:40 user.warning systemprofile [] systemprofile CONF_ERR {} 'toolType' is failed
+Dec  7 18:48:40 user.warning systemprofile [] systemprofile CONF_ERR {} 'specialEditionType' is failed
+Dec  7 18:48:40 user.info systemprofile [] systemprofile LOAD_SELECTORS {"selectors":{"buildTime":"20261125173429","device":""}} 
+Dec  7 18:48:40 user.info systemprofile [] systemprofile LOAD_SELECTORS {"init_machine":"o22","distro_variant":"normal"} 
+Dec  7 18:48:40 user.info systemprofile [] systemprofile LOAD_SELECTORS {"load_selectors":"start"} 
+Dec  7 18:48:40 user.info systemprofile [] systemprofile LOAD_SELECTORS {"machine":"o22"} 
+Dec  7 18:48:40 user.warning systemprofile [] systemprofile CONF_ERR {} 'toolType' is failed
+Dec  7 18:48:40 user.warning systemprofile [] systemprofile CONF_ERR {} 'specialEditionType' is failed
+Dec  7 18:48:40 user.info systemprofile [] systemprofile LOAD_SELECTORS {"selectors":{"buildTime":"20261125173429","device":""}} 
+Dec  7 18:48:40 user.info systemprofile [] systemprofile LOAD_SELECTORS {} Selectors are changed
+Dec  7 18:48:40 user.info systemprofile [] systemprofile LOAD_SELECTORS {} Profile file is not exists
+Dec  7 18:48:40 user.info systemprofile [] systemprofile PROFILE_GENERATOR {} Profile Generator Start
+Dec  7 18:48:40 user.info systemprofile [] systemprofile PROFILE_LOADED {"path":"/tmp/webos-profile/platform/profile.json"} 
+Dec  7 18:48:40 user.info systemprofile [] systemprofile FILEMONITOR_START {} file monitor thread start, path : /tmp/
+Dec  7 18:48:40 user.info systemprofile [] systemprofile API_REQUEST {"category":"/","method":"getProfiles","caller":"com.webos.starfish.keyfilters","status":"received_request"} 
+Dec  7 18:48:40 user.info systemprofile [] systemprofile API_RETURN {"method":"getProfiles","caller":"com.webos.starfish.keyfilters","payload":{"subscribed":true,"returnValue":true,"missingProfiles":["rollingScreen","monitor","keyfilter","transparentOled"]}} 
+Dec  7 18:48:40 user.info systemprofile [] systemprofile API_REQUEST {"category":"/","method":"getProfiles","caller":"com.webos.starfish.keyfilters","status":"received_request"} 
+Dec  7 18:48:40 user.info systemprofile [] systemprofile API_RETURN {"method":"getProfiles","caller":"com.webos.starfish.keyfilters","payload":{"subscribed":true,"returnValue":true,"profiles":{"blockedKeys":[]}}} 
+Dec  7 18:48:40 user.info systemprofile [] systemprofile API_REQUEST {"category":"/","method":"getProfiles","caller":"com.webos.starfish.keyfilters","status":"received_request"} 
+Dec  7 18:48:40 user.info systemprofile [] systemprofile API_RETURN {"method":"getProfiles","caller":"com.webos.starfish.keyfilters","payload":{"subscribed":true,"returnValue":true,"missingProfiles":["seniorMode","transparentOled","rollingScreen","monitor","kidsMode"]}} 
+Dec  7 18:48:40 user.info systemprofile [] systemprofile API_REQUEST {"category":"/","method":"getProfiles","caller":"com.webos.starfish.keyfilters","status":"received_request"} 
+Dec  7 18:48:40 user.info systemprofile [] systemprofile API_RETURN {"method":"getProfiles","caller":"com.webos.starfish.keyfilters","payload":{"subscribed":true,"returnValue":true,"missingProfiles":["seniorMode","rollingScreen","battery","keyfilter","gaming","customization","microLed","usbSwitching","galleryBuiltInBinary","monitor","kidsMode"]}} 
+Dec  7 18:48:40 user.info systemprofile [] systemprofile API_REQUEST {"category":"/","method":"getProfiles","caller":"com.webos.service.systemUIManager","status":"received_request"} 
+Dec  7 18:48:40 user.info systemprofile [] systemprofile API_RETURN {"method":"getProfiles","caller":"com.webos.service.systemUIManager","payload":{"subscribed":true,"returnValue":true,"missingProfiles":["systemUi"]}} 
+Dec  7 18:48:40 user.info systemprofile [] systemprofile API_REQUEST {"category":"/","method":"getProfiles","caller":"com.webos.surfacemanager","status":"received_request"} 
+Dec  7 18:48:40 user.info systemprofile [] systemprofile API_RETURN {"method":"getProfiles","caller":"com.webos.surfacemanager","payload":{"subscribed":true,"returnValue":true,"missingProfiles":["touchScreen"]}} 
+Dec  7 18:48:40 user.info systemprofile [] systemprofile API_REQUEST {"category":"/","method":"getProfiles","caller":"com.webos.surfacemanager","status":"received_request"} 
+Dec  7 18:48:40 user.info systemprofile [] systemprofile API_RETURN {"method":"getProfiles","caller":"com.webos.surfacemanager","payload":{"subscribed":true,"returnValue":true,"missingProfiles":["idleApp","screenPortrait"]}} 
+Dec  7 18:48:40 user.info systemprofile [] systemprofile API_REQUEST {"category":"/","method":"getProfiles","caller":"com.webos.surfacemanager","status":"received_request"} 
+Dec  7 18:48:40 user.info systemprofile [] systemprofile API_RETURN {"method":"getProfiles","caller":"com.webos.surfacemanager","payload":{"subscribed":true,"returnValue":true,"missingProfiles":["screenPortrait"]}} 
+Dec  7 18:48:40 user.info systemprofile [] systemprofile API_REQUEST {"category":"/","method":"getProfiles","caller":"com.webos.surfacemanager","status":"received_request"} 
+Dec  7 18:48:40 user.info systemprofile [] systemprofile API_RETURN {"method":"getProfiles","caller":"com.webos.surfacemanager","payload":{"subscribed":true,"returnValue":true,"missingProfiles":["screenMagnification","seniorMode"]}} 
+Dec  7 18:48:40 user.info configd [] configd CONFIGDSERVICE {} [getConfigs] : Client (com.webos.starfish.keyfilters) Request ({   "configNames": [     "com.webos.app.inputcommon.supportSuperMHL",     "com.webos.keyaction.*",     "com.webos.surfacemanager.supportLivezoom",     "com.webos.surfacemanager.support4KkeyAppList",     "tv.model.localKeyType",     "com.webos.app.home.supportNMRM",     "amazon-alexa-adapter.enableAlexaExpansionProduct"   ],   "subscribe": true } )
+Dec  7 18:48:40 user.info configd [] configd CONFIGDSERVICE {} [getConfigs] : Client (com.webos.starfish.keyfilters) Response ({   "missingConfigs": [     "com.webos.app.inputcommon.supportSuperMHL",     "tv.model.localKeyType"   ],   "configs": {     "com.webos.keyaction.button3D": {       "action": "launch",       "id": "com.webos.app.tvhotkey"     },     "com.webos.keyaction.tilemode": {      },     "com.webos.keyaction.whitebalance": {      },     "com.webos.keyaction.pictureMode": {       "action": "launch",       "id": "com.webos.app.tvhotkey",       "params": {         "activateType": "factory-picture-mode"       }     },     "com.webos.keyaction.volume": {       "action": "ignore"     },     "com.webos.keyaction.LocalOneKey": {      },     "com.webos.keyaction.colorRed": {       "action": "ignore",       "accept": false     },     "com.webos.keyaction.subtitle": {       "action": "showQuickSettings",       "params": {         "activateType": "subtitle"       }     },     "com.webos.keyaction.favori
+Dec  7 18:48:42 user.info configd [] configd CONFIGURE {} [call] (Consumer Hotel Mode for DVB) : Connect to com.lge.settingsservice service. Start to subscribe for layer selection
+Dec  7 18:48:42 user.info configd [] configd HANDLER {} [call] : Call 'palm://com.lge.settingsservice/getSystemSettings' payload '{"category":"hotelMode","key":"enableHotelMode","subscribe":true}'
+Dec  7 18:48:42 user.info configd [] configd CONFIGURE {} [call] (Broadcast Country Code) : Connect to com.lge.settingsservice service. Start to subscribe for layer selection
+Dec  7 18:48:42 user.info configd [] configd HANDLER {} [call] : Call 'palm://com.lge.settingsservice/getSystemSettings' payload '{"category":"option","subscribe":true,"keys":["country"]}'
+Dec  7 18:48:42 user.info configd [] configd CONFIGURE {} [call] (Smart Service Country Code) : Connect to com.lge.settingsservice service. Start to subscribe for layer selection
+Dec  7 18:48:42 user.info configd [] configd HANDLER {} [call] : Call 'palm://com.lge.settingsservice/getSystemSettings' payload '{"category":"option","subscribe":true,"keys":["smartServiceCountryCode3"]}'
+Dec  7 18:48:42 user.info configd [] configd CONFIGURE {} [call] (TV Region Manager Options) : Connect to com.lge.settingsservice service. Start to subscribe for layer selection
+Dec  7 18:48:42 user.info configd [] configd HANDLER {} [call] : Call 'palm://com.lge.settingsservice/getSystemSettings' payload '{"category":"option","subscribe":true,"keys":["country"]}'
+Dec  7 18:48:42 user.warning SettingsService [] SettingsService MSGID_CONDITION_FILE_NOTFOUND {} Not found condition file
+Dec  7 18:48:42 user.err SettingsService [] SettingsService LOCK_FILE_OPEN_FAILED {} pqsettings.conf file path not found
+Dec  7 18:48:42 user.err SettingsService [] SettingsService LOCK_FILE_OPEN_FAILED {} defaultPQSettings.json file path not found
+Dec  7 18:48:42 user.info systemprofile [] systemprofile SERVICE_OBSERVER_INFORM {"service_name":"com.webos.settingsservice","connection":"on"} 
+Dec  7 18:48:42 user.info systemprofile [] systemprofile API_REQUEST {"category":"/","method":"getProfiles","caller":"com.webos.platformstarfish","status":"received_request"} 
+Dec  7 18:48:42 user.info systemprofile [] systemprofile API_RETURN {"method":"getProfiles","caller":"com.webos.platformstarfish","payload":{"subscribed":true,"returnValue":true,"missingProfiles":["defaultApps","rollingScreen","audioRenderer","transparentOled","mouse","touchScreen"]}} 
+Dec  7 18:48:42 user.err SettingsService [] SettingsService LOCK_FILE_OPEN_FAILED {} pqsettings.conf failed
+Dec  7 18:48:45 user.warning mojodb-luna [] DB8 MOJ_SERVICE_WARNING {"sender":"com.webos.settingsservice","method":"find","error":"kind not registered: 'com.webos.settings.default:1'","reqErr":-3970} 
+Dec  7 18:48:45 user.warning mojodb-luna [] DB8 MOJ_SERVICE_WARNING {"sender":"com.webos.settingsservice","method":"find","payload":{"query":{"from":"com.webos.settings.default:1","where":[{"op":"=","prop":"category","val":"settingsservice"}]}},"error":"kind not registered: 'com.webos.settings.default:1'","reqErr":-3970} 
+Dec  7 18:48:45 user.warning SettingsService [] <default-lib> LS_REQUIRES_SECURITY {"SERVICE":"com.webos.service.db","CATEGORY":"/","METHOD":"getSystemSettings"} Service 'com.webos.service.db' is not allowed to make calls, but trying to call: //getSystemSettings
+Dec  7 18:48:45 user.err mojodb-luna [] DB8 DB_SERVICE_ERROR {"error":-1} error from setting service, locale query: 'error'
+Dec  7 18:48:45 user.warning SettingsService [] SettingsService INIT_DB_RETURNS_FAIL {} payload : {"errorCode":-3970,"errorText":"kind not registered: 'com.webos.settings.default:1'","returnValue":false}
+Dec  7 18:48:45 user.warning mojodb-luna [] DB8 MOJ_SERVICE_WARNING {"sender":"com.webos.settingsservice","method":"delKind","error":"kind not registered: 'com.webos.settings.system.volatile:1'","reqErr":-3970} 
+Dec  7 18:48:45 user.warning mojodb-luna [] DB8 MOJ_SERVICE_WARNING {"sender":"com.webos.settingsservice","method":"delKind","payload":{"id":"com.webos.settings.system.volatile:1"},"error":"kind not registered: 'com.webos.settings.system.volatile:1'","reqErr":-3970} 
+Dec  7 18:48:45 user.err SettingsService [] SettingsService INIT_DELKIND_ERR {"kind":"com.webos.settings.system.volatile:1","Reason":"unexpected payload"} 
+Dec  7 18:48:45 user.warning mojodb-luna [] DB8 MOJ_SERVICE_WARNING {"sender":"com.webos.settingsservice","method":"delKind","error":"kind not registered: 'com.webos.settings.default.country:1'","reqErr":-3970} 
+Dec  7 18:48:45 user.warning mojodb-luna [] DB8 MOJ_SERVICE_WARNING {"sender":"com.webos.settingsservice","method":"delKind","payload":{"id":"com.webos.settings.default.country:1"},"error":"kind not registered: 'com.webos.settings.default.country:1'","reqErr":-3970} 
+Dec  7 18:48:45 user.err SettingsService [] SettingsService INIT_DELKIND_ERR {"kind":"com.webos.settings.default.country:1","Reason":"unexpected payload"} 
+Dec  7 18:48:45 user.warning mojodb-luna [] DB8 MOJ_SERVICE_WARNING {"sender":"com.webos.settingsservice","method":"delKind","error":"kind not registered: 'com.webos.settings.default:1'","reqErr":-3970} 
+Dec  7 18:48:45 user.warning mojodb-luna [] DB8 MOJ_SERVICE_WARNING {"sender":"com.webos.settingsservice","method":"delKind","payload":{"id":"com.webos.settings.default:1"},"error":"kind not registered: 'com.webos.settings.default:1'","reqErr":-3970} 
+Dec  7 18:48:45 user.err SettingsService [] SettingsService INIT_DELKIND_ERR {"kind":"com.webos.settings.default:1","Reason":"unexpected payload"} 
+Dec  7 18:48:45 user.warning mojodb-luna [] DB8 MOJ_SERVICE_WARNING {"sender":"com.webos.settingsservice","method":"delKind","error":"kind not registered: 'com.webos.settings.desc.default.country:1'","reqErr":-3970} 
+Dec  7 18:48:45 user.warning mojodb-luna [] DB8 MOJ_SERVICE_WARNING {"sender":"com.webos.settingsservice","method":"delKind","payload":{"id":"com.webos.settings.desc.default.country:1"},"error":"kind not registered: 'com.webos.settings.desc.default.country:1'","reqErr":-3970} 
+Dec  7 18:48:45 user.err SettingsService [] SettingsService INIT_DELKIND_ERR {"kind":"com.webos.settings.desc.default.country:1","Reason":"unexpected payload"} 
+Dec  7 18:48:45 user.warning mojodb-luna [] DB8 MOJ_SERVICE_WARNING {"sender":"com.webos.settingsservice","method":"delKind","error":"kind not registered: 'com.webos.settings.desc.override.country:1'","reqErr":-3970} 
+Dec  7 18:48:45 user.warning mojodb-luna [] DB8 MOJ_SERVICE_WARNING {"sender":"com.webos.settingsservice","method":"delKind","payload":{"id":"com.webos.settings.desc.override.country:1"},"error":"kind not registered: 'com.webos.settings.desc.override.country:1'","reqErr":-3970} 
+Dec  7 18:48:45 user.err SettingsService [] SettingsService INIT_DELKIND_ERR {"kind":"com.webos.settings.desc.override.country:1","Reason":"unexpected payload"} 
+Dec  7 18:48:45 user.warning mojodb-luna [] DB8 MOJ_SERVICE_WARNING {"sender":"com.webos.settingsservice","method":"delKind","error":"kind not registered: 'com.webos.settings.desc.default:1'","reqErr":-3970} 
+Dec  7 18:48:45 user.warning mojodb-luna [] DB8 MOJ_SERVICE_WARNING {"sender":"com.webos.settingsservice","method":"delKind","payload":{"id":"com.webos.settings.desc.default:1"},"error":"kind not registered: 'com.webos.settings.desc.default:1'","reqErr":-3970} 
+Dec  7 18:48:45 user.err SettingsService [] SettingsService INIT_DELKIND_ERR {"kind":"com.webos.settings.desc.default:1","Reason":"unexpected payload"} 
+Dec  7 18:48:45 user.warning mojodb-luna [] DB8 MOJ_SERVICE_WARNING {"sender":"com.webos.settingsservice","method":"delKind","error":"kind not registered: 'com.webos.settings.desc.override:1'","reqErr":-3970} 
+Dec  7 18:48:45 user.warning mojodb-luna [] DB8 MOJ_SERVICE_WARNING {"sender":"com.webos.settingsservice","method":"delKind","payload":{"id":"com.webos.settings.desc.override:1"},"error":"kind not registered: 'com.webos.settings.desc.override:1'","reqErr":-3970} 
+Dec  7 18:48:45 user.err SettingsService [] SettingsService INIT_DELKIND_ERR {"kind":"com.webos.settings.desc.override:1","Reason":"unexpected payload"} 
+Dec  7 18:48:48 user.info configd [] configd MAIN {} [onReceiveServerStatus] : tvpowerd is connected 'true'
+Dec  7 18:48:48 user.info configd [] configd HANDLER {} [call] : Call 'luna://com.webos.service.tvpower/power2/getPowerState' payload '{"subscribe":true}'
+Dec  7 18:48:48 user.info configd [] configd HANDLER {} [call] : Call 'luna://com.webos.service.tvpower/power2/registerAlwaysReadyRequest' payload '{"clientName":"com.webos.service.config","subscribe":true}'
+Dec  7 18:48:48 user.info configd [] configd HANDLER {} [call] : Call 'luna://com.webos.service.tvpower/power2/registerSuspendRequest' payload '{"clientName":"com.webos.service.config","subscribe":true}'
+Dec  7 18:48:48 user.err tvpowerd [] <default-lib> LS_NO_METH {"METHOD":"registerPowerOffLogoRequest"} Couldn't find method: registerPowerOffLogoRequest
+Dec  7 18:48:48 user.err tvpowerd [] <default-lib> LS_NO_METH {"METHOD":"registerAlwaysReadyRequest"} Couldn't find method: registerAlwaysReadyRequest
+Dec  7 18:48:48 user.err tvpowerd [] <default-lib> LS_NO_METH {"METHOD":"registerSuspendRequest"} Couldn't find method: registerSuspendRequest
+Dec  7 18:48:48 user.info configd [] configd MAIN {} [onReceiveCall] : New power state (Active)
+Dec  7 18:48:48 user.info configd [] configd MAIN {} [onReceiveCall] : Reply from register AR request ({"errorCode":-1,"returnValue":false,"errorText":"Unknown method \"registerAlwaysReadyRequest\" for category \"/power2\""})
+Dec  7 18:48:48 user.info configd [] configd MAIN {} [onReceiveCall] : Invalid return of register AR request
+Dec  7 18:48:48 user.info configd [] configd MAIN {} [onReceiveCall] : Reply from register suspend request ({"errorCode":-1,"returnValue":false,"errorText":"Unknown method \"registerSuspendRequest\" for category \"/power2\""})
+Dec  7 18:48:48 user.info configd [] configd MAIN {} [onReceiveCall] : Invalid return of register suspend request
+Dec  7 18:48:49 user.err bootd [] <default-lib> NYX_MODULE_OPEN_ERR {} Cannot open nyx module (/usr/lib/nyx/modules/nyxUcom.module)
+Dec  7 18:48:49 user.info bootd [] snapshot-boot libsnapshot-boot {} process:bootd snapshot boot ready call.
+Dec  7 18:48:49 user.info bootd [] snapshot-boot libsnapshot-boot {} process:bootd snapshot boot ready done.
+Dec  7 18:48:49 user.info settingsCacheValidator [] SettingsService isTunerless {"tunerlessLunaCmd":"luna-send -n 1 -w 10000","tunerlessUri":"luna://com.webos.service.systemprofile/getProfiles","tunerlessParam":{"names":["tunerless"]}} 
+Dec  7 18:48:49 user.info systemprofile [] systemprofile API_REQUEST {"category":"/","method":"getProfiles","caller":"com.webos.lunasend-9553","status":"received_request"} 
+Dec  7 18:48:49 user.info systemprofile [] systemprofile API_RETURN {"method":"getProfiles","caller":"com.webos.lunasend-9553","payload":{"subscribed":false,"returnValue":true,"missingProfiles":["tunerless"]}} 
+Dec  7 18:48:49 user.info settingsCacheValidator [] SettingsService isTunerless {"fgets":{"subscribed":false,"returnValue":true,"missingProfiles":["tunerless"]} } 
+Dec  7 18:48:49 user.info settingsCacheValidator [] SettingsService isTunerless {"fgets error, or NOT found tunerless":"2"} 
+Dec  7 18:48:49 user.info settingsCacheValidator [] SettingsService main {"cache, or md5 file does not exist":"failed"} 
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"failed to remove":"md5 remove "} remove error
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"failed to remove":"md5 remove "} remove error
+Dec  7 18:48:49 user.info settingsCacheValidator [] SettingsService main {"cache, or md5 file does not exist":"failed"} 
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"failed to remove":"md5 remove "} remove error
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"failed to remove":"md5 remove "} remove error
+Dec  7 18:48:49 user.info settingsCacheValidator [] SettingsService main {"cache, or md5 file does not exist":"failed"} 
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"failed to remove":"md5 remove "} remove error
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"failed to remove":"md5 remove "} remove error
+Dec  7 18:48:49 user.info settingsCacheValidator [] SettingsService main {"cache, or md5 file does not exist":"failed"} 
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"failed to remove":"md5 remove "} remove error
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"failed to remove":"md5 remove "} remove error
+Dec  7 18:48:49 user.info settingsCacheValidator [] SettingsService main {"cache, or md5 file does not exist":"failed"} 
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"failed to remove":"md5 remove "} remove error
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"failed to remove":"md5 remove "} remove error
+Dec  7 18:48:49 user.info settingsCacheValidator [] SettingsService main {"cache, or md5 file does not exist":"failed"} 
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"failed to remove":"md5 remove "} remove error
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"failed to remove":"md5 remove "} remove error
+Dec  7 18:48:49 user.info settingsCacheValidator [] SettingsService main {"cache, or md5 file does not exist":"failed"} 
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"failed to remove":"md5 remove "} remove error
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"failed to remove":"md5 remove "} remove error
+Dec  7 18:48:49 user.info settingsCacheValidator [] SettingsService main {"cache, or md5 file does not exist":"failed"} 
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"failed to remove":"md5 remove "} remove error
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"failed to remove":"md5 remove "} remove error
+Dec  7 18:48:49 user.info settingsCacheValidator [] SettingsService main {"cache, or md5 file does not exist":"failed"} 
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"failed to remove":"md5 remove "} remove error
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"failed to remove":"md5 remove "} remove error
+Dec  7 18:48:49 user.info settingsCacheValidator [] SettingsService main {"cache, or md5 file does not exist":"failed"} 
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"failed to remove":"md5 remove "} remove error
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"failed to remove":"md5 remove "} remove error
+Dec  7 18:48:49 user.info settingsCacheValidator [] SettingsService main {"cache, or md5 file does not exist":"failed"} 
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"failed to remove":"md5 remove "} remove error
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"failed to remove":"md5 remove "} remove error
+Dec  7 18:48:49 user.info settingsCacheValidator [] SettingsService main {"cache, or md5 file does not exist":"failed"} 
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"failed to remove":"md5 remove "} remove error
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"failed to remove":"md5 remove "} remove error
+Dec  7 18:48:49 user.info settingsCacheValidator [] SettingsService main {"cache, or md5 file does not exist":"failed"} 
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"failed to remove":"md5 remove "} remove error
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"failed to remove":"md5 remove "} remove error
+Dec  7 18:48:49 user.info settingsCacheValidator [] SettingsService main {"cache, or md5 file does not exist":"failed"} 
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"failed to remove":"md5 remove "} remove error
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"failed to remove":"md5 remove "} remove error
+Dec  7 18:48:49 user.info settingsCacheValidator [] SettingsService main {"cache, or md5 file does not exist":"failed"} 
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"failed to remove":"md5 remove "} remove error
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"failed to remove":"md5 remove "} remove error
+Dec  7 18:48:49 user.info settingsCacheValidator [] SettingsService main {"cache, or md5 file does not exist":"failed"} 
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"failed to remove":"md5 remove "} remove error
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"failed to remove":"md5 remove "} remove error
+Dec  7 18:48:49 user.info settingsCacheValidator [] SettingsService main {"cache, or md5 file does not exist":"failed"} 
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"failed to remove":"md5 remove "} remove error
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"failed to remove":"md5 remove "} remove error
+Dec  7 18:48:49 user.info settingsCacheValidator [] SettingsService main {"cache, or md5 file does not exist":"failed"} 
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"failed to remove":"md5 remove "} remove error
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"failed to remove":"md5 remove "} remove error
+Dec  7 18:48:49 user.info settingsCacheValidator [] SettingsService main {"cache, or md5 file does not exist":"failed"} 
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"failed to remove":"md5 remove "} remove error
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"failed to remove":"md5 remove "} remove error
+Dec  7 18:48:49 user.info settingsCacheValidator [] SettingsService main {"cache, or md5 file does not exist":"failed"} 
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"failed to remove":"md5 remove "} remove error
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"failed to remove":"md5 remove "} remove error
+Dec  7 18:48:49 user.info settingsCacheValidator [] SettingsService main {"cache, or md5 file does not exist":"failed"} 
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"failed to remove":"md5 remove "} remove error
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"failed to remove":"md5 remove "} remove error
+Dec  7 18:48:49 user.info settingsCacheValidator [] SettingsService main {"cache, or md5 file does not exist":"failed"} 
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"failed to remove":"md5 remove "} remove error
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"failed to remove":"md5 remove "} remove error
+Dec  7 18:48:49 user.info settingsCacheValidator [] SettingsService main {"cache, or md5 file does not exist":"failed"} 
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"failed to remove":"md5 remove "} remove error
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"failed to remove":"md5 remove "} remove error
+Dec  7 18:48:49 user.info settingsCacheValidator [] SettingsService main {"cache, or md5 file does not exist":"failed"} 
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"failed to remove":"md5 remove "} remove error
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"failed to remove":"md5 remove "} remove error
+Dec  7 18:48:49 user.info settingsCacheValidator [] SettingsService main {"cache, or md5 file does not exist":"failed"} 
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"failed to remove":"md5 remove "} remove error
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"failed to remove":"md5 remove "} remove error
+Dec  7 18:48:49 user.info settingsCacheValidator [] SettingsService main {"cache, or md5 file does not exist":"failed"} 
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"failed to remove":"md5 remove "} remove error
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"failed to remove":"md5 remove "} remove error
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"readFileIntoString":"/var/luna/preferences/caption"} ReadError
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"readFileIntoString":"/var/luna/preferences/eula"} ReadError
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"readFileIntoString":"/var/luna/preferences/general"} ReadError
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"readFileIntoString":"/var/luna/preferences/hotelMode"} ReadError
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"readFileIntoString":"/var/luna/preferences/localeInfo"} ReadError
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"readFileIntoString":"/var/luna/preferences/lgchannels"} ReadError
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"readFileIntoString":"/var/luna/preferences/lock"} ReadError
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"readFileIntoString":"/var/luna/preferences/network"} ReadError
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"readFileIntoString":"/var/luna/preferences/option"} ReadError
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"readFileIntoString":"/var/luna/preferences/time"} ReadError
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"readFileIntoString":"/var/luna/preferences/twinTv"} ReadError
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"readFileIntoString":"/var/luna/preferences/sound"} ReadError
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"readFileIntoString":"/var/luna/preferences/soundbar"} ReadError
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"readFileIntoString":"/var/luna/preferences/other"} ReadError
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"readFileIntoString":"/var/luna/preferences/picture"} ReadError
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"readFileIntoString":"/var/luna/preferences/commercial"} ReadError
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"readFileIntoString":"/var/luna/preferences/commercialTv"} ReadError
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"readFileIntoString":"/mnt/lg/cmn_data/ponly_cache/option"} ReadError
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"readFileIntoString":"/mnt/lg/cmn_data/ponly_cache/sound"} ReadError
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"readFileIntoString":"/mnt/lg/cmn_data/ponly_cache/general"} ReadError
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"readFileIntoString":"/mnt/lg/cmn_data/ponly_cache/other"} ReadError
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"readFileIntoString":"/mnt/lg/cmn_data/ponly_cache/caption"} ReadError
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"readFileIntoString":"/mnt/lg/cmn_data/ponly_cache/hotelMode"} ReadError
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"readFileIntoString":"/mnt/lg/cmn_data/ponly_cache/soundbar"} ReadError
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService FCACHEVAL {"readFileIntoString":"/mnt/lg/cmn_data/ponly_cache/localeInfo"} ReadError
+Dec  7 18:48:49 user.warning settingsCacheValidator [] SettingsService checkAndDeleteCacheFile() {"Unable to open the accountDB files":"Error"} 
+Dec  7 18:48:49 user.info settingsCacheValidator [] SettingsService main {"checkAndDeleteCacheFile error":"-1"} 
+Dec  7 18:48:49 user.info settingsCacheValidator [] SettingsService main {"validation finished":"1"} 
+Dec  7 18:48:49 user.info bootd [] bootManager Utils {} No HW Timer support. Use System Time
+Dec  7 18:48:49 user.info bootd [] bootManager Boot {} BOOTD_START
+Dec  7 18:48:49 user.info bootd [] bootManager BootSequencer {} Create StarfishBootSequencer
+Dec  7 18:48:49 user.info bootd [] bootManager Settings {} --DeviceType=o22
+Dec  7 18:48:49 user.info bootd [] bootManager Settings {} --Distro=starfish
+Dec  7 18:48:49 user.info bootd [] bootManager Settings {} --DistroVariant=normal
+Dec  7 18:48:49 user.info configd [] configd MAIN {} [onReceiveServerStatus] : bootManager is connected 'true'
+Dec  7 18:48:49 user.info bootd [] bootManager Settings {} --Snapshot=YES
+Dec  7 18:48:49 user.info bootd [] bootManager Settings {} --NFSBoot=NO
+Dec  7 18:48:49 user.info configd [] configd HANDLER {} [call] : Call 'luna://com.webos.bootManager/getBootStatus' payload '{"subscribe":true}'
+Dec  7 18:48:49 user.info bootd [] bootManager Settings {} --FirstUse=NO
+Dec  7 18:48:49 user.info bootd [] bootManager Settings {} --Emulator=NO
+Dec  7 18:48:49 user.info bootd [] bootManager Settings {} --FactoryMode=NO
+Dec  7 18:48:49 user.info bootd [] bootManager Settings {} --NeedDataStoreInit=Needed
+Dec  7 18:48:49 user.info bootd [] bootManager Settings {} --TimeDiff=0.0(s) 
+Dec  7 18:48:49 user.err bootd [] <default-lib> NYX_OBJECT_GET_ERR {} Cannot create nyx object
+Dec  7 18:48:49 user.err bootd [] <default-lib> NYX_OBJECT_GET_ERR {} Cannot create nyx object
+Dec  7 18:48:49 user.err bootd [] bootManager BootSequencer {} Failed micom_timer_Get_RTCTime
+Dec  7 18:48:50 user.info bootd [] bootManager Boot {} check soc LM21:false
+Dec  7 18:48:50 user.info systemprofile [] systemprofile FILEMONITOR_DETECT {"file_name":"bootd-respawned"} 
+Dec  7 18:48:50 user.info configd [] configd CONFIGDSERVICE {} [getConfigs] : Client (com.webos.bootManager) Request ({   "configNames": [     "com.webos.bootManager.actionConditionConfPath"   ] } )
+Dec  7 18:48:50 user.warning ls-hubd [] ls-hubd LSHUB_SRV_CONN_DUP {"source_name":"t2zIRSEO","dest_name":"yFCdDPiw"} Duplicate request service name com.webos.bootManager from com.webos.service.config.
+Dec  7 18:48:50 user.warning ls-hubd [] ls-hubd LSHUB_NO_SERVICE {} _LSHubSendQueryNameReplyMessage: Failed Connecting to Service err_code: -1, service_name: "com.webos.service.config", unique_name: "yFCdDPiw", static, fd -1 
+Dec  7 18:48:50 user.err ls-hubd [] ls-hubd LSHUB_SENDMSG {"ERROR_CODE":0,"ERROR":"(null)","FUNC":"(null)","FILE":"(null)","LINE":0} LUNASERVICE ERROR
+Dec  7 18:48:50 user.info configd [] configd CONFIGDSERVICE {} [getConfigs] : Client (com.webos.bootManager) Response ({   "missingConfigs": [     "com.webos.bootManager.actionConditionConfPath"   ],   "returnValue": true,   "subscribed": false } )
+Dec  7 18:48:50 user.err bootd [] <default-lib> LS_QNAME {"APP_ID":"com.webos.service.config"} _LSTransportHandleQueryNameFailure: Unable to find service: "com.webos.service.config" when processing query name failure
+Dec  7 18:48:50 user.info bootd [] bootManager Condition {} Read configuration (/etc/palm/action-condition-weston.json)
+Dec  7 18:48:50 user.info bootd [] bootManager Action {} Read configuration (/etc/palm/action-condition-weston.json)
+Dec  7 18:48:50 user.err bootd [] bootManager Priority {} Cannot find process(flutter-client) info
+Dec  7 18:48:50 user.info bootd [] bootManager Boot {} SIGNAL_datastore-init-start
+Dec  7 18:48:50 user.info systemprofile [] systemprofile FILEMONITOR_DETECT {"file_name":"datastore-init-start"} 
+Dec  7 18:48:50 user.info systemprofile [] systemprofile FILEMONITOR_DETECT {"file_name":"bootd-respawned"} 
+Dec  7 18:48:50 user.info systemprofile [] systemprofile API_REQUEST {"category":"/","method":"getProfiles","caller":"com.webos.bootManager","status":"received_request"} 
+Dec  7 18:48:50 user.info systemprofile [] systemprofile API_RETURN {"method":"getProfiles","caller":"com.webos.bootManager","payload":{"subscribed":true,"returnValue":true,"missingProfiles":["seniorMode","kidsMode","tunerless","defaultApps","rollingScreen","welcomeVideo"]}} 
+Dec  7 18:48:50 user.err bootd [] bootManager Client {} Fail to parse response from system profile
+Dec  7 18:48:50 user.info bootd [] bootManager BootSequencer {} Register Conditions
+Dec  7 18:48:50 user.err bootd [] bootManager Condition {} Failed to parse file (/var/luna/preferences/hotelMode)
+Dec  7 18:48:50 user.err bootd [] bootManager Condition {} Failed to access file (/var/luna/preferences/hotelMode)
+Dec  7 18:48:50 user.err bootd [] bootManager Condition {} Failed to parse file (/var/luna/preferences/other)
+Dec  7 18:48:50 user.err bootd [] bootManager Condition {} Failed to access file (/var/luna/preferences/other)
+Dec  7 18:48:50 user.err bootd [] bootManager Condition {} Failed to parse file (/var/luna/preferences/hotelMode)
+Dec  7 18:48:50 user.err bootd [] bootManager Condition {} Failed to access file (/var/luna/preferences/hotelMode)
+Dec  7 18:48:50 user.err bootd [] bootManager Condition {} Failed to access file (/var/luna/preferences/hotelMode)
+Dec  7 18:48:50 user.err bootd [] bootManager Condition {} Failed to access file (/var/luna/preferences/last_foreground_app_id.json)
+Dec  7 18:48:50 user.err bootd [] bootManager Condition {} Failed to access file (/var/luna/preferences/general)
+Dec  7 18:48:50 user.err bootd [] bootManager Condition {} Failed to access file (/var/luna/preferences/general)
+Dec  7 18:48:50 user.info configd [] configd CONFIGDSERVICE {} [getConfigs] : Client (com.webos.bootManager) Request ({   "configNames": [     "com.webos.service.tvpower.fullHomeBootingPowerOnReasons"   ] } )
+Dec  7 18:48:50 user.info configd [] configd CONFIGDSERVICE {} [getConfigs] : Client (com.webos.bootManager) Response ({   "subscribed": false,   "configs": {     "com.webos.service.tvpower.fullHomeBootingPowerOnReasons": [       "aiKey",       "commerAlram",       "homing",       "lastPowerOn",       "localKey",       "micomPower",       "remoteKey",       "seniorHelp"     ]   },   "returnValue": true } )
+Dec  7 18:48:50 user.err bootd [] bootManager Settings {} getHomeAutoLaunch: homeAutoLaunch not get
+Dec  7 18:48:50 user.err bootd [] bootManager Settings {} File Access Failed(/var/luna/preferences/general)
+Dec  7 18:48:50 user.err bootd [] bootManager Settings {} getSelectedInputApp: selectedInputApp not get
+Dec  7 18:48:50 user.err bootd [] bootManager Settings {} File Access Failed(/var/luna/preferences/general)
+Dec  7 18:48:50 user.err bootd [] bootManager Settings {} File Access Failed(/var/luna/preferences/general)
+Dec  7 18:48:50 user.err bootd [] bootManager Settings {} File Access Failed(/var/luna/preferences/option)
+Dec  7 18:48:50 user.err bootd [] bootManager Settings {} getLgChannelAutoLaunch: lgChannelAutoLaunch not get
+Dec  7 18:48:50 user.err bootd [] bootManager Settings {} File Access Failed(/var/luna/preferences/general)
+Dec  7 18:48:51 user.warning ls-hubd [] ls-hubd LSHUB_ROLE_FILE {} Can not find service "*" permissions for executable "/usr/sbin/sam"
+Dec  7 18:48:51 user.warning ls-hubd [] ls-hubd LSHUB_ROLE_FILE {} Can not find service "*" permissions for executable "/usr/sbin/sam"
+Dec  7 18:48:51 user.warning ls-hubd [] ls-hubd LSHUB_ROLE_FILE {} Can not find service "*" permissions for executable "/usr/sbin/sam"
+Dec  7 18:48:51 user.info sam [] SAM API_REQUEST {"category":"/","method":"getForegroundApps","caller":"com.webos.starfish.keyfilters","status":"received_request"} 
+Dec  7 18:48:51 user.info sam [] SAM API_REQUEST {"category":"/","method":"getForegroundApps","caller":"com.webos.starfish.keyfilters","status":"received_request"} 
+Dec  7 18:48:51 user.info sam [] SAM API_REQUEST {"category":"/","method":"listApps","caller":"com.webos.starfish.keyfilters","status":"received_request"} 
+Dec  7 18:48:51 user.info sam [] SAM API_REQUEST {"category":"/","method":"listApps","status":"pending","caller":"com.webos.starfish.keyfilters"} received message, but will handle later
+Dec  7 18:48:51 user.info sam [] SAM API_REQUEST {"category":"/","method":"listLaunchPoints","caller":"com.webos.starfish.keyfilters","status":"received_request"} 
+Dec  7 18:48:51 user.info sam [] SAM LAUNCH_POINT_REQUEST {"category":"/","method":"listLaunchPoints","status":"pending","caller":"com.webos.starfish.keyfilters"} received message, but will handle later
+Dec  7 18:48:51 user.info sam [] SAM API_REQUEST {"category":"/","method":"getForegroundApps","caller":"com.webos.starfish.keyfilters","status":"received_request"} 
+Dec  7 18:48:51 user.info sam [] SAM API_REQUEST {"category":"/","method":"getForegroundApps","caller":"com.webos.starfish.keyfilters","status":"received_request"} 
+Dec  7 18:48:51 user.info sam [] SAM API_REQUEST {"category":"/","method":"getForegroundApps","caller":"com.webos.starfish.keyfilters","status":"received_request"} 
+Dec  7 18:48:51 user.info sam [] SAM API_REQUEST {"category":"/","method":"listApps","caller":"com.webos.starfish.keyfilters","status":"received_request"} 
+Dec  7 18:48:51 user.info sam [] SAM API_REQUEST {"category":"/","method":"listApps","status":"pending","caller":"com.webos.starfish.keyfilters"} received message, but will handle later
+Dec  7 18:48:51 user.info sam [] SAM API_REQUEST {"category":"/","method":"getAppLifeEvents","caller":"com.webos.surfacemanager.windowext","status":"received_request"} 
+Dec  7 18:48:51 user.info sam [] SAM API_REQUEST {"category":"/","method":"getAppLifeEvents","caller":"com.webos.surfacemanager","status":"received_request"} 
+Dec  7 18:48:51 user.info sam [] SAM API_REQUEST {"category":"/","method":"listApps","caller":"com.webos.surfacemanager","status":"received_request"} 
+Dec  7 18:48:51 user.info sam [] SAM API_REQUEST {"category":"/","method":"listApps","status":"pending","caller":"com.webos.surfacemanager"} received message, but will handle later
+Dec  7 18:48:51 user.info sam [] SAM API_REQUEST {"category":"/","method":"listLaunchPoints","caller":"com.webos.surfacemanager","status":"received_request"} 
+Dec  7 18:48:51 user.info sam [] SAM LAUNCH_POINT_REQUEST {"category":"/","method":"listLaunchPoints","status":"pending","caller":"com.webos.surfacemanager"} received message, but will handle later
+Dec  7 18:48:51 user.info sam [] SAM API_REQUEST {"category":"/","method":"getAppLifeEvents","caller":"com.webos.surfacemanager","status":"received_request"} 
+Dec  7 18:48:51 user.info sam [] SAM API_REQUEST {"category":"/","method":"listApps","caller":"com.webos.surfacemanager","status":"received_request"} 
+Dec  7 18:48:51 user.info sam [] SAM API_REQUEST {"category":"/","method":"listApps","status":"pending","caller":"com.webos.surfacemanager"} received message, but will handle later
+Dec  7 18:48:51 user.info sam [] SAM API_REQUEST {"category":"/","method":"listLaunchPoints","caller":"com.webos.surfacemanager","status":"received_request"} 
+Dec  7 18:48:51 user.info sam [] SAM LAUNCH_POINT_REQUEST {"category":"/","method":"listLaunchPoints","status":"pending","caller":"com.webos.surfacemanager"} received message, but will handle later
+Dec  7 18:48:51 user.info sam [] SAM API_REQUEST {"category":"/","method":"getForegroundApps","caller":"com.webos.surfacemanager","status":"received_request"} 
+Dec  7 18:48:51 user.info sam [] SAM API_REQUEST {"category":"/","method":"getForegroundAppInfo","caller":"com.webos.bootManager","status":"received_request"} 
+Dec  7 18:48:51 user.info sam [] SAM API_REQUEST {"category":"/","method":"getForegroundAppInfo","caller":"com.webos.platformstarfish","status":"received_request"} 
+Dec  7 18:48:51 user.info sam [] SAM API_REQUEST {"category":"/","method":"getAppLifeEvents","caller":"com.webos.platformstarfish","status":"received_request"} 
+Dec  7 18:48:51 user.info systemprofile [] systemprofile FILEMONITOR_DETECT {"file_name":"bootd-respawned"} 
+Dec  7 18:48:51 user.err sam [] SAM GET_FOREGROUND_APP_ERR {"payload":{"subscribed":true,"returnValue":true}} invalid message from LSM
+Dec  7 18:48:51 user.info systemprofile [] systemprofile API_REQUEST {"category":"/","method":"getProfiles","caller":"com.webos.applicationManager","status":"received_request"} 
+Dec  7 18:48:51 user.info systemprofile [] systemprofile API_RETURN {"method":"getProfiles","caller":"com.webos.applicationManager","payload":{"subscribed":true,"returnValue":true,"missingProfiles":["idleApp","defaultApps","seniorMode","keepAliveApps","lifeOnScreen","proCentricAutoInstallCpApps","appLaunchPolicy","kidsMode","allowedApp"]}} 
+Dec  7 18:48:51 user.info configd [] configd CONFIGDSERVICE {} [getConfigs] : Client (com.webos.applicationManager) Request ({   "subscribe": true,   "configNames": [     "system.sysAssetFallbackPrecedence",     "com.webos.applicationManager.supportQmlBooster",     "com.webos.applicationManager.lifeCycle",     "system.resolutionFallbackPrecedence",     "com.webos.service.eim.defaultInputApp",     "tv.model.supportDvrReady",     "system.supportBluetoothFeatures",     "com.webos.applicationManager.restrictedKeepAliveApps",     "com.webos.applicationManager.bindAppProperties",     "tv.hw.displayType"   ] } )
+Dec  7 18:48:51 user.info systemprofile [] systemprofile API_REQUEST {"category":"/","method":"getProfiles","caller":"com.webos.applicationManager","status":"received_request"} 
+Dec  7 18:48:51 user.info systemprofile [] systemprofile API_RETURN {"method":"getProfiles","caller":"com.webos.applicationManager","payload":{"subscribed":true,"returnValue":true,"profiles":{"blockedApps":[]}}} 
+Dec  7 18:48:51 user.info configd [] configd CONFIGDSERVICE {} [getConfigs] : Client (com.webos.applicationManager) Response ({   "missingConfigs": [     "tv.model.supportDvrReady"   ],   "configs": {     "com.webos.service.eim.defaultInputApp": "com.webos.app.livetv",     "tv.hw.displayType": "OLED",     "system.sysAssetFallbackPrecedence": [       "1920x1080",       "hd1080",       "1280x720",       "hd720",       "3840x2160",       "hd2160"     ],     "com.webos.applicationManager.restrictedKeepAliveApps": [       "youtube.leanback.v4",       "netflix"     ],     "com.webos.applicationManager.bindAppProperties": {       "com.webos.app.livetv": [         "title",         "icon",         "miniicon",         "mediumIcon",         "mediumLargeIcon",         "largeIcon",         "extraLargeIcon",         "inputIcon",         "inputMiniIcon",         "inputMediumIcon",         "inputMediumLargeIcon",         "inputLargeIcon",         "inputExtraLargeIcon",         "iconColor",         "splashBackground",     
+Dec  7 18:48:51 user.warning mojodb-luna [] DB8 MOJ_SERVICE_WARNING {"sender":"com.webos.applicationManager","method":"find","error":"kind not registered: 'com.webos.applicationManager.contents:1'","reqErr":-3970} 
+Dec  7 18:48:51 user.warning mojodb-luna [] DB8 MOJ_SERVICE_WARNING {"sender":"com.webos.applicationManager","method":"find","payload":{"query":{"from":"com.webos.applicationManager.contents:1","orderBy":"_rev"}},"error":"kind not registered: 'com.webos.applicationManager.contents:1'","reqErr":-3970} 
+Dec  7 18:48:51 user.warning mojodb-luna [] DB8 MOJ_SERVICE_WARNING {"sender":"com.webos.applicationManager","method":"find","error":"kind not registered: 'com.webos.applicationManager.contentsOrder:1'","reqErr":-3970} 
+Dec  7 18:48:51 user.warning mojodb-luna [] DB8 MOJ_SERVICE_WARNING {"sender":"com.webos.applicationManager","method":"find","payload":{"query":{"from":"com.webos.applicationManager.contentsOrder:1","orderBy":"_rev"}},"error":"kind not registered: 'com.webos.applicationManager.contentsOrder:1'","reqErr":-3970} 
+Dec  7 18:48:51 user.warning sam [] SAM INTERNAL_ERROR {"status":"missing_core_config_info","missed_infos":["tv.model.supportDvrReady"]} 
+Dec  7 18:48:51 user.warning sam [] SAM INTERNAL_ERROR {"status":"missing_tv_config_info","missed_infos":["tv.model.supportDvrReady"]} 
+Dec  7 18:48:51 user.info sam [] SAM TVPOWER_SIGNAL {"TYPE":"getPowerState","state":"Active","TVPowerStatus":""} 
+Dec  7 18:48:55 user.info sam [] SAM API_REQUEST {"category":"/","method":"running","caller":"com.webos.lunasend-9598","status":"received_request"} 
+Dec  7 18:48:56 user.info sam [] SAM API_REQUEST {"category":"/","method":"launch","caller":"com.webos.lunasend-9618","status":"received_request"} 
+Dec  7 18:48:56 user.info sam [] SAM API_REQUEST {"category":"/","method":"launch","status":"pending","caller":"com.webos.lunasend-9618"} received message, but will handle later
