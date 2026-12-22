@@ -203,6 +203,16 @@ Source files (sha256):
   draws nothing visible** (black or transparent) with the guide skipped. Next: find what home waits for (its
   first-frame logic, `getListRecents`/launch-point data, network state `isNetwork: false`, `isBootHome`), or
   dump Flutter's own raster output.
+- **Home renders (2026-12-22):** the blank home was a profile problem, not a graphics one. `systemprofile` selects the
+  device layer from (machine, displayType, ddrSize, panelResolution, tunerless); the C1 reports ddrSize "3G" and
+  no o22 device in `devices.json` has that (2.5G), so `selectors.device` was "" and home's profile (plus
+  seniorMode, customization, cachePolicy, ...) was `missingProfiles`. `w26svc.sh` now rewrites `ddrSize` to
+  2.5G / `displayType` OLED in the chroot's `tv.hw.json` after hw-option-gen. Off-screen run: full home draws
+  (sidebar, hero banner, shortcut cards, app tiles, Recent Input, Device Functions):
+
+![webOS 26 home screen on the C1, captured off-screen](images/webos26-home-c1-offscreen.png)
+
+  Not yet watched on the real screen. Note the C1 tiles with LG branding/photos are drawn, i.e. images work.
 
 ## Plan
 

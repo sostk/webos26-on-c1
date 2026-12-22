@@ -55,6 +55,16 @@ mkdir -p "$MNT/tmp/var/run/tvconfig/lls" && cp -a /var/run/tvconfig/lls/. "$MNT/
   echo "tvconfig/lls: $(ls "$MNT/tmp/var/run/tvconfig/lls" | wc -l) files copied from the C1"
 oneshot nyx-option-gen /usr/bin/nyx-option-gen -A
 oneshot hw-option-gen /usr/bin/hw-option-gen -A
+# systemprofile picks the device layer from (machine o22, displayType, ddrSize, panelResolution, tunerless): the
+# C1 reports ddrSize 3G, which no o22 device has (2.5G), so no device layer loaded ("device":"") and home's profile
+# was missing. Report the o22 values for the profile lookup.
+HWJ="$MNT/tmp/var/run/tvconfig/hwoption/tv.hw.json"
+if [ -f "$HWJ" ]; then
+  sed -i -e 's/"ddrSize":"[^"]*"/"ddrSize":"2.5G"/' -e 's/"displayType":"[^"]*"/"displayType":"OLED"/' "$HWJ"
+  grep -q '"ddrSize"' "$HWJ" || sed -i 's/{"tv.hw":{/{"tv.hw":{"ddrSize":"2.5G",/' "$HWJ"
+  grep -q '"displayType"' "$HWJ" || sed -i 's/{"tv.hw":{/{"tv.hw":{"displayType":"OLED",/' "$HWJ"
+  echo "tv.hw.json: $(grep -oE '"(ddrSize|displayType|panelResolution)":"[^"]*"' "$HWJ" | tr '\n' ' ')"
+fi
 svc configd 2 LD_PRELOAD="$SYSTRIM:$SHIM" WEBOS_TARGET_DISTRO_VARIANT=normal /usr/sbin/configd
 svc systemprofile 2 LD_PRELOAD="$SHIM" /usr/sbin/systemprofile
 svc db8-maindb 3 LD_PRELOAD="/usr/lib/libjemalloc_mt.so.0:/lib/libpthread.so.0:$SHIM" /usr/sbin/mojodb-luna -c /etc/palm/db8/maindb.conf
