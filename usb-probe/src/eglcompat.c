@@ -38,7 +38,7 @@ static void maybe_capture(EGLDisplay d, EGLSurface s) {
   }
   if (!is_compositor || access("/tmp/eglcompat-shot.req", F_OK) != 0) return;
   static struct timespec last; struct timespec now; clock_gettime(CLOCK_MONOTONIC, &now);
-  if (last.tv_sec && now.tv_sec - last.tv_sec < 1) return;
+  if (last.tv_sec && (now.tv_sec - last.tv_sec) * 1000 + (now.tv_nsec - last.tv_nsec) / 1000000 < 100) return; /* was 1 s: dropped the last frame of a burst */
   last = now;
   static EGLBoolean (*qs)(EGLDisplay, EGLSurface, EGLint, EGLint *);
   static void (*rp)(int, int, int, int, unsigned, unsigned, void *);

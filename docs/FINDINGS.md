@@ -194,6 +194,15 @@ Source files (sha256):
   nothing from Flutter clients: either clients rarely commit new frames, or their buffers composite as black.
   Next: log wl_surface commits/buffer types per client in Weston (`weston-debug timeline`/proto), compare with the
   Qt client that works, and check the Flutter EGL window path (wl_mali / eglCreateImageKHR retries).
+- Capture fixed, rendering stack cleared (2026-12-22): the capture throttle (1 frame/s) dropped the last frame of a
+  burst, which is why earlier captures were black or inconsistent; it is now 100 ms. With it, kidshome settles on
+  a stable frame (title, "Usage Care" button, close icon: 19k non-black pixels), which is probably its real
+  content with no kids profile, so it was never evidence of a broken renderer. Weston protocol trace from before
+  boot (`proto.txt`): home commits 6 frames and the system UI 5, all through wl_mali EGL buffers, and the
+  composited frames are 100% black. GL uploads/shaders are clean. So the stack draws Flutter apps; **home itself
+  draws nothing visible** (black or transparent) with the guide skipped. Next: find what home waits for (its
+  first-frame logic, `getListRecents`/launch-point data, network state `isNetwork: false`, `isBootHome`), or
+  dump Flutter's own raster output.
 
 ## Plan
 

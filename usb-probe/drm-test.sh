@@ -80,6 +80,8 @@ if [ $alive = yes ]; then
   CLIENT=${CLIENT:-$( [ "$MODE" = exclusive ] && echo qmlwin || echo none )}
   CPRE="/usr/lib/libw26c1shim.so /usr/lib/libeglcompat.so /mnt/c1lib/libwayland-egl.so.0"
   if [ "$CLIENT" = sam ]; then
+    $WD timeout ${PROTO_SECS:-150} /usr/bin/weston-debug proto > "$OUT/proto.txt" 2>&1 &   # protocol trace from before boot (home is launched by bootd)
+    sleep 1
     echo "--- starting core services"
     sh "$HERE/w26svc.sh" "$OUT"
     for c in SAM bootManager sam bootd; do $WD /usr/bin/PmLogCtl set $c debug >> "$OUT/pmlogctl.out" 2>&1; done
