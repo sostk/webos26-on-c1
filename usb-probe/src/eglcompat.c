@@ -49,6 +49,13 @@ static void maybe_capture(EGLDisplay d, EGLSurface s) {
   if (!rp || w <= 0 || h <= 0 || w > 8192 || h > 8192) { fprintf(stderr, "eglcompat: capture unavailable\n"); return; }
   unsigned char *px = malloc((size_t)w * h * 4); if (!px) return;
   rp(0, 0, w, h, 0x1908 /* GL_RGBA */, 0x1401 /* GL_UNSIGNED_BYTE */, px);
+  { /* stats: non-black pixel count per capture; keep the richest frame as shot-best */
+    static long best = -1; long nz = 0; const uint32_t *q = (const uint32_t *)px;
+    for (size_t i = 0, n = (size_t)w * h; i < n; i++) if (q[i] & 0x00FFFFFF) nz++;
+    FILE *lf = fopen("/tmp/eglcompat-shot.log", "a");
+    if (lf) { fprintf(lf, "t=%ld.%03ld nonblack=%ld/%d\n", (long)now.tv_sec, now.tv_nsec / 1000000, nz, w * h); fclose(lf); }
+    if (nz > best) { best = nz; FILE *bf = fopen("/tmp/eglcompat-shot-best.rgba", "w"); if (bf) { fwrite(px, 1, (size_t)w * h * 4, bf); fclose(bf); } }
+  }
   int fd = open("/tmp/eglcompat-shot.rgba.new", O_WRONLY | O_CREAT | O_TRUNC, 0644);
   if (fd >= 0) { size_t off = 0, len = (size_t)w * h * 4; while (off < len) { ssize_t k = write(fd, px + off, len - off); if (k <= 0) break; off += k; } close(fd); rename("/tmp/eglcompat-shot.rgba.new", "/tmp/eglcompat-shot.rgba"); }
   FILE *f = fopen("/tmp/eglcompat-shot.txt", "w"); if (f) { fprintf(f, "%d %d\n", w, h); fclose(f); }

@@ -186,6 +186,14 @@ Source files (sha256):
   clean, but the off-screen frame was still black (and lost the earlier text, so that capture may have caught
   a different moment). Not a fix; cause of the missing images is still open. Ideas: check that the capture
   really holds the latest frame; log glDrawElements/glBindTexture usage; try Flutter software rendering.
+- Capture reliability (2026-12-22): the compositor capture only runs on a compositor swap, and Flutter apps
+  with static content cause very few swaps. `drm-test.sh` now requests capture from the compositor's start
+  (shot.req before launch), logs each capture's non-black pixel count to `shot.log` and keeps the richest frame
+  as `screenshot-best.rgba`. kidshome run with this: only 3 compositor swaps in 150 s, all 100% black. So the
+  earlier "text visible" frame was a lucky swap, and the real question is why the compositor composes (almost)
+  nothing from Flutter clients: either clients rarely commit new frames, or their buffers composite as black.
+  Next: log wl_surface commits/buffer types per client in Weston (`weston-debug timeline`/proto), compare with the
+  Qt client that works, and check the Flutter EGL window path (wl_mali / eglCreateImageKHR retries).
 
 ## Plan
 

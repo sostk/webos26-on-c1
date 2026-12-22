@@ -60,6 +60,8 @@ if [ "$MODE" = exclusive ]; then
   echo "C1 readers of /dev/input left: $(for p in /proc/[0-9]*; do ls -l $p/fd 2>/dev/null | grep -q /dev/input/event && cat $p/comm; done | tr '\n' ' ')"
 fi
 
+# capture from the compositor's first frame on (not only after boot): the log shows what was drawn when
+sh "$HERE/w26env.sh" run /bin/sh -c 'rm -f /tmp/eglcompat-shot*; touch /tmp/eglcompat-shot.req'
 sh "$HERE/w26env.sh" run XDG_RUNTIME_DIR=/tmp/xdg LD_LIBRARY_PATH=/usr/lib/weston WESTON_DISABLE_ATOMIC=1 \
    WEBOS_COMPOSITOR_GEOMETRY=1920x1080+0+0r0s1 WEBOS_COMPOSITOR_PLUGIN=starfish WEBOS_COMPOSITOR_PLATFORM=eglfs \
    WEBOS_COMPOSITOR_DISPLAYS=1 WEBOS_COMPOSITOR_PRIMARY_SCREEN= WEBOS_COMPOSITOR_EXTRA_WINDOWS= WEBOS_CURSOR_TIMEOUT=0 \
@@ -88,7 +90,6 @@ if [ $alive = yes ]; then
     echo "bootd getBootStatus(): $(head -c 400 "$OUT/bootd-status.out" | tr '\n' ' ')"
     # sam's view of its prerequisites (pending requests are queued until they are met)
     $WD /bin/sh -c 'grep -E " sam .*(PREREQ|Prereq|prereq|BOOT|CONFIG|READY|ready|SCAN)" /tmp/var/log/dbg-log | tail -20' > "$OUT/sam-prereq.txt" 2>&1
-    $WD /bin/sh -c 'rm -f /tmp/eglcompat-shot.*; touch /tmp/eglcompat-shot.req'   # keep the latest frame from now on
     # apps to launch through sam, in order. Home is NOT launched here: bootd launches it with {"boot":true};
     # a launch with empty params makes home an "idle" launch that draws nothing.
     : > "$OUT/launch.out"
@@ -121,6 +122,8 @@ if [ $alive = yes ]; then
     $WD timeout 15 /usr/bin/luna-send -n 1 -w 12000 luna://com.webos.service.db/find '{"query":{"from":"com.webos.settings.default:1","limit":2}}' 2>&1 | head -c 600 >> "$OUT/settings-probe.txt"
     $WD /bin/sh -c 'ls -la /var/luna/preferences/; for f in general option; do echo "== $f"; head -c 600 /var/luna/preferences/$f; echo; done' > "$OUT/prefs-end.txt" 2>&1
     $WD /bin/sh -c 'cat /tmp/eglcompat-gl.log' > "$OUT/gl.log" 2>&1
+    $WD /bin/sh -c 'cat /tmp/eglcompat-shot.log' > "$OUT/shot.log" 2>&1
+    $WD /bin/sh -c 'cat /tmp/eglcompat-shot-best.rgba' > "$OUT/screenshot-best.rgba" 2>/dev/null
     mkdir -p "$OUT/w26-logs"; $WD /bin/sh -c 'cd /tmp/var/log && tar cf - --exclude=messages* . 2>/dev/null' | tar xf - -C "$OUT/w26-logs" 2>/dev/null
     echo "chroot logs: $(ls "$OUT/w26-logs" | tr '\n' ' ')"
   fi
