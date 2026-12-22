@@ -170,6 +170,14 @@ Source files (sha256):
   card / Content suggestions); with it no guide, home logs `homeAppLaunched: on`, card mapped and focused. The
   captured frame with the guide skipped is entirely black though (0 repaints in the 3 s window), so whether home
   draws its shelf/app list is still unconfirmed; needs an on-screen (exclusive) run.
+- Blank home on screen (2026-12-22, exclusive run with the guide skipped): user saw only a blank screen. Ruled
+  out: power state (fakesvc reports Active, home `isPowerOn: true`), system UI covering home (both surfaces
+  "not opaque"), Dart exceptions (none logged). Off-screen A/B with `com.webos.app.kidshome` launched through
+  sam: text, buttons and icon glyphs render ("webOS Kids", "Usage Care", close X) but its picture content does
+  not, and the quick guide's background pictures were also missing. So text/solid shapes work; images and
+  likely gradients or shaders do not. Suspects: Flutter image decode/texture upload on the Mali through
+  libeglcompat/fakedrm, or the apps' content depending on services we fake. Next: GL error logging in
+  libeglcompat, and a Flutter app with a known local PNG.
 
 ## Plan
 
