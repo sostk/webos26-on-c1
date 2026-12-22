@@ -118,7 +118,7 @@ const char *LSMessageGetUniqueToken(LSMessage *);
 bool LSSubscriptionSetCancelFunction(LSHandle *, LSMethodFunction, void *, LSError *);
 unsigned g_unix_fd_add(int, int, int (*)(int, int, void *), void *);
 void g_main_loop_quit(GMainLoop *);
-#define NET_MAX 131072
+#define NET_MAX 500000
 static int net_fd = -1, net_next = 1;
 static struct netreq { int id; LSHandle *sh; LSMessage *m; } net_req[128];
 
@@ -142,10 +142,12 @@ static bool net_call(LSHandle *sh, LSMessage *m, void *svc) {
     if (!LSSubscriptionAdd(sh, key, m, &e)) { LSErrorPrint(&e, stderr); LSErrorFree(&e); } }
   return true;
 }
+static void loc_cancel(const char *);
 static bool net_cancel(LSHandle *sh, LSMessage *m, void *c) {
   (void)sh; (void)c; const char *t = LSMessageGetUniqueToken(m);
   for (int i = 0; i < 128; i++) if (net_req[i].id && t && !strcmp(t, LSMessageGetUniqueToken(net_req[i].m))) {
     char b[24]; int n = snprintf(b, sizeof b, "X %d", net_req[i].id); send(net_fd, b, n, MSG_NOSIGNAL); net_end(&net_req[i]); }
+  loc_cancel(t);
   return true;
 }
 static int net_in(int fd, int cond, void *loop) {
@@ -170,6 +172,34 @@ static bool net_cat(LSHandle *sh, const char *cat, LSMethod *t, const char *svc)
   if (LSRegisterCategory(sh, cat, t, NULL, NULL, &e) && LSCategorySetData(sh, cat, (void *)svc, &e)) return true;
   LSErrorPrint(&e, stderr); LSErrorFree(&e); return false;
 }
+/* sdx: server lookups go to the C1's signed-in sdx; the agreement download is handled inside webOS 26 by eulaservice */
+bool LSCall(LSHandle *, const char *, const char *, LSMethodFunction, void *, unsigned long *, LSError *);
+bool LSCallCancel(LSHandle *, unsigned long, LSError *);
+static struct loc { LSMessage *m; LSHandle *sh; unsigned long tok; bool sub; } loc_req[64];
+static void loc_end(struct loc *l) { LSError e; LSErrorInit(&e); LSCallCancel(l->sh, l->tok, &e); LSErrorFree(&e); LSMessageUnref(l->m); memset(l, 0, sizeof *l); }
+static void loc_cancel(const char *t) { for (int i = 0; i < 64; i++) if (loc_req[i].m && t && !strcmp(t, LSMessageGetUniqueToken(loc_req[i].m))) loc_end(&loc_req[i]); }
+static bool loc_reply(LSHandle *sh, LSMessage *r, void *c) {
+  struct loc *l = c; if (!l->m) return true;
+  net_reply(sh, l->m, LSMessageGetPayload(r)); if (!l->sub) loc_end(l);
+  return true;
+}
+static bool eula_call(LSHandle *sh, LSMessage *m, void *c) {
+  (void)c; logm(m); const char *met = LSMessageGetMethod(m), *in = LSMessageGetPayload(m), *cc = getenv("W26_COUNTRY");
+  struct loc *l = NULL; for (int i = 0; i < 64; i++) if (!loc_req[i].m) { l = &loc_req[i]; break; }
+  char uri[120], p[1024]; snprintf(uri, sizeof uri, "luna://com.webos.service.eulaservice/%s", met);
+  const char *b = strchr(in, '{');
+  if (!strcmp(met, "requestEulaDownload") && b && strchr(b, ':')) snprintf(p, sizeof p, "{\"currentCountryCode3\":\"%s\",%s", cc ? cc : "AUS", b + 1);
+  else snprintf(p, sizeof p, "%s", in);
+  LSError e; LSErrorInit(&e);
+  if (!l) { net_reply(sh, m, "{\"returnValue\":false,\"errorText\":\"busy\"}"); return true; }
+  LSMessageRef(m); *l = (struct loc){ m, sh, 0, LSMessageIsSubscription(m) };
+  if (l->sub) LSSubscriptionAdd(sh, "eula", m, &e);
+  if (!LSCall(sh, uri, p, loc_reply, l, &l->tok, &e)) { LSErrorPrint(&e, stderr); LSErrorFree(&e); net_reply(sh, m, "{\"returnValue\":false,\"errorText\":\"eulaservice unavailable\"}"); LSMessageUnref(m); memset(l, 0, sizeof *l); }
+  return true;
+}
+static LSMethod sdx_methods[] = { N("send"), N("getServerUrl"), N("getServer"), N("getServerList"),
+  N("getCountryCodePath"), N("getDeviceAuthenticationStatus"), { "getEulaDownloadStatus", eula_call, 0 }, { "requestEulaDownload", eula_call, 0 },
+  { "cancelEulaDownload", eula_call, 0 }, { "start", ack, 0 }, { NULL, NULL, 0 } };
 static LSMethod fm_methods[] = { N("getFactoryOpt"), { NULL, NULL, 0 } };
 /* bridge one service with one method table (factorymanager: read-only model data) */
 static int one_main(const char *svc, LSMethod *t) {
@@ -218,6 +248,7 @@ int main(int argc, char **argv) {
   (void)argc;
   const char *me = basename(argv[0]);
   if (strstr(me, "connman")) return net_main();
+  if (!strcmp(me, "sdx")) return one_main("com.webos.service.sdx", sdx_methods);
   if (strstr(me, "factorymanager")) return one_main("com.webos.service.factorymanager", fm_methods);
   const char *svc = "com.webos.service.tvpower", *state = "reporting state Active";
   const char *tv_cats[] = { "/", "/power", "/power2", NULL }, *mem_cats[] = { "/", NULL };

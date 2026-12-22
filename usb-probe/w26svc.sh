@@ -85,7 +85,7 @@ oneshot configurator-dbperms timeout 60 /usr/bin/luna-send -n 1 -w 50000 -f palm
 # fake service manager (sam asks it to start an app's prerequisite services before launching)
 # fake devicereset (factory-reset service: queries answered, resets ignored; replaces the real binary in the overlay)
 # fake utp.boot (bootd's boot-input request; no tuner access)
-for n in tvpowerd memchute servicemanager devicereset utp-dvb webos-connman-adapter factorymanager; do cp "$MNT/usr/bin/fakesvc" "$MNT/usr/sbin/$n" && chmod 755 "$MNT/usr/sbin/$n"; done
+for n in tvpowerd memchute servicemanager devicereset utp-dvb webos-connman-adapter factorymanager sdx; do cp "$MNT/usr/bin/fakesvc" "$MNT/usr/sbin/$n" && chmod 755 "$MNT/usr/sbin/$n"; done
 svc tvpower 1 /usr/sbin/tvpowerd
 svc memorymanager 1 /usr/sbin/memchute
 svc servicemanager 1 /usr/sbin/servicemanager
@@ -96,9 +96,11 @@ svc utp-boot 1 /usr/sbin/utp-dvb
 W26_NET_RW=${W26_NET_RW:-0} "$HERE/bin/netbridge" $MNT /usr/sbin/webos-connman-adapter PATH=/usr/bin:/bin:/usr/sbin:/sbin \
   LD_PRELOAD=$SHIM > "$OUT/svc-network.out" 2>&1 &
 NETPID=$!
-# sdx (LG's server client: user agreements, store data) needs the model name from factorymanager
-"$HERE/bin/netbridge" $MNT /usr/sbin/factorymanager PATH=/usr/bin:/bin:/usr/sbin:/sbin LD_PRELOAD=$SHIM > "$OUT/svc-factory.out" 2>&1 &
-sleep 2; grep -h registered "$OUT/svc-factory.out"; kill -0 $NETPID 2>/dev/null && echo "svc network: running" || { echo "svc network: EXITED"; tail -5 "$OUT/svc-network.out"; }
+# factorymanager: model name. sdx: LG's server client (user agreements, store), answered by the C1's signed-in one.
+for n in factorymanager sdx; do
+  "$HERE/bin/netbridge" $MNT /usr/sbin/$n PATH=/usr/bin:/bin:/usr/sbin:/sbin LD_PRELOAD=$SHIM W26_COUNTRY=${W26_COUNTRY:-AUS} > "$OUT/svc-$n.out" 2>&1 &
+done
+sleep 2; grep -h registered "$OUT/svc-factorymanager.out" "$OUT/svc-sdx.out"; kill -0 $NETPID 2>/dev/null && echo "svc network: running" || { echo "svc network: EXITED"; tail -5 "$OUT/svc-network.out"; }
 svc settings 3 LD_PRELOAD="$SYSTRIM:$SHIM" /usr/sbin/SettingsService
 # country (W26_COUNTRY, default the C1's: Australia) - selects LG's per-country app lists and services
 C3=${W26_COUNTRY:-AUS}; C2=${W26_COUNTRY2:-AU}; CG=${W26_COUNTRY_GROUP:-AJ}

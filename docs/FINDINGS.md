@@ -288,6 +288,11 @@ busy loop or plain repainting is not established (off-screen with the same overl
   LG's `TVModelInfo.json`) and on `factorymanager/getFactoryOpt` (now answered read-only by the C1 through netbridge). sdx then
   initialises and the page draws, but the text never arrives: "sdx not ready". Device sign-in needs `com.webos.service.sm`
   (keys in secure hardware), which the chroot does not have.
+- Solved by a stand-in `sdx` in the chroot, backed by the C1's signed-in one through netbridge. The bridge sends one fixed
+  read-only query (`sdp_init/services`, the agreements list) whatever the caller asked for; other `/send` requests, sign-in
+  headers and device ids are refused. eulaservice then downloads and installs the 11 agreements and the page is filled in.
+  Off-screen only so far; nothing was accepted. The store will probably need more server requests than this allows (31 other
+  requests were refused in one short run); each widening lets webOS 26 apps talk to LG as this TV, so it needs the user's OK.
 - `com.webos.app.tinybrowser` (built in, no agreement needed) opens a real HTTPS page full screen:
   launch params `{"contentTarget":"https://..."}`. It has no address bar.
 - Seen, not investigated: the browser's tile icon on home is garbled.

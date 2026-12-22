@@ -25,7 +25,7 @@
 #include <unistd.h>
 
 #define MAXREQ 128
-#define MAXMSG 131072
+#define MAXMSG 500000
 struct req { int used, id, fd, sub, replied; pid_t pid; size_t len; char *buf; } R[MAXREQ];
 static int sock;
 
@@ -38,7 +38,12 @@ static const char *const RO[] = {
   "com.webos.service.wifi /scan", "com.webos.service.wifi /getprofile", "com.webos.service.wifi /getprofilelist",
   "com.webos.service.wifi /p2p/getstate", "com.webos.service.wifi /p2p/getdevicename",
   "com.webos.service.wifi /tethering/getState",
-  "com.webos.service.factorymanager /getFactoryOpt", /* model name etc.; queries only */ NULL };
+  "com.webos.service.factorymanager /getFactoryOpt", /* model name etc.; queries only */
+  /* sdx: LG's server client, signed in as this TV. /send could make any signed request, so start() lets through only one fixed
+   * read-only query (the agreements list). Sign-in headers, device ids and everything that sets state stay unavailable. */
+  "com.webos.service.sdx /send", "com.webos.service.sdx /getServerUrl", "com.webos.service.sdx /getServer",
+  "com.webos.service.sdx /getServerList", "com.webos.service.sdx /getCountryCodePath",
+  "com.webos.service.sdx /getDeviceAuthenticationStatus", NULL };
 static const char *const RW[] = {
   "com.webos.service.connectionmanager /setipv4", "com.webos.service.connectionmanager /setipv6",
   "com.webos.service.connectionmanager /setdns", "com.webos.service.connectionmanager /setProxy",
@@ -66,6 +71,10 @@ static void start(int id, int sub, const char *svc, const char *path, const char
   int rw = in(RW, key); const char *e = getenv("W26_NET_RW");
   if (!rw && !in(RO, key)) { fprintf(stderr, "netbridge: not allowed: %s\n", key); fail(id, "not available through the bridge"); return; }
   if (rw && !(e && *e == '1')) { fprintf(stderr, "netbridge: read-only, refused: %s\n", key); fail(id, "network is read-only in this session"); return; }
+  if (!strcmp(key, "com.webos.service.sdx /send")) {
+    if (sub || !strstr(payload, "\"sdp_init\"") || !strstr(payload, "\"REQ_SSL_GET_METHOD\"")) { fprintf(stderr, "netbridge: refused an sdx request\n"); fail(id, "not available through the bridge"); return; }
+    payload = "{\"serviceName\":\"sdp_init\",\"url\":\"services\",\"methodType\":\"REQ_SSL_GET_METHOD\"}"; /* never the caller's text */
+  }
   struct req *r = NULL; for (int i = 0; i < MAXREQ; i++) if (!R[i].used) { r = &R[i]; break; }
   int p[2];
   if (!r || pipe2(p, O_CLOEXEC) < 0) { fail(id, "bridge busy"); return; }
@@ -84,21 +93,35 @@ static void start(int id, int sub, const char *svc, const char *path, const char
   *r = (struct req){ .used = 1, .id = id, .fd = p[0], .sub = sub, .pid = pid, .buf = malloc(MAXMSG) };
   fprintf(stderr, "netbridge: %s%s%s\n", key, sub ? " (subscribe)" : "", rw ? " [change]" : "");
 }
+/* length of the first complete JSON object in b (0: incomplete); replies may span lines */
+static size_t json_end(const char *b, size_t n) {
+  int depth = 0, str = 0;
+  for (size_t i = 0; i < n; i++) {
+    char c = b[i];
+    if (str) { if (c == '\\') i++; else if (c == '"') str = 0; }
+    else if (c == '"') str = 1;
+    else if (c == '{') depth++;
+    else if (c == '}' && --depth == 0) return i + 1;
+  }
+  return 0;
+}
 static void pump(struct req *r) {
   for (;;) {
     ssize_t n = read(r->fd, r->buf + r->len, MAXMSG - r->len);
     if (n < 0 && (errno == EAGAIN || errno == EINTR)) return;
     if (n <= 0) { /* luna-send ended */
-      if (!r->replied || r->sub) fail(r->id, "no reply from the TV's network service");
+      if (!r->replied || r->sub) fail(r->id, "no reply from the TV's own service");
       drop(r); return;
     }
-    r->len += n; char *nl;
-    while ((nl = memchr(r->buf, '\n', r->len))) {
-      size_t l = nl - r->buf;
-      if (l && r->buf[0] == '{') { out(r->sub ? 'R' : 'E', r->id, r->buf, l); r->replied = 1; }
-      r->len -= l + 1; memmove(r->buf, nl + 1, r->len);
+    r->len += n;
+    for (;;) {
+      size_t skip = 0; while (skip < r->len && r->buf[skip] != '{') skip++;
+      r->len -= skip; memmove(r->buf, r->buf + skip, r->len);
+      size_t l = json_end(r->buf, r->len); if (!l) break;
+      if (r->sub || !r->replied) out(r->sub ? 'R' : 'E', r->id, r->buf, l);
+      r->replied = 1; r->len -= l; memmove(r->buf, r->buf + l, r->len);
     }
-    if (r->len == MAXMSG) { fail(r->id, "reply too large"); drop(r); return; }
+    if (r->len == MAXMSG) { fail(r->id, "reply too large"); r->replied = 1; r->sub = 0; drop(r); return; }
   }
 }
 
