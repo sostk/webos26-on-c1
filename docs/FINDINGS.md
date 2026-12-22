@@ -293,6 +293,16 @@ busy loop or plain repainting is not established (off-screen with the same overl
   headers and device ids are refused. eulaservice then downloads and installs the 11 agreements and the page is filled in.
   Off-screen only so far; nothing was accepted. The store will probably need more server requests than this allows (31 other
   requests were refused in one short run); each widening lets webOS 26 apps talk to LG as this TV, so it needs the user's OK.
+- With the user's consent, Terms of Use and Privacy Policy (only those two) were accepted off-screen by writing what the page's
+  own Agree button writes: `accepted:true` on S_SVC/S_PRG in `eulaInfoNetwork` and `eulaStatus.generalTermsAllowed`. No persist
+  layer, so it was gone after the run. The redirect to the agreements page then stops.
+- **Web Browser 11.0.0 works off-screen** (UI, and an HTTPS page via launch params `{"target":"https://..."}`), without an LG
+  account. It runs in LG's `jailer`, which needed `/var/palm/data`, `/var/palm/jail`, nine shared dirs, and `/mnt/c1lib`
+  (GL) added to `jail_native_builtin.conf`; see `w26svc.sh`. Its config asks for a flash partition node (`mmcblk0p24`); the
+  chroot has none, so it is not created. `w26env.sh down` now also kills jailed programs (root below `/tmp/w26`); checked:
+  0 programs and 0 mounts left after a run with the browser open.
+- Content Store opens its own error page ("Service is temporarily unavailable"). The only sdx method in its code is
+  `getHttpHeaderForServiceRequest` (the TV's sign-in headers), which the bridge withholds. Probable cause, not proven.
 - `com.webos.app.tinybrowser` (built in, no agreement needed) opens a real HTTPS page full screen:
   launch params `{"contentTarget":"https://..."}`. It has no address bar.
 - Seen, not investigated: the browser's tile icon on home is garbled.

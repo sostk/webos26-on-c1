@@ -85,11 +85,11 @@ run() {
 
 down() {
   for p in $(ls /proc | grep -E '^[0-9]+$'); do
-    [ "$(readlink /proc/$p/root 2>/dev/null)" = "$MNT" ] && kill "$p" 2>/dev/null
+    case "$(readlink /proc/$p/root 2>/dev/null)" in "$MNT"|"$MNT"/*) kill "$p" 2>/dev/null;; esac # /*: apps in LG's jail
   done
   sleep 1
   for p in $(ls /proc | grep -E '^[0-9]+$'); do
-    [ "$(readlink /proc/$p/root 2>/dev/null)" = "$MNT" ] && kill -9 "$p" 2>/dev/null
+    case "$(readlink /proc/$p/root 2>/dev/null)" in "$MNT"|"$MNT"/*) kill -9 "$p" 2>/dev/null;; esac
   done
   # unmount everything below the chroot, deepest first (services may add their own mounts)
   for m in $(awk -v r="$MNT/" '$2 ~ "^"r {print length($2), $2}' /proc/mounts | sort -rn | cut -d' ' -f2); do

@@ -119,6 +119,16 @@ if [ "${W26_QS_SETTINGS:-0}" = 1 ]; then
   sed 's/"id": *"com.palm.app.settings"/"id": "com.webos.app.quicksettings"/' "$ST/appinfo.json" > "$CL/appinfo.json"
   mount --bind "$CL" "$QS" && echo "quicksettings -> settings clone: $(ls "$QS" | wc -l) entries, $(grep -c '"com.webos.app.quicksettings"' "$QS/appinfo.json") id line"
 fi
+# LG's jailer (sandbox for native apps such as the browser): its lock/jail dirs, and the shared dirs its config insists on.
+mkdir -p -m 755 $MNT/var/palm/data $MNT/var/palm/jail
+for p in /dev/input /mnt/lg/cmn_data/admanager/cache /mnt/lg/cmn_data/ssobj /mnt/lg/res/lglib \
+         /mnt/lg/wee/ui_l10n_B/usr/share/localization /run/udev /usr/plugins /var/log/crashd /var/run/pulse; do
+  chroot $MNT /bin/sh -c "[ -e $p ] || mkdir -p $p"
+done
+# the C1's GL library must be visible inside the jail too
+J=$MNT/etc/jail_native_builtin.conf
+grep -q c1lib $J || { awk '{print} /^mkdir \/mnt$/ && !d {print "mount ro /mnt/c1lib"; d=1}' $J > $MNT/tmp/jail.conf && cat $MNT/tmp/jail.conf > $J; }
+echo "jail: $(grep -c c1lib $J) c1lib line"
 svc bootd 2 LD_PRELOAD="$SHIM" /usr/sbin/bootd
 svc sam 4 LD_PRELOAD="$SYSTRIM $GFX" /usr/sbin/sam
 # home screen data (app row, cards); static service, so the hub never starts it on demand
