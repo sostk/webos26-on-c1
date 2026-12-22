@@ -37,7 +37,8 @@ static const char *const RO[] = {
   "com.webos.service.wifi /getstatus", "com.webos.service.wifi /findnetworks", "com.webos.service.wifi /getNetworks",
   "com.webos.service.wifi /scan", "com.webos.service.wifi /getprofile", "com.webos.service.wifi /getprofilelist",
   "com.webos.service.wifi /p2p/getstate", "com.webos.service.wifi /p2p/getdevicename",
-  "com.webos.service.wifi /tethering/getState", NULL };
+  "com.webos.service.wifi /tethering/getState",
+  "com.webos.service.factorymanager /getFactoryOpt", /* model name etc.; queries only */ NULL };
 static const char *const RW[] = {
   "com.webos.service.connectionmanager /setipv4", "com.webos.service.connectionmanager /setipv6",
   "com.webos.service.connectionmanager /setdns", "com.webos.service.connectionmanager /setProxy",

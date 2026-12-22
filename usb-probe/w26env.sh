@@ -30,6 +30,12 @@ up() {
     mount -t tmpfs -o size=512m tmpfs "$OV" && mkdir -p "$OV/up" "$OV/wk"
   fi
   mount -t overlay overlay -o lowerdir="$LO",upperdir="$OV/up",workdir="$OV/wk" "$MNT" || return 1
+  # LG's app partitions (browser, store, user guide...), mounted where webOS 26 expects them; before the bus starts,
+  # because ls-hubd reads their manifests. Built by unpacking the EPK with `epk2extract -n` and repacking as lzo.
+  for p in otncabi:/mnt/otncabi appackage:/ap/mount; do
+    I="$HERE/webos26-${p%%:*}-lzo.sqfs"; [ -f "$I" ] || { echo "app image missing: ${I##*/}"; continue; }
+    mkdir -p "$MNT${p##*:}"; mount -t squashfs -o loop,ro "$I" "$MNT${p##*:}" && echo "apps ${p##*:}: $(ls "$MNT${p##*:}/usr/palm/applications" | wc -l)"
+  done
   for d in proc sys; do mount --bind /$d "$MNT/$d"; done
   if [ "${W26_DEV:-safe}" = full ]; then
     mount --bind /dev "$MNT/dev"

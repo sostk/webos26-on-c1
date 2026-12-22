@@ -276,6 +276,22 @@ busy loop or plain repainting is not established (off-screen with the same overl
   banner; HTTPS from the chroot works; connect is refused in read-only mode. Not yet tested: an actual network change.
 - Captures only update when the compositor redraws: create the `.req` file before launching the app.
 
+### Browser, Content Store and user agreements
+
+- The first EPK unpack was incomplete: `epk2extract` exits when unsquashing rootfs, before the later PAKs. `epk2extract -n -c`
+  gives all of them, including `otncabi-global` (Web Browser 11.0.0, Content Store `com.webos.app.discovery` 11.1.26,
+  membership, adapp) and `appackage` (user guide, game home, ...). Kernel 4.4 cannot read zstd squashfs, so both are repacked
+  as lzo (`usb-probe/webos26-{otncabi,appackage}-lzo.sqfs`) and mounted by `w26env.sh` at `/mnt/otncabi` and `/ap/mount`.
+  sam lists the browser and store. The hub reads manifests from `/ap/mount`, but sam does not scan it: those apps are not listed.
+- Browser and store declare `requiredEULA: generalTerms`; sam redirects both to the User Agreements page until accepted.
+- That page needs `sdx` (LG's server client). It hung on a missing `tv.model.TVManufacturer` (now "LG Electronics", from
+  LG's `TVModelInfo.json`) and on `factorymanager/getFactoryOpt` (now answered read-only by the C1 through netbridge). sdx then
+  initialises and the page draws, but the text never arrives: "sdx not ready". Device sign-in needs `com.webos.service.sm`
+  (keys in secure hardware), which the chroot does not have.
+- `com.webos.app.tinybrowser` (built in, no agreement needed) opens a real HTTPS page full screen:
+  launch params `{"contentTarget":"https://..."}`. It has no address bar.
+- Seen, not investigated: the browser's tile icon on home is garbled.
+
 ## Plan
 
 1. ~~Finish the boot: `sam` launches home + Flutter system UI~~ (done in diag mode); watch it on screen.

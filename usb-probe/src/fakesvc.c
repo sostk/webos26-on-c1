@@ -13,6 +13,7 @@
  *        binary inside the overlay, so a factory reset can never be triggered from the chroot.
  *   /usr/sbin/webos-connman-adapter -> com.webos.service.{connectionmanager,wifi}: passes calls to the C1's own
  *        network service through netbridge. Replaces the real adapter in the overlay, which would fight over the radio.
+ *   /usr/sbin/factorymanager -> com.webos.service.factorymanager: getFactoryOpt only, answered by the C1 (netbridge).
  * Built against webOS 26's libluna-service2 + glib without headers (prototypes below).
  */
 #include <stdbool.h>
@@ -169,6 +170,19 @@ static bool net_cat(LSHandle *sh, const char *cat, LSMethod *t, const char *svc)
   if (LSRegisterCategory(sh, cat, t, NULL, NULL, &e) && LSCategorySetData(sh, cat, (void *)svc, &e)) return true;
   LSErrorPrint(&e, stderr); LSErrorFree(&e); return false;
 }
+static LSMethod fm_methods[] = { N("getFactoryOpt"), { NULL, NULL, 0 } };
+/* bridge one service with one method table (factorymanager: read-only model data) */
+static int one_main(const char *svc, LSMethod *t) {
+  const char *f = getenv("W26_NET_FD"); if (!f) { fprintf(stderr, "net: must be started by netbridge\n"); return 1; }
+  net_fd = atoi(f);
+  GMainLoop *loop = g_main_loop_new(NULL, 0); LSHandle *sh = NULL; LSError e; LSErrorInit(&e);
+  if (!LSRegister(svc, &sh, &e)) { LSErrorPrint(&e, stderr); return 1; }
+  if (!net_cat(sh, "/", t, svc)) return 1;
+  if (!LSSubscriptionSetCancelFunction(sh, net_cancel, NULL, &e) || !LSGmainAttach(sh, loop, &e)) { LSErrorPrint(&e, stderr); return 1; }
+  g_unix_fd_add(net_fd, 1 | 16, net_in, loop);
+  fprintf(stderr, "net: registered %s\n", svc); fflush(stderr);
+  g_main_loop_run(loop); return 0;
+}
 static int net_main(void) {
   static const char *CM = "com.webos.service.connectionmanager", *WF = "com.webos.service.wifi";
   const char *f = getenv("W26_NET_FD"); if (!f) { fprintf(stderr, "net: must be started by netbridge\n"); return 1; }
@@ -204,6 +218,7 @@ int main(int argc, char **argv) {
   (void)argc;
   const char *me = basename(argv[0]);
   if (strstr(me, "connman")) return net_main();
+  if (strstr(me, "factorymanager")) return one_main("com.webos.service.factorymanager", fm_methods);
   const char *svc = "com.webos.service.tvpower", *state = "reporting state Active";
   const char *tv_cats[] = { "/", "/power", "/power2", NULL }, *mem_cats[] = { "/", NULL };
   const char **cats = tv_cats; LSMethod *tbl = methods;

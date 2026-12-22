@@ -56,6 +56,8 @@ mkdir -p "$MNT/tmp/var/run/tvconfig/lls" && cp -a /var/run/tvconfig/lls/. "$MNT/
 # The C1's factory data predates tv.model.supportLAN; the network page draws nothing (black) until it has a value.
 FDB="$MNT/tmp/var/run/tvconfig/lls/factorydb.json"
 grep -q '"supportLAN"' "$FDB" || sed -i 's/"tv\.model":{/"tv.model":{"supportLAN":true,/' "$FDB"
+# Same for TVManufacturer: sdx (user agreements, store data) retries for ever while it is missing. Value from LG's rootfs.
+grep -q '"TVManufacturer"' "$FDB" || sed -i 's/"tv\.model":{/"tv.model":{"TVManufacturer":"LG Electronics",/' "$FDB"
 echo "supportLAN: $(grep -oE '"supportLAN":[a-z]+' "$FDB")"
 oneshot nyx-option-gen /usr/bin/nyx-option-gen -A
 oneshot hw-option-gen /usr/bin/hw-option-gen -A
@@ -83,7 +85,7 @@ oneshot configurator-dbperms timeout 60 /usr/bin/luna-send -n 1 -w 50000 -f palm
 # fake service manager (sam asks it to start an app's prerequisite services before launching)
 # fake devicereset (factory-reset service: queries answered, resets ignored; replaces the real binary in the overlay)
 # fake utp.boot (bootd's boot-input request; no tuner access)
-for n in tvpowerd memchute servicemanager devicereset utp-dvb webos-connman-adapter; do cp "$MNT/usr/bin/fakesvc" "$MNT/usr/sbin/$n" && chmod 755 "$MNT/usr/sbin/$n"; done
+for n in tvpowerd memchute servicemanager devicereset utp-dvb webos-connman-adapter factorymanager; do cp "$MNT/usr/bin/fakesvc" "$MNT/usr/sbin/$n" && chmod 755 "$MNT/usr/sbin/$n"; done
 svc tvpower 1 /usr/sbin/tvpowerd
 svc memorymanager 1 /usr/sbin/memchute
 svc servicemanager 1 /usr/sbin/servicemanager
@@ -93,7 +95,10 @@ svc utp-boot 1 /usr/sbin/utp-dvb
 # W26_NET_RW=1 (default only in exclusive runs) allows changes: connecting really switches the TV's Wi-Fi.
 W26_NET_RW=${W26_NET_RW:-0} "$HERE/bin/netbridge" $MNT /usr/sbin/webos-connman-adapter PATH=/usr/bin:/bin:/usr/sbin:/sbin \
   LD_PRELOAD=$SHIM > "$OUT/svc-network.out" 2>&1 &
-sleep 2; kill -0 $! 2>/dev/null && echo "svc network: running" || { echo "svc network: EXITED"; tail -5 "$OUT/svc-network.out"; }
+NETPID=$!
+# sdx (LG's server client: user agreements, store data) needs the model name from factorymanager
+"$HERE/bin/netbridge" $MNT /usr/sbin/factorymanager PATH=/usr/bin:/bin:/usr/sbin:/sbin LD_PRELOAD=$SHIM > "$OUT/svc-factory.out" 2>&1 &
+sleep 2; grep -h registered "$OUT/svc-factory.out"; kill -0 $NETPID 2>/dev/null && echo "svc network: running" || { echo "svc network: EXITED"; tail -5 "$OUT/svc-network.out"; }
 svc settings 3 LD_PRELOAD="$SYSTRIM:$SHIM" /usr/sbin/SettingsService
 # country (W26_COUNTRY, default the C1's: Australia) - selects LG's per-country app lists and services
 C3=${W26_COUNTRY:-AUS}; C2=${W26_COUNTRY2:-AU}; CG=${W26_COUNTRY_GROUP:-AJ}
