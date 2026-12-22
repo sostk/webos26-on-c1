@@ -235,6 +235,19 @@ Settings window in ~9 s (`docs/images/webos26-c1-settings-webapp.png`). Note the
 `quicksettings` overlay, which commits frames but never appears in the compositor output; there is no LG Content Store app
 in this image (only `store-demo`); `libhalgal`/`libhal_sstr` (DRM/CDM) and dbus system bus are missing (non-fatal).
 
+### Exclusive session with WebAppMgr on the real panel (user-observed)
+
+Home, the remote and web apps work on the panel: `lifeonscreen` (web) mapped and showed. Problems seen:
+- The home gear launches the Flutter `quicksettings` overlay (window type OVERLAY). It is marked visible but nothing is drawn
+  (compositor capture shows only home), and afterwards the webOS 26 `surface-manager` sits in a busy loop (~83% CPU, main
+  thread running) and `luna-send` gets no replies: the TV looks frozen until Home/Back or STOP.
+- Opening "Network Settings" (web app `firstuse-overlay`, also an OVERLAY) showed a black screen to the user.
+  Pressing Home returns to home. The off-screen diag run drew the web Settings app (also an overlay) correctly, so the
+  difference is exclusive/real-panel presentation or the overlay path with real input focus.
+- A run with the persistent layer once failed at start (hub unreachable, all services rc=1, weston crashed in
+  `weston_output_release`); the C1 UI was restored automatically (crash fallback verified). Not reproduced off-screen.
+- Test hygiene: STOP must not be removed before the session loop sees it.
+
 ## Plan
 
 1. ~~Finish the boot: `sam` launches home + Flutter system UI~~ (done in diag mode); watch it on screen.
