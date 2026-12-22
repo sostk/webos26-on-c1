@@ -24,3 +24,4 @@ messages.*
 
 # configd logs include factory data (serial number) from the C1
 configd.log
+*.ext4

@@ -15,7 +15,20 @@ up() {
   is_up && { echo "already up"; return 0; }
   mkdir -p "$LO" "$OV" "$MNT"
   mount -t squashfs -o loop,ro "$IMG" "$LO" || return 1
-  mount -t tmpfs -o size=512m tmpfs "$OV" && mkdir -p "$OV/up" "$OV/wk"
+  if [ -n "${W26_PERSIST:-}" ]; then
+    # Persistent writable layer: an ext4 image (on the USB stick) holds the overlay's upper/work dirs, so
+    # settings, databases and logs survive between runs. Delete the image file to reset. Make one with
+    # mkpersist.sh. Falls back to RAM (tmpfs) if the image is missing or will not mount.
+    if [ -f "$W26_PERSIST" ] && mount -t ext4 -o loop,noatime "$W26_PERSIST" "$OV" 2>/tmp/w26-persist.err; then
+      mkdir -p "$OV/up" "$OV/wk"; rm -rf "$OV/wk/work" 2>/dev/null
+      echo "persistent layer: $W26_PERSIST ($(df -h "$OV" | tail -1 | awk '{print $3" used, "$4" free"}'))"
+    else
+      echo "persistent layer UNAVAILABLE ($W26_PERSIST): $(cat /tmp/w26-persist.err 2>/dev/null) -> using RAM"
+      mount -t tmpfs -o size=512m tmpfs "$OV" && mkdir -p "$OV/up" "$OV/wk"
+    fi
+  else
+    mount -t tmpfs -o size=512m tmpfs "$OV" && mkdir -p "$OV/up" "$OV/wk"
+  fi
   mount -t overlay overlay -o lowerdir="$LO",upperdir="$OV/up",workdir="$OV/wk" "$MNT" || return 1
   for d in proc sys; do mount --bind /$d "$MNT/$d"; done
   if [ "${W26_DEV:-safe}" = full ]; then
@@ -75,7 +88,7 @@ down() {
     umount "$m" 2>/dev/null || umount -l "$m" 2>/dev/null
   done
   umount "$MNT" 2>/dev/null || umount -l "$MNT" 2>/dev/null
-  umount "$OV" 2>/dev/null; umount "$LO" 2>/dev/null
+  sync; umount "$OV" 2>/dev/null; umount "$LO" 2>/dev/null
   grep -E " ($MNT|$OV|$LO)" /proc/mounts && echo "WARN: mounts left" || echo "down: all unmounted"
 }
 
