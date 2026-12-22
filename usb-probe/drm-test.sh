@@ -120,6 +120,7 @@ if [ $alive = yes ]; then
     done > "$OUT/settings-probe.txt"
     $WD timeout 15 /usr/bin/luna-send -n 1 -w 12000 luna://com.webos.service.db/find '{"query":{"from":"com.webos.settings.default:1","limit":2}}' 2>&1 | head -c 600 >> "$OUT/settings-probe.txt"
     $WD /bin/sh -c 'ls -la /var/luna/preferences/; for f in general option; do echo "== $f"; head -c 600 /var/luna/preferences/$f; echo; done' > "$OUT/prefs-end.txt" 2>&1
+    $WD /bin/sh -c 'cat /tmp/eglcompat-gl.log' > "$OUT/gl.log" 2>&1
     mkdir -p "$OUT/w26-logs"; $WD /bin/sh -c 'cd /tmp/var/log && tar cf - --exclude=messages* . 2>/dev/null' | tar xf - -C "$OUT/w26-logs" 2>/dev/null
     echo "chroot logs: $(ls "$OUT/w26-logs" | tr '\n' ' ')"
   fi

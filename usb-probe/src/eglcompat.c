@@ -104,6 +104,99 @@ static unsigned my_qwb(EGLDisplay d, void *buf, EGLint attr, EGLint *val) {
   return r;
 }
 
+
+/* ---- GL diagnostics (client processes only, not the compositor): log GL errors after texture uploads and
+   shader compile/link failures to /tmp/eglcompat-gl.log (capped). Used to find out why Flutter images don't draw. */
+typedef unsigned GLenum_; typedef unsigned GLuint_; typedef int GLint_; typedef int GLsizei_;
+static unsigned (*gl_err)(void);
+static int gl_nlog;
+static int bgra_fix = 1; /* EGLCOMPAT_NOBGRAFIX=1 disables */
+static void gllog(const char *fmt, ...) __attribute__((format(printf, 1, 2)));
+#include <stdarg.h>
+static void gllog(const char *fmt, ...) {
+  if (gl_nlog++ > 400) return;
+  FILE *f = fopen("/tmp/eglcompat-gl.log", "a"); if (!f) return;
+  va_list ap; va_start(ap, fmt); fprintf(f, "[%d] ", (int)getpid()); vfprintf(f, fmt, ap); fputc('\n', f); va_end(ap); fclose(f);
+}
+static unsigned glerr(void) { if (!gl_err) gl_err = (unsigned (*)(void))dlsym(RTLD_DEFAULT, "glGetError"); return gl_err ? gl_err() : 0; }
+static int unpack_rowlen;
+static void (*r_pixstore)(GLenum_, GLint_);
+static void w_pixstore(GLenum_ p, GLint_ v) { if (p == 0x0CF2 /* UNPACK_ROW_LENGTH */) unpack_rowlen = v; r_pixstore(p, v); }
+/* copy w x h BGRA pixels (rows of rowlen pixels) into a tight RGBA buffer */
+static unsigned char *swz(const void *d, GLsizei_ w, GLsizei_ h) {
+  int rl = unpack_rowlen > 0 ? unpack_rowlen : w;
+  unsigned char *o = malloc((size_t)w * h * 4); if (!o) return NULL;
+  for (int y = 0; y < h; y++) {
+    const unsigned char *s = (const unsigned char *)d + (size_t)y * rl * 4; unsigned char *q = o + (size_t)y * w * 4;
+    for (int x = 0; x < w; x++, s += 4, q += 4) { q[0] = s[2]; q[1] = s[1]; q[2] = s[0]; q[3] = s[3]; }
+  }
+  return o;
+}
+static void (*r_teximage)(GLenum_, GLint_, GLint_, GLsizei_, GLsizei_, GLint_, GLenum_, GLenum_, const void *);
+static void w_teximage(GLenum_ t, GLint_ l, GLint_ ifmt, GLsizei_ w, GLsizei_ h, GLint_ b, GLenum_ f, GLenum_ ty, const void *d) {
+  if (bgra_fix && f == 0x80E1 && ty == 0x1401) {
+    unsigned char *o = d ? swz(d, w, h) : NULL;
+    int sv = unpack_rowlen; if (sv > 0) r_pixstore(0x0CF2, 0);
+    r_teximage(t, l, 0x1908, w, h, b, 0x1908, ty, o ? (const void *)o : d);
+    if (sv > 0) r_pixstore(0x0CF2, sv);
+    free(o); gllog("glTexImage2D BGRA->RGBA %dx%d -> err=0x%x", w, h, glerr()); return;
+  }
+  r_teximage(t, l, ifmt, w, h, b, f, ty, d); unsigned e = glerr();
+  static int n; if (e || n++ < 12) gllog("glTexImage2D tgt=0x%x lvl=%d ifmt=0x%x %dx%d fmt=0x%x type=0x%x data=%p -> err=0x%x", t, l, ifmt, w, h, f, ty, d, e);
+}
+static void (*r_texsub)(GLenum_, GLint_, GLint_, GLint_, GLsizei_, GLsizei_, GLenum_, GLenum_, const void *);
+static void w_texsub(GLenum_ t, GLint_ l, GLint_ x, GLint_ y, GLsizei_ w, GLsizei_ h, GLenum_ f, GLenum_ ty, const void *d) {
+  if (bgra_fix && f == 0x80E1 /* BGRA_EXT */ && ty == 0x1401 && d) {
+    unsigned char *o = swz(d, w, h);
+    if (o) {
+      int sv = unpack_rowlen; if (sv > 0) r_pixstore(0x0CF2, 0);
+      r_texsub(t, l, x, y, w, h, 0x1908 /* RGBA */, ty, o);
+      if (sv > 0) r_pixstore(0x0CF2, sv);
+      free(o); unsigned e = glerr(); static int n; if (e || n++ < 4) gllog("glTexSubImage2D BGRA->RGBA swizzled %dx%d -> err=0x%x", w, h, e);
+      return;
+    }
+  }
+  r_texsub(t, l, x, y, w, h, f, ty, d); unsigned e = glerr();
+  static int n; if (e || n++ < 12) gllog("glTexSubImage2D lvl=%d %d,%d %dx%d fmt=0x%x type=0x%x -> err=0x%x", l, x, y, w, h, f, ty, e);
+}
+static void (*r_texstorage)(GLenum_, GLsizei_, GLenum_, GLsizei_, GLsizei_);
+static void w_texstorage(GLenum_ t, GLsizei_ lv, GLenum_ ifmt, GLsizei_ w, GLsizei_ h) {
+  if (bgra_fix && ifmt == 0x93A1 /* BGRA8_EXT */) ifmt = 0x8058 /* RGBA8 */;
+  r_texstorage(t, lv, ifmt, w, h); unsigned e = glerr();
+  static int n; if (e || n++ < 12) gllog("glTexStorage2D lvls=%d ifmt=0x%x %dx%d -> err=0x%x", lv, ifmt, w, h, e);
+}
+static void (*r_compile)(GLuint_);
+static void w_compile(GLuint_ sh) {
+  r_compile(sh);
+  void (*gi)(GLuint_, GLenum_, GLint_ *) = (void (*)(GLuint_, GLenum_, GLint_ *))dlsym(RTLD_DEFAULT, "glGetShaderiv");
+  void (*gl)(GLuint_, GLsizei_, GLsizei_ *, char *) = (void (*)(GLuint_, GLsizei_, GLsizei_ *, char *))dlsym(RTLD_DEFAULT, "glGetShaderInfoLog");
+  GLint_ ok = 1; if (gi) gi(sh, 0x8B81 /* COMPILE_STATUS */, &ok);
+  static int n; n++;
+  if (!ok) { char log[400] = ""; if (gl) gl(sh, sizeof log - 1, NULL, log); gllog("SHADER COMPILE FAILED id=%u: %s", sh, log); }
+  else if (n <= 3) gllog("shader compiled ok id=%u", sh);
+}
+static void (*r_link)(GLuint_);
+static void w_link(GLuint_ pr) {
+  r_link(pr);
+  void (*gi)(GLuint_, GLenum_, GLint_ *) = (void (*)(GLuint_, GLenum_, GLint_ *))dlsym(RTLD_DEFAULT, "glGetProgramiv");
+  void (*gl)(GLuint_, GLsizei_, GLsizei_ *, char *) = (void (*)(GLuint_, GLsizei_, GLsizei_ *, char *))dlsym(RTLD_DEFAULT, "glGetProgramInfoLog");
+  GLint_ ok = 1; if (gi) gi(pr, 0x8B82 /* LINK_STATUS */, &ok);
+  static int n; n++;
+  if (!ok) { char log[400] = ""; if (gl) gl(pr, sizeof log - 1, NULL, log); gllog("PROGRAM LINK FAILED id=%u: %s", pr, log); }
+  else if (n <= 3) gllog("program linked ok id=%u", pr);
+}
+static fp gl_wrap(const char *name, fp f) {
+  if (is_compositor < 0) { char exe[256] = ""; ssize_t n = readlink("/proc/self/exe", exe, sizeof exe - 1); if (n > 0) exe[n] = 0; is_compositor = strstr(exe, "surface-manager") != NULL; }
+  if (is_compositor || !f || !name) return f;
+  if (!strcmp(name, "glTexImage2D")) { r_teximage = (void *)f; return (fp)w_teximage; }
+  if (!strcmp(name, "glTexSubImage2D")) { r_texsub = (void *)f; return (fp)w_texsub; }
+  if (!strcmp(name, "glPixelStorei")) { r_pixstore = (void *)f; return (fp)w_pixstore; }
+  if (!strcmp(name, "glTexStorage2D")) { r_texstorage = (void *)f; return (fp)w_texstorage; }
+  if (!strcmp(name, "glCompileShader")) { r_compile = (void *)f; return (fp)w_compile; }
+  if (!strcmp(name, "glLinkProgram")) { r_link = (void *)f; return (fp)w_link; }
+  return f;
+}
+
 fp eglGetProcAddress(const char *name) {
   static fp (*real)(const char *);
   if (!real) real = (fp (*)(const char *))dlsym(RTLD_NEXT, "eglGetProcAddress");
@@ -123,5 +216,5 @@ fp eglGetProcAddress(const char *name) {
     fprintf(stderr, "eglcompat: wrapping eglQueryWaylandBufferWL\n");
     return (fp)my_qwb;
   }
-  return f;
+  return gl_wrap(name, f);
 }

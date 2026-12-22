@@ -178,6 +178,14 @@ Source files (sha256):
   likely gradients or shaders do not. Suspects: Flutter image decode/texture upload on the Mali through
   libeglcompat/fakedrm, or the apps' content depending on services we fake. Next: GL error logging in
   libeglcompat, and a Flutter app with a known local PNG.
+- GL diagnostics (2026-12-22): `libeglcompat` now wraps glTexImage2D/glTexSubImage2D/glTexStorage2D/glCompileShader/
+  glLinkProgram in client processes and logs to `/tmp/eglcompat-gl.log` (collected as `gl.log`). Flutter (kidshome)
+  results: shaders compile and link fine, all texture uploads return no GL error, so decode and upload work. The
+  one big image is a 1920x1080 mip chain stored as `GL_BGRA8_EXT` (0x93a1) via glTexStorage2D with BGRA_EXT data.
+  Experiment: map BGRA8 storage to RGBA8 and swizzle uploads to RGBA (on by default in the wrapper): uploads
+  clean, but the off-screen frame was still black (and lost the earlier text, so that capture may have caught
+  a different moment). Not a fix; cause of the missing images is still open. Ideas: check that the capture
+  really holds the latest frame; log glDrawElements/glBindTexture usage; try Flutter software rendering.
 
 ## Plan
 
