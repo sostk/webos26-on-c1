@@ -156,7 +156,15 @@ if [ $alive = yes ]; then
     $WD timeout 3 /usr/bin/weston-debug timeline > "$OUT/timeline.txt" 2>&1
     echo "repaints in 3s: $(grep -c repaint_posted "$OUT/timeline.txt")"
   fi
-  sleep $((SECS-10)) 2>/dev/null
+  if [ "${W26_SESSION:-0}" = 1 ]; then
+    # session mode (takeover): run until the compositor dies, a STOP file appears on the stick, or SESSION_MAX
+    # seconds pass (default 6 h). Cleanup then restores the C1 UI, exactly as for a timed run.
+    echo "session mode: touch $HERE/STOP to end it"; rm -f "$HERE/STOP"
+    t=0; while kill -0 $SMP 2>/dev/null && [ ! -e "$HERE/STOP" ] && [ $t -lt ${SESSION_MAX:-21600} ]; do sleep 5; t=$((t+5)); done
+    echo "session ended after ${t}s (stop file: $([ -e "$HERE/STOP" ] && echo yes || echo no), compositor alive: $(kill -0 $SMP 2>/dev/null && echo yes || echo no))"
+  else
+    sleep $((SECS-10)) 2>/dev/null
+  fi
   echo "surface-manager alive at end: $(kill -0 $SMP 2>/dev/null && echo yes || echo no)"
 fi
 kill $SMP 2>/dev/null; wait $SMP; echo "surface-manager rc=$?"; SMP=

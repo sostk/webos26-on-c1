@@ -213,6 +213,13 @@ Source files (sha256):
 ![webOS 26 home screen on the C1, captured off-screen](images/webos26-home-c1-offscreen.png)
 
   Not yet watched on the real screen. Note the C1 tiles with LG branding/photos are drawn, i.e. images work.
+- Takeover groundwork (2026-12-22, written while the TV was off, NOT yet tested): `drm-test.sh` has a session mode
+  (`W26_SESSION=1`: runs until a `STOP` file appears on the stick, the compositor dies, or `SESSION_MAX`,
+  then the usual cleanup restores the C1 UI). `usb-probe/takeover.sh` is the hook body for a Homebrew startup
+  script: only if `<stick>/webos26-takeover.enable` exists, wait for the C1 UI to be fully up, then run
+  `drm-test.sh exclusive` in session mode (CLIENT=sam, guide skipped, persistent layer if the stick has
+  `webos26-persist.ext4`). Opt-in persistent overlay: `W26_PERSIST=<ext4 image>` in `w26env.sh`, image from
+  `mkpersist.sh`. Nothing is installed on the TV by these.
 
 ## Plan
 
