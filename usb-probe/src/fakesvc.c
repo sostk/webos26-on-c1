@@ -11,6 +11,8 @@
  *   /usr/sbin/devicereset -> com.webos.service.devicereset: answers status queries ("not first boot after
  *        in-stop"); every reset/initialize request is logged and ignored. Also installed over the real
  *        binary inside the overlay, so a factory reset can never be triggered from the chroot.
+ *   /usr/sbin/webos-connman-adapter -> com.webos.service.{connectionmanager,wifi}: passes calls to the C1's own
+ *        network service through netbridge. Replaces the real adapter in the overlay, which would fight over the radio.
  * Built against webOS 26's libluna-service2 + glib without headers (prototypes below).
  */
 #include <stdbool.h>
@@ -19,6 +21,7 @@
 #include <stdlib.h>
 #include <time.h>
 #include <libgen.h>
+#include <sys/socket.h>
 
 typedef struct LSHandle LSHandle;
 typedef struct LSMessage LSMessage;
@@ -32,6 +35,7 @@ void LSErrorFree(LSError *);
 void LSErrorPrint(LSError *, FILE *);
 bool LSRegister(const char *, LSHandle **, LSError *);
 bool LSRegisterCategory(LSHandle *, const char *, LSMethod *, void *, void *, LSError *);
+bool LSCategorySetData(LSHandle *, const char *, void *, LSError *);
 bool LSGmainAttach(LSHandle *, GMainLoop *, LSError *);
 bool LSMessageReply(LSHandle *, LSMessage *, const char *, LSError *);
 const char *LSMessageGetPayload(LSMessage *);
@@ -52,7 +56,7 @@ static void logm(LSMessage *m) {
 
 static bool reply(LSHandle *sh, LSMessage *m, const char *body) {
   LSError e; LSErrorInit(&e);
-  char buf[1024];
+  char buf[2048];
   bool sub = LSMessageIsSubscription(m);
   if (sub) { char key[160]; snprintf(key, sizeof key, "%s/%s", LSMessageGetCategory(m), LSMessageGetMethod(m)); LSSubscriptionAdd(sh, key, m, &e); }
   snprintf(buf, sizeof buf, "{\"returnValue\":true,\"subscribed\":%s%s%s}", sub ? "true" : "false", *body ? "," : "", body);
@@ -107,6 +111,79 @@ static LSMethod utp_methods[] = {
   { NULL, NULL, 0 },
 };
 
+/* network: every call is passed to netbridge (outside the chroot) over the socket W26_NET_FD; see netbridge.c */
+void LSMessageRef(LSMessage *); void LSMessageUnref(LSMessage *);
+const char *LSMessageGetUniqueToken(LSMessage *);
+bool LSSubscriptionSetCancelFunction(LSHandle *, LSMethodFunction, void *, LSError *);
+unsigned g_unix_fd_add(int, int, int (*)(int, int, void *), void *);
+void g_main_loop_quit(GMainLoop *);
+#define NET_MAX 131072
+static int net_fd = -1, net_next = 1;
+static struct netreq { int id; LSHandle *sh; LSMessage *m; } net_req[128];
+
+static void net_end(struct netreq *r) { LSMessageUnref(r->m); memset(r, 0, sizeof *r); }
+static void net_reply(LSHandle *sh, LSMessage *m, const char *body) {
+  LSError e; LSErrorInit(&e);
+  if (!LSMessageReply(sh, m, body, &e)) { LSErrorPrint(&e, stderr); LSErrorFree(&e); }
+}
+static bool net_call(LSHandle *sh, LSMessage *m, void *svc) {
+  static char b[NET_MAX];
+  const char *cat = LSMessageGetCategory(m), *met = LSMessageGetMethod(m), *from = LSMessageGetSenderServiceName(m);
+  bool sub = LSMessageIsSubscription(m);
+  struct netreq *r = NULL; for (int i = 0; i < 128; i++) if (!net_req[i].id) { r = &net_req[i]; break; }
+  if (!cat || !strcmp(cat, "/")) cat = "";
+  int n = snprintf(b, sizeof b, "C %d %d %s %s/%s\n%s", net_next, sub, (const char *)svc, cat, met, LSMessageGetPayload(m));
+  fprintf(stderr, "net: %s %s/%s from %s\n", (const char *)svc, cat, met, from ? from : "?"); fflush(stderr); /* never the payload */
+  if (!r || n >= (int)sizeof b || send(net_fd, b, n, MSG_NOSIGNAL) < 0) {
+    net_reply(sh, m, "{\"returnValue\":false,\"errorCode\":-1,\"errorText\":\"network bridge unavailable\"}"); return true; }
+  LSMessageRef(m); r->id = net_next++; r->sh = sh; r->m = m;
+  if (sub) { LSError e; LSErrorInit(&e); char key[24]; snprintf(key, sizeof key, "net%d", r->id);
+    if (!LSSubscriptionAdd(sh, key, m, &e)) { LSErrorPrint(&e, stderr); LSErrorFree(&e); } }
+  return true;
+}
+static bool net_cancel(LSHandle *sh, LSMessage *m, void *c) {
+  (void)sh; (void)c; const char *t = LSMessageGetUniqueToken(m);
+  for (int i = 0; i < 128; i++) if (net_req[i].id && t && !strcmp(t, LSMessageGetUniqueToken(net_req[i].m))) {
+    char b[24]; int n = snprintf(b, sizeof b, "X %d", net_req[i].id); send(net_fd, b, n, MSG_NOSIGNAL); net_end(&net_req[i]); }
+  return true;
+}
+static int net_in(int fd, int cond, void *loop) {
+  static char b[NET_MAX + 64]; (void)cond;
+  ssize_t n = recv(fd, b, sizeof b - 1, 0);
+  if (n <= 0) { g_main_loop_quit(loop); return 0; }
+  b[n] = 0; char k; int id, off = 0;
+  if (sscanf(b, "%c %d %n", &k, &id, &off) < 2 || !off) return 1;
+  for (int i = 0; i < 128; i++) if (net_req[i].id == id) { net_reply(net_req[i].sh, net_req[i].m, b + off); if (k == 'E') net_end(&net_req[i]); break; }
+  return 1;
+}
+#define N(x) { x, net_call, 0 }
+static LSMethod cm_methods[] = { N("getStatus"), N("getstatus"), N("getUserStatus"), N("getinfo"), N("checkinternetstatus"),
+  N("findProxyForURL"), N("monitorActivity"), N("setipv4"), N("setipv6"), N("setdns"), N("setProxy"), N("setstate"), { NULL, NULL, 0 } };
+static LSMethod wifi_methods[] = { N("getstatus"), N("findnetworks"), N("getNetworks"), N("scan"), N("getprofile"), N("getprofilelist"),
+  N("connect"), N("changeNetwork"), N("cancel"), N("setstate"), N("deleteprofile"), N("startwps"), N("cancelwps"), N("createwpspin"), { NULL, NULL, 0 } };
+static LSMethod p2p_methods[] = { N("getstate"), N("getdevicename"), { NULL, NULL, 0 } };
+static LSMethod teth_methods[] = { N("getState"), { NULL, NULL, 0 } };
+
+static bool net_cat(LSHandle *sh, const char *cat, LSMethod *t, const char *svc) {
+  LSError e; LSErrorInit(&e);
+  if (LSRegisterCategory(sh, cat, t, NULL, NULL, &e) && LSCategorySetData(sh, cat, (void *)svc, &e)) return true;
+  LSErrorPrint(&e, stderr); LSErrorFree(&e); return false;
+}
+static int net_main(void) {
+  static const char *CM = "com.webos.service.connectionmanager", *WF = "com.webos.service.wifi";
+  const char *f = getenv("W26_NET_FD"); if (!f) { fprintf(stderr, "net: must be started by netbridge\n"); return 1; }
+  net_fd = atoi(f);
+  GMainLoop *loop = g_main_loop_new(NULL, 0); LSHandle *cm = NULL, *wf = NULL; LSError e; LSErrorInit(&e);
+  if (!LSRegister(CM, &cm, &e) || !LSRegister(WF, &wf, &e)) { LSErrorPrint(&e, stderr); return 1; }
+  if (!net_cat(cm, "/", cm_methods, CM) || !net_cat(wf, "/", wifi_methods, WF) || !net_cat(wf, "/p2p", p2p_methods, WF) ||
+      !net_cat(wf, "/tethering", teth_methods, WF)) return 1;
+  if (!LSSubscriptionSetCancelFunction(cm, net_cancel, NULL, &e) || !LSSubscriptionSetCancelFunction(wf, net_cancel, NULL, &e) ||
+      !LSGmainAttach(cm, loop, &e) || !LSGmainAttach(wf, loop, &e)) { LSErrorPrint(&e, stderr); return 1; }
+  g_unix_fd_add(net_fd, 1 | 16 /* G_IO_IN|G_IO_HUP */, net_in, loop);
+  fprintf(stderr, "net: registered %s, %s\n", CM, WF); fflush(stderr);
+  g_main_loop_run(loop); return 0;
+}
+
 static LSMethod methods[] = {
   { "getPowerState", get_power_state, 0 },
   { "getPowerOnReason", get_power_on_reason, 0 },
@@ -126,6 +203,7 @@ static LSMethod methods[] = {
 int main(int argc, char **argv) {
   (void)argc;
   const char *me = basename(argv[0]);
+  if (strstr(me, "connman")) return net_main();
   const char *svc = "com.webos.service.tvpower", *state = "reporting state Active";
   const char *tv_cats[] = { "/", "/power", "/power2", NULL }, *mem_cats[] = { "/", NULL };
   const char **cats = tv_cats; LSMethod *tbl = methods;

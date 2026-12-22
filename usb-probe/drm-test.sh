@@ -29,6 +29,7 @@ C1_UI=${C1_UI:-sam.service webapp-mgr.service surface-manager-daemon.service}
 C1_STOPPED=""
 # diag runs next to the C1 UI: draw off-screen and hide the remote from webOS 26
 if [ "$MODE" != exclusive ]; then export FAKEDRM_OFFSCREEN=${FAKEDRM_OFFSCREEN:-1} W26_INPUT=${W26_INPUT:-0} W26_SKIP_GUIDE=${W26_SKIP_GUIDE:-1}; fi
+if [ "$MODE" = exclusive ]; then export W26_NET_RW=${W26_NET_RW:-1}; fi   # diag never changes the TV's network
 exec >"$OUT/run.log" 2>&1
 echo "### fakedrm test mode=$MODE $(date)"
 

@@ -251,8 +251,8 @@ Home, the remote and web apps work on the panel: `lifeonscreen` (web) mapped and
 
 ### Gear opens Settings; Network Settings black screen reproduced (off-screen)
 
-Corrections to the section above: `luna-send` over ssh sometimes returns nothing with rc=0 on a healthy system too (cause
-unknown), so it was no evidence of a hang. The compositor's ~83% CPU was measured once, on the panel only; whether it was a
+Corrections to the section above: `luna-send` over ssh returns nothing with rc=0 when its stdin is a closed pipe (`ssh -n`; use
+`</dev/null`), so it was no evidence of a hang. The compositor's ~83% CPU was measured once, on the panel only; whether it was a
 busy loop or plain repainting is not established (off-screen with the same overlay: ~9%).
 - `quicksettings`: scene graph shows its full-screen surface on top of home with a buffer, so it is composited but
   transparent. Why the Flutter app draws nothing is unknown. Workaround `W26_QS_SETTINGS=1`: bind-mount a clone of the web
@@ -260,9 +260,21 @@ busy loop or plain repainting is not established (off-screen with the same overl
   Settings menu. The Quick Settings panel itself is replaced, not fixed. Not yet tried on the panel.
   (The chroot overlay cannot delete lower-layer files: "Operation not supported".)
 - `firstuse-overlay` (Network Settings): loads, reaches `NETWORK_FIRST`, then an all-black frame, same as on the panel. So
-  it is not panel- or focus-specific. It calls `com.webos.service.wifi` and `connectionmanager`, which are not on our bus
-  (provided by `webos-connman-adapter`): likely cause, not proven. Do not run the real adapter: it could reconfigure the
-  C1's live network. Next: fakesvc roles that report the existing connection. It also logs React error #418.
+  it is not panel- or focus-specific. Cause: `tv.model.supportLAN` missing, see the next section. It also logs React error #418.
+
+### Networking: webOS 26 uses the C1's own network service through a bridge
+
+- `src/netbridge.c` + the `webos-connman-adapter` personality of `fakesvc`: calls to `com.webos.service.connectionmanager` and
+  `wifi` go chroot bus -> socketpair -> C1 `luna-send` -> the C1's `webos-connman-adapter`. The APIs match. One service drives
+  the radio; webOS 26's own adapter never runs. The C1 adapter only needs the bus, so it should survive an exclusive run.
+- Method allowlist. Changes (connect, setstate, setipv4, ...) need `W26_NET_RW=1`: default in exclusive runs, refused in diag.
+  A connect really switches the TV and is saved by the C1 in its own flash settings, like connecting from the stock UI.
+  Payloads are not logged, but a Wi-Fi password is briefly visible in the C1's process list (luna-send argument).
+- The black "Network Settings" page was a missing config, `tv.model.supportLAN` (newer than the C1's factory data): the page
+  renders nothing without it. `w26svc.sh` adds `true` to the chroot's `factorydb.json`.
+- Verified off-screen: the Internet Connection page shows the real network and IP; home drops its "connect to a network"
+  banner; HTTPS from the chroot works; connect is refused in read-only mode. Not yet tested: an actual network change.
+- Captures only update when the compositor redraws: create the `.req` file before launching the app.
 
 ## Plan
 
