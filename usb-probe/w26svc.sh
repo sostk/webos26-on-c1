@@ -92,6 +92,17 @@ oneshot set-country timeout 30 /usr/bin/luna-send -n 1 -w 25000 luna://com.webos
   "{\"category\":\"option\",\"settings\":{\"country\":\"$C3\",\"countryGroup\":\"$CG\",\"smartServiceCountryCode2\":\"$C2\",\"smartServiceCountryCode3\":\"$C3\",\"localeCountryGroup\":\"langSel$CG\"}}"
 # W26_SKIP_GUIDE=1: mark the home screen's first-run guide as seen (background runs cannot close it)
 [ "${W26_SKIP_GUIDE:-0}" = 1 ] && oneshot skip-guide timeout 30 /usr/bin/luna-send -n 1 -w 25000 luna://com.webos.settingsservice/setSystemSettings '{"category":"other","settings":{"homeAppLaunched":"on","homeQuickGuideLaunched":"on"}}'
+# W26_QS_SETTINGS=1: the home gear launches com.webos.app.quicksettings (Flutter panel), which composites but draws nothing here.
+# Make that app id a clone of the web Settings app (same files linked in, id changed) so the gear opens real Settings.
+# Chroot only; needs W26_WAM=1. Must come before sam, which reads every appinfo.json once at start.
+if [ "${W26_QS_SETTINGS:-0}" = 1 ]; then
+  # (the overlay cannot delete lower-layer files on this kernel, so bind-mount a clone dir over the app dir instead)
+  QS="$MNT/usr/palm/applications/com.webos.app.quicksettings"; ST="$MNT/usr/palm/applications/com.palm.app.settings"; CL="$MNT/tmp/qs-clone"
+  rm -rf "$CL"; mkdir -p "$CL"
+  for f in "$ST"/*; do b=$(basename "$f"); [ "$b" = appinfo.json ] || ln -s "/usr/palm/applications/com.palm.app.settings/$b" "$CL/$b"; done
+  sed 's/"id": *"com.palm.app.settings"/"id": "com.webos.app.quicksettings"/' "$ST/appinfo.json" > "$CL/appinfo.json"
+  mount --bind "$CL" "$QS" && echo "quicksettings -> settings clone: $(ls "$QS" | wc -l) entries, $(grep -c '"com.webos.app.quicksettings"' "$QS/appinfo.json") id line"
+fi
 svc bootd 2 LD_PRELOAD="$SHIM" /usr/sbin/bootd
 svc sam 4 LD_PRELOAD="$SYSTRIM $GFX" /usr/sbin/sam
 # home screen data (app row, cards); static service, so the hub never starts it on demand

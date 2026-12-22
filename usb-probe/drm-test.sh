@@ -9,6 +9,16 @@
 HERE=$(cd "$(dirname "$0")" && pwd)
 MODE=${1:-diag}
 SECS=${SECS:-25}
+# One run at a time: every run shares /tmp/w26, and one run's teardown kills everything in it (including another run).
+LOCK=/tmp/w26-drm-test.lock
+if ! mkdir "$LOCK" 2>/dev/null; then
+  O=$(cat "$LOCK/pid" 2>/dev/null)
+  if [ -n "$O" ] && tr '\0' ' ' < "/proc/$O/cmdline" 2>/dev/null | grep -q drm-test.sh; then
+    echo "drm-test.sh already running (pid $O); not starting" >&2; exit 2
+  fi
+  echo "removing stale lock (pid ${O:-unknown})" >&2
+fi
+echo $$ > "$LOCK/pid"
 TS=$(date +%Y%m%d-%H%M%S)
 OUT="$HERE/drm-$MODE-$TS"; mkdir -p "$OUT"
 MNT=/tmp/w26
@@ -33,6 +43,7 @@ cleanup() {
     sleep 3
     echo "C1 surface-manager: $(systemctl is-active $SM) pid=$(pidof surface-manager)"
   fi
+  rm -rf "$LOCK"
   sync; echo "### done"
 }
 trap cleanup EXIT

@@ -244,9 +244,25 @@ Home, the remote and web apps work on the panel: `lifeonscreen` (web) mapped and
 - Opening "Network Settings" (web app `firstuse-overlay`, also an OVERLAY) showed a black screen to the user.
   Pressing Home returns to home. The off-screen diag run drew the web Settings app (also an overlay) correctly, so the
   difference is exclusive/real-panel presentation or the overlay path with real input focus.
-- A run with the persistent layer once failed at start (hub unreachable, all services rc=1, weston crashed in
-  `weston_output_release`); the C1 UI was restored automatically (crash fallback verified). Not reproduced off-screen.
+- An exclusive run failed at start (hub unreachable, services rc=1, weston crash in `weston_output_release`). Cause: a
+  diag run (07:06:15-07:12:38) was still active when it started (07:11:41), and its teardown kills everything in
+  `/tmp/w26`. Not a persistence or compositor bug. The C1 UI was restored automatically. `drm-test.sh` now has a lock.
 - Test hygiene: STOP must not be removed before the session loop sees it.
+
+### Gear opens Settings; Network Settings black screen reproduced (off-screen)
+
+Corrections to the section above: `luna-send` over ssh sometimes returns nothing with rc=0 on a healthy system too (cause
+unknown), so it was no evidence of a hang. The compositor's ~83% CPU was measured once, on the panel only; whether it was a
+busy loop or plain repainting is not established (off-screen with the same overlay: ~9%).
+- `quicksettings`: scene graph shows its full-screen surface on top of home with a buffer, so it is composited but
+  transparent. Why the Flutter app draws nothing is unknown. Workaround `W26_QS_SETTINGS=1`: bind-mount a clone of the web
+  Settings app over its app dir, before sam starts (sam reads appinfo once). Launching the gear's app id then shows the
+  Settings menu. The Quick Settings panel itself is replaced, not fixed. Not yet tried on the panel.
+  (The chroot overlay cannot delete lower-layer files: "Operation not supported".)
+- `firstuse-overlay` (Network Settings): loads, reaches `NETWORK_FIRST`, then an all-black frame, same as on the panel. So
+  it is not panel- or focus-specific. It calls `com.webos.service.wifi` and `connectionmanager`, which are not on our bus
+  (provided by `webos-connman-adapter`): likely cause, not proven. Do not run the real adapter: it could reconfigure the
+  C1's live network. Next: fakesvc roles that report the existing connection. It also logs React error #418.
 
 ## Plan
 

@@ -23,5 +23,5 @@ done
 sleep ${TAKEOVER_DELAY:-45}
 [ -f "$STICK/webos26-takeover.enable" ] || { echo "enable file gone, aborting"; exit 0; }
 [ -f "$STICK/webos26-persist.ext4" ] && export W26_PERSIST="$STICK/webos26-persist.ext4"
-export W26_SKIP_GUIDE=${W26_SKIP_GUIDE:-1} W26_WAM=${W26_WAM:-1} W26_SESSION=1 CLIENT=sam
+export W26_SKIP_GUIDE=${W26_SKIP_GUIDE:-1} W26_WAM=${W26_WAM:-1} W26_QS_SETTINGS=${W26_QS_SETTINGS:-1} W26_SESSION=1 CLIENT=sam
 cd "$P" && exec sh ./drm-test.sh exclusive
