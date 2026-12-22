@@ -221,6 +221,20 @@ Source files (sha256):
   `webos26-persist.ext4`). Opt-in persistent overlay: `W26_PERSIST=<ext4 image>` in `w26env.sh`, image from
   `mkpersist.sh`. Nothing is installed on the TV by these.
 
+### Web apps work: WebAppMgr (Chromium 132) runs, Settings renders (off-screen)
+
+On the real panel (exclusive session) home and the remote worked, but Settings and most other apps did nothing:
+they are `type: web` apps and need `WebAppMgr` (embedded Chromium via `libcbe.so`), which was not in the service set.
+Two small fixes were enough (opt-in `W26_WAM=1` in `w26svc.sh`, runs LG's own `webapp-mgr.sh`):
+- WAM drops to user `wam`: it could not open the root-owned compositor socket ("Permission denied"), so `/tmp/xdg` and
+  `wayland-0` are now chmod 777 in the chroot.
+- Chromium `dlopen`s `libGLESv2.so.2` / `libEGL.so.1` by name: `w26env.sh` now aliases them to the C1's `libmali.so.0`.
+Result: Chrome 132 starts with GL on EGL (in-process GPU), `luna-send launch {"id":"com.palm.app.settings"}` maps the
+Settings window in ~9 s (`docs/images/webos26-c1-settings-webapp.png`). Note the Settings app id is `com.palm.app.settings`
+(not `com.webos.app.settings`; sam answers "not_exist" for that). Still open: the home screen's gear launches the Flutter
+`quicksettings` overlay, which commits frames but never appears in the compositor output; there is no LG Content Store app
+in this image (only `store-demo`); `libhalgal`/`libhal_sstr` (DRM/CDM) and dbus system bus are missing (non-fatal).
+
 ## Plan
 
 1. ~~Finish the boot: `sam` launches home + Flutter system UI~~ (done in diag mode); watch it on screen.

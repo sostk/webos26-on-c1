@@ -61,6 +61,8 @@ up() {
   mount --bind /tmp/xdg "$MNT/tmp/xdg-host"
   ln -sf /mnt/c1lib/libmali.so.0 "$MNT/usr/lib/libmali.so.0"
   ln -sf /mnt/c1lib/libmali.so.0 "$MNT/usr/lib/libmali.so"
+  # Chromium (WebAppMgr) dlopens these by name; Mali exports EGL/GLESv2 from the one library
+  for n in libEGL.so.1 libEGL.so libGLESv2.so.2 libGLESv2.so libGLESv1_CM.so.1; do ln -sf /mnt/c1lib/libmali.so.0 "$MNT/usr/lib/$n"; done
   for f in "$HERE"/bin/*; do case "$f" in *.so) cp "$f" "$MNT/usr/lib/";; *) cp "$f" "$MNT/usr/bin/";; esac; done
   chmod 755 "$MNT"/usr/bin/gfxtest "$MNT"/usr/bin/qmltest "$MNT"/usr/lib/libw26c1shim.so 2>/dev/null
   cp -r "$HERE"/qml/* "$MNT/opt/probe/" 2>/dev/null

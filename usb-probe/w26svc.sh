@@ -96,6 +96,14 @@ svc bootd 2 LD_PRELOAD="$SHIM" /usr/sbin/bootd
 svc sam 4 LD_PRELOAD="$SYSTRIM $GFX" /usr/sbin/sam
 # home screen data (app row, cards); static service, so the hub never starts it on demand
 svc homelaunchpoints 2 LD_PRELOAD="$SYSTRIM" /usr/sbin/homelaunchpoints
+# W26_WAM=1: WebAppMgr (embedded Chromium) - runs the web apps (Settings, store, most others). LG's own launch script.
+# Needs the compositor (already up); uses the same GL/wayland shims as sam.
+if [ "${W26_WAM:-0}" = 1 ]; then
+  mkdir -p "$MNT/var/lib/wam" "$MNT/tmp/var/log"
+  # WebAppMgr drops to user "wam"; let it reach the compositor socket and the shared runtime dir
+  $RUN /bin/sh -c 'chmod 777 /tmp/xdg; chmod 777 /tmp/xdg/wayland-0 2>/dev/null; ls -la /tmp/xdg | head' > "$OUT/svc-wam-perms.out" 2>&1
+  svc webappmgr ${W26_WAM_WAIT:-15} LD_PRELOAD="$SYSTRIM $GFX" EGL_PLATFORM=wayland LS_ENABLE_UTF8=1 /bin/sh /etc/systemd/system/scripts/webapp-mgr.sh
+fi
 $RUN timeout 5 /usr/sbin/ls-monitor -l > "$OUT/bus-services.txt" 2>&1
 echo "services on the bus: $(grep -cE 'com\.' "$OUT/bus-services.txt")"
 grep -oE 'com\.(webos|palm|lge)\.[A-Za-z0-9_.]+' "$OUT/bus-services.txt" | sort -u | tr '\n' ' '; echo
