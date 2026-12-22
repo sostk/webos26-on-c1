@@ -165,6 +165,11 @@ Source files (sha256):
 - Frame capture keeps the latest composed frame (≤1/s) while requested, so idle screens are captured too:
 
 ![webOS 26 after a normal boot, captured off-screen on the C1](images/webos26-home-normalboot-offscreen.png)
+- Guide skip (2026-12-22): `W26_SKIP_GUIDE` now also sets `homeQuickGuideLaunched` (same `other` category as
+  `homeAppLaunched`). Off-screen A/B on the C1: without it the capture shows the quick guide (My Page / Service
+  card / Content suggestions); with it no guide, home logs `homeAppLaunched: on`, card mapped and focused. The
+  captured frame with the guide skipped is entirely black though (0 repaints in the 3 s window), so whether home
+  draws its shelf/app list is still unconfirmed; needs an on-screen (exclusive) run.
 
 ## Plan
 
