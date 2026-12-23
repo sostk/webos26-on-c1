@@ -307,7 +307,7 @@ busy loop or plain repainting is not established (off-screen with the same overl
   launch params `{"contentTarget":"https://..."}`. It has no address bar.
 - Seen, not investigated: the browser's tile icon on home is garbled.
 
-### Media playback (research, no webOS 26 app plays video yet)
+### Media playback (a web page video plays on the panel)
 
 - Software decoding (webOS 26 GStreamer 1.24 in the chroot, `avdec_h264`, C1 on its screen saver): a 5 s 30 fps clip took
   3.2 s at 720p and 7.9 s at 1080p, start-up included. No HEVC or AV1 software decoder showed up. So 1080p needs the hardware.
@@ -317,8 +317,16 @@ busy loop or plain repainting is not established (off-screen with the same overl
   media `load` -> `subscribe` (gives `vdec_ch`) -> videooutput `register` (keep it subscribed) -> `connect` (VDEC, port = vdec_ch,
   context = mediaId) -> `setVideoData` -> `/display/setDisplayWindow` (needs `displayOutput`; `sourceInput` only together with
   `originalInput`) -> `play`. Always `disconnect`, `unregister`, `unload`: a failed connect leaves MAIN marked connected.
-- The video layer is below the graphics layer, so webOS 26 must leave a transparent hole where the video goes. Not tested.
-- Not tested: sound, streaming sites (MSE: the app feeds data itself, not a URL), protected video (DRM), exclusive mode.
+- The video layer is below the graphics layer, so webOS 26 must leave a transparent hole where the video goes (it does, see below).
+- **Media bridge**: `fakesvc` as `/usr/sbin/umediaserver` (com.webos.media) -> netbridge -> the C1's umediaserver. netbridge rebuilds
+  `load` from the URL alone (http/https only; app id, window id, headers and cookies are dropped, so sites that need cookies or a
+  referer will fail), accepts commands only for players it created, and does the videooutput steps itself when the decoder
+  port is known. It disconnects and unloads when the session ends. `W26_MEDIA_TRACE=1` logs payloads: tests only.
+- Result: a 1080p H.264 page video in `com.webos.app.tinybrowser` played off-screen and in exclusive mode. The DISPLAY capture
+  shows video with page text over it, so the transparent hole works as is. C1 UI restored, outputs disconnected.
+- Known gaps: the video always fills the screen, whatever size the page gives it; one video at a time on MAIN; seek and pause by hand
+  not tried; the full Web Browser app (jailed Chrome) not tried with video.
+- Not tested: sound, streaming sites (MSE: the app feeds data itself, not a URL), protected video (DRM).
 
 ## Plan
 

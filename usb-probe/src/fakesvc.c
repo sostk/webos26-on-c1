@@ -130,7 +130,7 @@ static void net_reply(LSHandle *sh, LSMessage *m, const char *body) {
 static bool net_call(LSHandle *sh, LSMessage *m, void *svc) {
   static char b[NET_MAX];
   const char *cat = LSMessageGetCategory(m), *met = LSMessageGetMethod(m), *from = LSMessageGetSenderServiceName(m);
-  bool sub = LSMessageIsSubscription(m);
+  bool sub = LSMessageIsSubscription(m) || !strcmp(met, "subscribe"); /* media: subscribe(mediaId) streams events */
   struct netreq *r = NULL; for (int i = 0; i < 128; i++) if (!net_req[i].id) { r = &net_req[i]; break; }
   if (!cat || !strcmp(cat, "/")) cat = "";
   int n = snprintf(b, sizeof b, "C %d %d %s %s/%s\n%s", net_next, sub, (const char *)svc, cat, met, LSMessageGetPayload(m));
@@ -200,6 +200,10 @@ static bool eula_call(LSHandle *sh, LSMessage *m, void *c) {
 static LSMethod sdx_methods[] = { N("send"), N("getServerUrl"), N("getServer"), N("getServerList"),
   N("getCountryCodePath"), N("getDeviceAuthenticationStatus"), { "getEulaDownloadStatus", eula_call, 0 }, { "requestEulaDownload", eula_call, 0 },
   { "cancelEulaDownload", eula_call, 0 }, { "start", ack, 0 }, { NULL, NULL, 0 } };
+static LSMethod media_methods[] = { N("load"), N("subscribe"), N("unsubscribe"), N("play"), N("pause"), N("seek"), N("unload"),
+  N("setPlayRate"), N("setVolume"), N("setAudioMute"), N("setUpdateInterval"), N("setUpdateIntervalKV"), N("selectTrack"),
+  N("notifyForeground"), N("notifyBackground"), N("preload"), N("setUri"), N("setProperty"), N("setSink"), N("attach"), /* the last ones: refused, but seen in the log */
+  N("registerPipeline"), N("unregisterPipeline"), N("acquire"), N("tryAcquire"), N("release"), N("notifyActivity"), { NULL, NULL, 0 } };
 static LSMethod fm_methods[] = { N("getFactoryOpt"), { NULL, NULL, 0 } };
 /* bridge one service with one method table (factorymanager: read-only model data) */
 static int one_main(const char *svc, LSMethod *t) {
@@ -249,6 +253,7 @@ int main(int argc, char **argv) {
   const char *me = basename(argv[0]);
   if (strstr(me, "connman")) return net_main();
   if (!strcmp(me, "sdx")) return one_main("com.webos.service.sdx", sdx_methods);
+  if (!strcmp(me, "umediaserver")) return one_main("com.webos.media", media_methods);
   if (strstr(me, "factorymanager")) return one_main("com.webos.service.factorymanager", fm_methods);
   const char *svc = "com.webos.service.tvpower", *state = "reporting state Active";
   const char *tv_cats[] = { "/", "/power", "/power2", NULL }, *mem_cats[] = { "/", NULL };
