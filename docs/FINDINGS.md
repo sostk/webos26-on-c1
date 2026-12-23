@@ -360,6 +360,17 @@ busy loop or plain repainting is not established (off-screen with the same overl
   this build or another of those modules. That only checks names: loading them is untested.
 - The stock kernel has CONFIG_KEXEC=y. Unknown: whether it is disabled at boot (`/proc/sys/kernel/kexec_load_disabled`), and whether
   the display, decoder and secure firmware survive a kexec. The firmware has no kexec tool.
+- **Prepared in `tools/kexec/`, tested only in QEMU**: `kexec-check.sh` (read-only check on the TV), `kexec-try.sh` (load/unload/go),
+  `init.c` (test system: logs to the stick, colour bars, restarts the TV), `build.sh`, `qemu-test.sh`.
+  - The stock kernel has no initrd support, so the test system runs straight from the FAT stick (`root=` + `init=`). That allows
+    a first try with LG's own unmodified kernel image.
+  - The new kernel's command line is an allowlist (memory layout, clock, console). Never pass on `mmcoops=` or `wdtlog=` (crash logs
+    written to the TV's flash) or `snapshot`/`resume=` (LG's fast start).
+  - QEMU, LG's 4.4.84 without kdriver: kexec into itself works with 4 cores, `result.txt` and `kernel.log` land on the stick, then it
+    restarts. After a forced crash the logs are complete too; that needed `syncfs` (`fsync` alone loses new files on FAT).
+  - QEMU, stock image as the target: starts through kexec, 4 cores up, then stops in kdriver at "unknown chip", as there is no
+    LG1212 there. So nothing is known yet about display, USB or secure firmware after a kexec on the TV.
+  - `kexec-check/` holds the TV's boot details and may contain its serial number: never commit it.
 - statx, clone3 and the time64 syscalls are not in this kernel; adding them could replace the glibc rebuild.
 
 ## Plan

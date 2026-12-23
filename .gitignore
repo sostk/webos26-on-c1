@@ -19,6 +19,9 @@ messages.*
 /tools/*
 !/tools/glibc/
 !/tools/kernel/
+!/tools/kexec/
+/tools/kexec/out/
+/tools/kexec/src/
 /tools/glibc/*
 !/tools/glibc/build.sh
 !/tools/glibc/patch-image.sh
@@ -28,3 +31,4 @@ messages.*
 configd.log
 *.ext4
 usb-probe/c1lib/
+kexec-check/
