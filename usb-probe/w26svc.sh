@@ -12,16 +12,26 @@ SYSTRIM=/usr/lib/libsystrim.so.3
 SHIM=/usr/lib/libw26c1shim.so
 GFX="$SHIM /usr/lib/libeglcompat.so /mnt/c1lib/libwayland-egl.so.0 /usr/lib/libw26es.so"   # libw26es: streaming video, see src/eswrap.c
 
-svc() {  # svc <name> <wait-seconds> <env/cmd...>
+T0=$(cut -d. -f1 /proc/uptime)
+at() { echo "[+$(( $(cut -d. -f1 /proc/uptime) - T0 )) s] $*"; }   # time since this script started, to see what is slow
+
+# svc <name> <wait-seconds> <env/cmd...>; wait 0: start it and go on, check it later with "alive"
+svc() {
   name=$1; wait=$2; shift 2
   $RUN "$@" > "$OUT/svc-$name.out" 2>&1 &
   eval "PID_$(echo $name | tr -c 'a-zA-Z0-9\n' _)=$!"
-  sleep "$wait"
-  if kill -0 $! 2>/dev/null; then echo "svc $name: running"; else wait $!; echo "svc $name: EXITED rc=$?"; tail -5 "$OUT/svc-$name.out" | sed 's/^/    /'; fi
+  [ "$wait" = 0 ] || alive "$wait" "$name"
+}
+alive() {  # alive <wait-seconds> <name...>
+  sleep "$1"; shift
+  for name; do
+    eval "pid=\$PID_$(echo $name | tr -c 'a-zA-Z0-9\n' _)"
+    if kill -0 $pid 2>/dev/null; then at "svc $name: running"; else wait $pid; at "svc $name: EXITED rc=$?"; tail -5 "$OUT/svc-$name.out" | sed 's/^/    /'; fi
+  done
 }
 oneshot() {  # oneshot <name> <cmd...>
   name=$1; shift
-  $RUN "$@" > "$OUT/svc-$name.out" 2>&1; echo "oneshot $name: rc=$?"
+  $RUN "$@" > "$OUT/svc-$name.out" 2>&1; at "oneshot $name: rc=$?"
 }
 
 mkdir -p $MNT/home/root/.cache $MNT/home/root/.data $MNT/home/root/.download $MNT/tmp/var/run/db8/mountpoints \
@@ -73,25 +83,31 @@ if [ -f "$HWJ" ]; then
 fi
 svc configd 2 LD_PRELOAD="$SYSTRIM:$SHIM" WEBOS_TARGET_DISTRO_VARIANT=normal /usr/sbin/configd
 svc systemprofile 2 LD_PRELOAD="$SHIM" /usr/sbin/systemprofile
-svc db8-maindb 3 LD_PRELOAD="/usr/lib/libjemalloc_mt.so.0:/lib/libpthread.so.0:$SHIM" /usr/sbin/mojodb-luna -c /etc/palm/db8/maindb.conf
+# epgdb (TV guide) is needed too: configurator registers kinds in it and never answers while it is missing, which cost
+# 2 x 50 s on every start.
+svc db8-maindb 0 LD_PRELOAD="/usr/lib/libjemalloc_mt.so.0:/lib/libpthread.so.0:$SHIM" /usr/sbin/mojodb-luna -c /etc/palm/db8/maindb.conf
 # accountdb (SettingsService registers a kind there and waits for it) and tempdb; both under /var/db in RAM
-svc db8-accountdb 2 LD_PRELOAD="/usr/lib/libjemalloc_mt.so.0:/lib/libpthread.so.0:$SHIM" /usr/sbin/mojodb-luna -c /etc/palm/db8/accountdb.conf
-svc db8-tempdb 2 LD_PRELOAD="/usr/lib/libjemalloc_mt.so.0:/lib/libpthread.so.0:$SHIM" /usr/sbin/mojodb-luna -c /etc/palm/db8/tempdb.conf
+svc db8-accountdb 0 LD_PRELOAD="/usr/lib/libjemalloc_mt.so.0:/lib/libpthread.so.0:$SHIM" /usr/sbin/mojodb-luna -c /etc/palm/db8/accountdb.conf
+svc db8-tempdb 0 LD_PRELOAD="/usr/lib/libjemalloc_mt.so.0:/lib/libpthread.so.0:$SHIM" /usr/sbin/mojodb-luna -c /etc/palm/db8/tempdb.conf
+svc db8-epgdb 0 LD_PRELOAD="/usr/lib/libjemalloc_mt.so.0:/lib/libpthread.so.0:$SHIM" /usr/sbin/mojodb-luna -c /etc/palm/db8/epgdb.conf
+alive 3 db8-maindb db8-accountdb db8-tempdb db8-epgdb
 # register db8 kinds/permissions (configurator is bus-activated), as configurator-db8.service does
-oneshot configurator-dbkinds timeout 60 /usr/bin/luna-send -n 1 -w 50000 -f palm://com.palm.configurator/run '{"types":["dbkinds","filecache"]}'
-oneshot configurator-dbperms timeout 60 /usr/bin/luna-send -n 1 -w 50000 -f palm://com.palm.configurator/run '{"types":["dbpermissions"]}'
+oneshot configurator-dbkinds timeout 30 /usr/bin/luna-send -n 1 -w 25000 -f palm://com.palm.configurator/run '{"types":["dbkinds","filecache"]}'
+oneshot configurator-dbperms timeout 30 /usr/bin/luna-send -n 1 -w 25000 -f palm://com.palm.configurator/run '{"types":["dbpermissions"]}'
+for n in dbkinds dbperms; do [ -s "$OUT/svc-configurator-$n.out" ] || echo "configurator $n: NO ANSWER (one of its databases is not running?)"; done
 # fake power service (reports "Active", never touches hardware) under the real tvpowerd path/role
 # fake memory manager (approves memory requests; the real memchute writes cgroups and kills processes)
 # fake service manager (sam asks it to start an app's prerequisite services before launching)
 # fake devicereset (factory-reset service: queries answered, resets ignored; replaces the real binary in the overlay)
 # fake utp.boot (bootd's boot-input request; no tuner access)
 for n in tvpowerd memchute servicemanager devicereset utp-dvb webos-connman-adapter factorymanager sdx umediaserver videooutputd; do cp "$MNT/usr/bin/fakesvc" "$MNT/usr/sbin/$n" && chmod 755 "$MNT/usr/sbin/$n"; done
-svc tvpower 1 /usr/sbin/tvpowerd
-svc memorymanager 1 /usr/sbin/memchute
-svc servicemanager 1 /usr/sbin/servicemanager
-svc devicereset 1 /usr/sbin/devicereset
-svc utp-boot 1 /usr/sbin/utp-dvb
-svc videooutput 1 W26_MEDIA_TRACE=${W26_MEDIA_TRACE:-0} /usr/sbin/videooutputd
+svc tvpower 0 /usr/sbin/tvpowerd
+svc memorymanager 0 /usr/sbin/memchute
+svc servicemanager 0 /usr/sbin/servicemanager
+svc devicereset 0 /usr/sbin/devicereset
+svc utp-boot 0 /usr/sbin/utp-dvb
+svc videooutput 0 W26_MEDIA_TRACE=${W26_MEDIA_TRACE:-0} /usr/sbin/videooutputd
+alive 1 tvpower memorymanager servicemanager devicereset utp-boot videooutput
 # network: webOS 26's connectionmanager/wifi calls go to the C1's own network service (src/netbridge.c).
 # W26_NET_RW=1 (default only in exclusive runs) allows changes: connecting really switches the TV's Wi-Fi.
 W26_NET_RW=${W26_NET_RW:-0} "$HERE/bin/netbridge" $MNT /usr/sbin/webos-connman-adapter PATH=/usr/bin:/bin:/usr/sbin:/sbin \
@@ -141,8 +157,8 @@ if [ "${W26_WAM:-0}" = 1 ]; then
   mkdir -p "$MNT/var/lib/wam" "$MNT/tmp/var/log"
   # WebAppMgr drops to user "wam"; let it reach the compositor socket and the shared runtime dir
   $RUN /bin/sh -c 'chmod 777 /tmp/xdg; chmod 777 /tmp/xdg/wayland-0 2>/dev/null; ls -la /tmp/xdg | head' > "$OUT/svc-wam-perms.out" 2>&1
-  svc webappmgr ${W26_WAM_WAIT:-15} LD_PRELOAD="$SYSTRIM $GFX" EGL_PLATFORM=wayland LS_ENABLE_UTF8=1 /bin/sh /etc/systemd/system/scripts/webapp-mgr.sh
+  svc webappmgr ${W26_WAM_WAIT:-3} LD_PRELOAD="$SYSTRIM $GFX" EGL_PLATFORM=wayland LS_ENABLE_UTF8=1 /bin/sh /etc/systemd/system/scripts/webapp-mgr.sh
 fi
 $RUN timeout 5 /usr/sbin/ls-monitor -l > "$OUT/bus-services.txt" 2>&1
-echo "services on the bus: $(grep -cE 'com\.' "$OUT/bus-services.txt")"
+at "services on the bus: $(grep -cE 'com\.' "$OUT/bus-services.txt")"
 grep -oE 'com\.(webos|palm|lge)\.[A-Za-z0-9_.]+' "$OUT/bus-services.txt" | sort -u | tr '\n' ' '; echo

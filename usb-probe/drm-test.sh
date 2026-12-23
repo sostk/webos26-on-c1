@@ -83,9 +83,10 @@ sh "$HERE/w26env.sh" run XDG_RUNTIME_DIR=/tmp/xdg LD_LIBRARY_PATH=/usr/lib/westo
    FAKEDRM_DEBUG=${FAKEDRM_DEBUG:-1} FAKEDRM_OFFSCREEN=${FAKEDRM_OFFSCREEN:-0} LD_PRELOAD="$PRELOAD" \
    /usr/bin/surface-manager $ARGS > "$OUT/surface-manager.out" 2>&1 &
 SMP=$!
-sleep 10
+# ready once its Wayland socket is there (at most 10 s), plus 2 s to see that it stays up
+n=0; while [ $n -lt 10 ] && [ ! -S $MNT/tmp/xdg/wayland-0 ] && kill -0 $SMP 2>/dev/null; do sleep 1; n=$((n+1)); done; sleep 2
 alive=no; kill -0 $SMP 2>/dev/null && alive=yes
-echo "surface-manager alive at 10s: $alive"
+echo "surface-manager alive: $alive (socket after ${n} s)"
 ls -la $MNT/tmp/xdg/
 
 if [ $alive = yes ]; then

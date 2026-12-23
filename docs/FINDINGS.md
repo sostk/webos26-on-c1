@@ -135,6 +135,10 @@ Source files (sha256):
   `mojodb-luna` for accountdb and tempdb, and a reply from `com.webos.service.devicereset` (LG's
   factory-reset service; `fakesvc` answers queries, ignores resets, and replaces the real binary in the
   overlay; the real one is a `static` service, so the hub never bus-activates it).
+- **Slow start, about 100 s of it a mistake of mine**: configurator also registers kinds in `com.webos.epgdb` (TV guide). That database
+  was not started, so both configurator calls gave no answer until their 50 s limit. In QEMU: 101 s without epgdb, 1 s with it (about
+  5 MB of RAM). `w26svc.sh` starts it now, starts services that don't depend on each other together, and logs the time of each step
+  (`[+N s]`). Not measured on the TV yet. Two of LG's permission files (storagestatistics, ruleengine) are refused as invalid.
 - `settingsCacheValidator` deletes cache files whose checksum does not validate (copied C1 files are
   rejected); SettingsService then rewrites its own after loading `/etc/palm/defaultSettings.json`
   (16230 records).
