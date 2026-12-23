@@ -38,6 +38,7 @@ cleanup() {
   [ -n "$SMP" ] && { kill $SMP 2>/dev/null; sleep 1; kill -9 $SMP 2>/dev/null; }
   cp $MNT/tmp/var/log/weston.log "$OUT/weston.log" 2>/dev/null
   sh "$HERE/w26env.sh" down
+  [ "$W26_STREAM" = 1 ] && sh "$HERE/c1role.sh" remove
   if [ -n "$C1_STOPPED" ]; then
     echo "restoring C1 UI: $C1_STOPPED"
     for u in $C1_STOPPED; do systemctl start $u; sleep 2; echo "  $u: $(systemctl is-active $u)"; done
@@ -51,6 +52,8 @@ trap cleanup EXIT
 trap 'exit 1' INT TERM HUP
 
 sh "$HERE/w26env.sh" up || { echo "env up failed"; exit 1; }
+# streaming video: temporary permission on the C1's bus for bin/esplayer, removed in cleanup (opt-in)
+[ "$W26_STREAM" = 1 ] && sh "$HERE/c1role.sh" add
 
 INI=$MNT/tmp/weston-drm.ini
 sed -e 's/^backend=.*/backend=drm-backend.so/' -e '/^init-sleep/d' "$MNT/usr/share/weston/weston.ini" > "$INI"

@@ -333,14 +333,18 @@ busy loop or plain repainting is not established (off-screen with the same overl
   outside the page.
 - Known gaps: one video at a time (sink MAIN); `registerPipeline` is refused (no visible effect); the frame rate told to videooutput is
   always 30.
-- Streaming sites (MSE) do not use this service: the browser feeds data to `StarfishMediaAPIs` (libplayerAPIs.so.1, in-process). The C1
-  has its own libplayerAPIs with most of the same methods, so a shim in the chroot plus a helper on the C1 side is the likely route.
-- **Streaming bridge, built but not working yet**: `src/eswrap.c` (preloaded into the browser engine) sends the 23 StarfishMediaAPIs
-  calls it uses to `src/esplayer.c`, a C1-side process started by netbridge that calls the C1's own libplayerAPIs (all 23 exist
-  there). The browser does reach the helper. The library's constructor then calls exit(0): `ResourceManagerClient create failed`,
-  most likely because the C1's hub has no role for the helper's path. Fix to try, with the user's OK: a role for esplayer in the C1's
-  developer directory (`/var/luna-service2-dev`, on flash; use a RAM copy mounted over it) and `ls-control scan-volatile-dirs`.
-- Not tested: sound, streaming sites (MSE), protected video (DRM), real internet video, frame-rate smoothness.
+- **Streaming (MSE) works on the panel** (opt-in `W26_STREAM=1`): 1080p H.264 fed in 256 KB pieces, boxed, pause and seek, checked by DISPLAY
+  captures in tinybrowser. `src/eswrap.c` (preloaded into the browser engine) sends the 23 StarfishMediaAPIs calls it uses over
+  `/tmp/w26-es.sock` to `src/esplayer.c`, one C1-side process per stream, started by netbridge, which calls the C1's own libplayerAPIs.
+  - It needs the C1 player's environment (LD_LIBRARY_PATH, GST_*), copied from the running starfish-media-pipeline.
+  - It needs a role on the C1's bus, else the library calls exit(0) (`ResourceManagerClient create failed`). `c1role.sh` adds one with
+    the user's OK: a RAM copy mounted over `/var/luna-service2-dev`, `ls-control scan-volatile-dirs`, undone in cleanup or by a
+    restart. If a run is killed hard, run `c1role.sh remove`. Checked: 122 apps and Homebrew Channel registered before and after.
+  - The window id is removed and the app id replaced; Feed's address is replaced by the helper's own buffer.
+  - Before real sites: esplayer runs as root on data from the web and should lose privileges; `/tmp/w26-es.sock` is open to every
+    program in the chroot; event 44 carries binary data that is passed on as text.
+- Not tested: sound, real sites (YouTube uses VP9/AV1 and changes quality while playing), streaming in the full Web Browser (its jail),
+  protected video (DRM), frame-rate smoothness.
 
 ## Plan
 

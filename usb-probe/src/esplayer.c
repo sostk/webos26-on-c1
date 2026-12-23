@@ -1,5 +1,5 @@
 /* esplayer: runs on the C1 (not in the chroot), one per playing stream, started by netbridge. fd 3: webOS 26 side (esproto.h);
- * fd 4: control lines to netbridge ("L <media id> <window id>", "V <event text>"). Drives the C1's own StarfishMediaAPIs.
+ * fd 4: control lines to netbridge ("L <media id> <window id>", "P <decoder port text>", "V <video info text>"). Drives the C1's own StarfishMediaAPIs.
  * Built against the C1's libc (see build.sh). Texts are rebuilt or edited: app id and window id never reach the C1's compositor. */
 #include <errno.h>
 #include <pthread.h>
@@ -31,7 +31,8 @@ static void put(int op, int a, long long num, const char *t) {
 static void ctl(const char *k, const char *s) { static char b[4000]; int n = snprintf(b, sizeof b, "%s %s\n", k, s); if (n >= (int)sizeof b) return; for (int i = 2; i < n - 1; i++) if (b[i] == '\n') b[i] = ' '; write(4, b, n); }
 static void cb(int type, long long num, const char *s, void *d) {
   (void)d; if (trace) fprintf(stderr, "esplayer: event %d %lld %.700s\n", type, num, s ? s : "");
-  if (s && strstr(s, "width")) ctl("V", s);
+  if (s && strstr(s, "\"VDEC\"") && strstr(s, "portNumber")) ctl("P", strstr(s, "\"VDEC\"")); /* decoder granted */
+  if (s && strstr(s, "\"width\"")) ctl("V", s);
   put(OP_EVENT, type, num, s);
 }
 static void str(const char *j, const char *key, char *o, size_t max) { /* simple string value */
@@ -44,8 +45,9 @@ static int load(char *t) {
   char *p = *app ? strstr(t, app) : NULL;
   if (p) { *p = 0; snprintf(b, sizeof b, "%s" APP "%s", t, p + strlen(app)); } else snprintf(b, sizeof b, "%s", t);
   if (trace) fprintf(stderr, "esplayer: load %.1800s\n", b);
-  int r = S(4LoadEPKcPFvixS1_PvES2_)(obj, b, cb, NULL); const char *id = S(10getMediaIDEv)(obj); char l[160];
-  snprintf(l, sizeof l, "%.40s %s", id && *id ? id : "-", *win ? win : "-"); ctl("L", l); return r;
+  const char *id = S(10getMediaIDEv)(obj); char l[160]; /* known since the constructor */
+  snprintf(l, sizeof l, "%.39s %s", id && *id ? id : "-", *win ? win : "-"); ctl("L", l);
+  return S(4LoadEPKcPFvixS1_PvES2_)(obj, b, cb, NULL);
 }
 static long num(const char *t, const char *key, int *have) { const char *p = strstr(t, key); if (have) *have = !!p; if (!p) return 0; p += strlen(key); p += strspn(p, " :\""); return strtol(p, NULL, 10); }
 static void feed(const char *t, char *d, unsigned n) {

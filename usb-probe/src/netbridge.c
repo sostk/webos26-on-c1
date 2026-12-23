@@ -12,6 +12,7 @@
  * from bridge "R <id> <reply json>" (last=0) or "E <id> <reply json>" (request finished).
  */
 #define _GNU_SOURCE
+#include <dirent.h>
 #include <errno.h>
 #include <fcntl.h>
 #include <poll.h>
@@ -243,6 +244,19 @@ static int es_listen(const char *root) {
   if (f < 0 || bind(f, (void *)&a, sizeof a) || listen(f, 4)) { perror("netbridge: streaming socket"); return -1; }
   chmod(a.sun_path, 0777); return f; /* the browser does not run as root */
 }
+static void es_env(void) { /* same library and plugin paths as the C1's own player process */
+  DIR *d = opendir("/proc"); struct dirent *x; char p[300], c[32]; static char b[16384];
+  while (d && (x = readdir(d))) {
+    if (*x->d_name < '0' || *x->d_name > '9') continue;
+    snprintf(p, sizeof p, "/proc/%s/comm", x->d_name); int f = open(p, O_RDONLY); if (f < 0) continue;
+    ssize_t n = read(f, c, sizeof c - 1); close(f); if (n <= 0 || strncmp((c[n] = 0, c), "starfish-media-", 15)) continue;
+    snprintf(p, sizeof p, "/proc/%s/root", x->d_name); n = readlink(p, c, sizeof c); if (n != 1) continue; /* not one inside the chroot */
+    snprintf(p, sizeof p, "/proc/%s/environ", x->d_name); if ((f = open(p, O_RDONLY)) < 0) continue;
+    n = read(f, b, sizeof b - 1); close(f); if (n <= 0) continue;
+    b[n] = 0; for (char *s = b; s < b + n; s += strlen(s) + 1) if (!strncmp(s, "GST_", 4) || !strncmp(s, "LD_", 3) || !strncmp(s, "HOME=", 5)) putenv(s);
+    break;
+  }
+}
 static void es_accept(int lf) {
   int c = accept4(lf, NULL, NULL, SOCK_CLOEXEC), p[2]; struct esp *e = NULL; if (c < 0) return;
   for (int i = 0; i < 4; i++) if (!ES[i].pid) { e = &ES[i]; break; }
@@ -250,7 +264,7 @@ static void es_accept(int lf) {
   pid_t pid = fork();
   if (pid == 0) {
     prctl(PR_SET_PDEATHSIG, SIGTERM); signal(SIGTERM, SIG_DFL); int x = fcntl(c, F_DUPFD, 10), y = fcntl(p[1], F_DUPFD, 10); dup2(x, 3); dup2(y, 4); close(x); close(y);
-    execl(es_bin, "esplayer", (char *)NULL); perror("netbridge: esplayer"); _exit(127);
+    es_env(); execl(es_bin, "esplayer", (char *)NULL); perror("netbridge: esplayer"); _exit(127);
   }
   close(c); close(p[1]); if (pid < 0) { close(p[0]); return; }
   memset(e, 0, sizeof *e); e->pid = pid; e->ctl = p[0]; fcntl(p[0], F_SETFL, O_NONBLOCK); fprintf(stderr, "netbridge: streaming player started\n");
@@ -266,7 +280,19 @@ static void es_line(struct esp *e, char *l) {
     if (!m) return;
     memset(m, 0, sizeof *m); m->port = -1; strcpy(m->id, id); strcpy(e->id, id); fprintf(stderr, "netbridge: streaming player ready\n");
     if (*w != '-') { int n = snprintf(b, sizeof b, "W 0 %s %s", id, w); send(sock, b, n, MSG_NOSIGNAL); }
-  } else if (*l == 'V' && *e->id) { struct media *m = mfind(e->id); if (m) mdisplay(m, l + 2); }
+  } else if (*l == 'P' && *e->id) {
+    struct media *m = mfind(e->id); const char *q = strstr(l, "\"portNumber\":"); char v[100];
+    if (m && q) { snprintf(v, sizeof v, "\"vdec_ch\":%d,\"width\":1920,\"height\":1080", atoi(q + 13)); mdisplay(m, v); } /* real size follows */
+  } else if (*l == 'V' && *e->id) {
+    struct media *m = mfind(e->id); const char *q; int w = 0, h = 0, f = 30; char p[400];
+    if ((q = strstr(l, "\"width\":"))) w = atoi(q + 8);
+    if ((q = strstr(l, "\"height\":"))) h = atoi(q + 9);
+    if ((q = strstr(l, "\"frameRate\":")) && atoi(q + 12) > 0) f = atoi(q + 12);
+    if (m && m->port >= 0 && w > 0 && h > 0) {
+      snprintf(p, sizeof p, "{\"sink\":\"MAIN\",\"contentType\":\"media\",\"frameRate\":%d,\"width\":%d,\"height\":%d,\"scanType\":\"progressive\",\"context\":\"%s\"}", f, w, h, m->id); say(VO "/setVideoData", p);
+      if (*m->win) say(VO "/display/setDisplayWindow", m->win);
+    }
+  }
   else if (*l == 'Q') es_done(e);
 }
 static void es_pump(struct esp *e) {
