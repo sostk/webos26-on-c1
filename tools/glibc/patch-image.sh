@@ -2,10 +2,11 @@
 # Swap the kernel-4.4-capable glibc into a copy of the webOS 26 rootfs and repack it for the C1.
 # Original extracted rootfs is left untouched (copy is made with hardlinks, glibc files replaced).
 set -euo pipefail
-G=$(cd "$(dirname "$0")" && pwd)/install
-ORIG=/home/sostk/Desktop/firmware/webos26-o22/rootfs
-WORK=/home/sostk/Desktop/firmware/webos26-o22/rootfs-k44
-OUT=/home/sostk/Desktop/firmware/usb-probe/webos26-rootfs-k44.sqfs
+TOP=$(cd "$(dirname "$0")/../.." && pwd)
+G=$TOP/tools/glibc/install
+ORIG=$TOP/webos26-o22/rootfs
+WORK=$TOP/webos26-o22/rootfs-k44
+OUT=$TOP/usb-probe/webos26-rootfs-k44.sqfs
 
 [ -f "$G/lib/libc.so.6" ] || { echo "run build.sh first"; exit 1; }
 rm -rf "$WORK"; cp -al "$ORIG" "$WORK"

@@ -1,9 +1,10 @@
 # Allowlist: only our own scripts, sources, patches, docs and text logs are tracked.
 # Firmware downloads, extracted rootfs trees (GBs), squashfs images, glibc source/build and
-# built ARM binaries stay local (rebuild with usb-probe/build.sh, tools/glibc/build.sh, patch-image.sh).
+# built ARM binaries stay local (rebuild with make-firmware.sh).
 /*
 !/.gitignore
 !/README.md
+!/make-firmware.sh
 !/docs/
 !/usb-probe/
 !/tools/

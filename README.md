@@ -7,6 +7,7 @@ from a USB stick, without flashing anything. **Findings, status and plan: [docs/
 
 | Path | What |
 |---|---|
+| `make-firmware.sh` | Builds the USB stick contents from LG's firmware downloads |
 | `docs/FINDINGS.md` | Everything learned so far, status table, plan |
 | `usb-probe/` | Everything that goes on the USB stick / runs on the TV |
 | `usb-probe/src/` | C sources for the on-TV helpers (see below) |
@@ -28,22 +29,24 @@ github.com/openlgtv/epk2extract), built binaries in `usb-probe/bin/`.
 | `fakesvc.c` | stand-in services, role by install name: `tvpowerd` (power "Active", never acts on power requests), `memchute` (memory manager, approves requests, no cgroups/kills), `servicemanager` (prerequisite services "launched") |
 | `nullsafe.c` | debug preload: `strlen(NULL)` → 0 (LG compositor logs a NULL string) |
 | `qmltest.c` | header-less QML viewer (QQuickView or QQmlApplicationEngine) against webOS 26 Qt |
+| `netbridge.c` | runs outside the chroot; passes an allowlist of network, agreements and media calls to the C1's own services |
+| `eswrap.c`, `esplayer.c` | streaming (MSE) video: browser-side stand-in for LG's player library, and the C1-side player it talks to |
 | `gfxtest.c` | EGL pbuffer and plugin-load probe |
 
-## Rebuilding
+## Building
+
+No LG firmware is in this repo. Download the two files yourself (names and SHA-256 are in `docs/FINDINGS.md`), then:
 
 ```sh
-# 1. glibc for kernel 4.4 (needs gcc-arm-linux-gnueabi, glibc-2.39 source in tools/glibc/)
-tools/glibc/build.sh
-# 2. patched rootfs image (needs the extracted webOS 26 rootfs in webos26-o22/rootfs)
-tools/glibc/patch-image.sh          # -> usb-probe/webos26-rootfs-k44.sqfs
-# 3. on-TV helpers
-usb-probe/build.sh                  # -> usb-probe/bin/
+./make-firmware.sh "ReNEW26@22_O22_43.22.27.zip" C1_03.53.45.zip
 ```
+
+It unpacks the firmware with epk2extract, builds glibc 2.39 for kernel 4.4, makes the squashfs images and builds the on-TV programs.
+The C1 file is optional: without it, streaming video (`esplayer`) is skipped. Needed packages are listed at the top of the script.
 
 ## Running on the TV (root shell)
 
-Copy `usb-probe/` to the stick (with `webos26-rootfs-k44.sqfs` and `bin/`), then on the TV, in the stick folder:
+Copy `usb-probe/` to the stick (with the `.sqfs` images and `bin/`), then on the TV, in the stick folder:
 
 ```sh
 sh drm-test.sh diag                       # webOS 26 compositor on fake DRM, C1 UI keeps running
@@ -51,4 +54,6 @@ CLIENT=qmlwin sh drm-test.sh exclusive    # C1 UI stopped, webOS 26 compositor +
 W26_FIRSTUSE=1 CLIENT=sam SECS=60 sh drm-test.sh diag   # + core services (w26svc.sh); sam launches the Flutter system UI and home
 ```
 
-Logs land in `drm-<mode>-<time>/` on the stick. Nothing is written to the TV's flash; a reboot clears everything.
+Logs land in `drm-<mode>-<time>/` on the stick. The scripts are written not to touch the TV's flash; a reboot clears everything.
+
+Experimental, for a rooted TV you own, at your own risk. Not affiliated with LG.
