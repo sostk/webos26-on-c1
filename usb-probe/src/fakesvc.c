@@ -16,6 +16,10 @@
  *   /usr/sbin/factorymanager -> com.webos.service.factorymanager: getFactoryOpt only, answered by the C1 (netbridge).
  * Built against webOS 26's libluna-service2 + glib without headers (prototypes below).
  */
+#include <sys/socket.h>
+#include <sys/stat.h>
+#include <sys/un.h>
+#include <unistd.h>
 #include <stdbool.h>
 #include <stdio.h>
 #include <string.h>
@@ -150,13 +154,14 @@ static bool net_cancel(LSHandle *sh, LSMessage *m, void *c) {
   loc_cancel(t);
   return true;
 }
+static void med_reply(int, const char *);
 static int net_in(int fd, int cond, void *loop) {
   static char b[NET_MAX + 64]; (void)cond;
   ssize_t n = recv(fd, b, sizeof b - 1, 0);
   if (n <= 0) { g_main_loop_quit(loop); return 0; }
   b[n] = 0; char k; int id, off = 0;
   if (sscanf(b, "%c %d %n", &k, &id, &off) < 2 || !off) return 1;
-  for (int i = 0; i < 128; i++) if (net_req[i].id == id) { net_reply(net_req[i].sh, net_req[i].m, b + off); if (k == 'E') net_end(&net_req[i]); break; }
+  for (int i = 0; i < 128; i++) if (net_req[i].id == id) { med_reply(id, b + off); net_reply(net_req[i].sh, net_req[i].m, b + off); if (k == 'E') net_end(&net_req[i]); break; }
   return 1;
 }
 #define N(x) { x, net_call, 0 }
@@ -200,7 +205,95 @@ static bool eula_call(LSHandle *sh, LSMessage *m, void *c) {
 static LSMethod sdx_methods[] = { N("send"), N("getServerUrl"), N("getServer"), N("getServerList"),
   N("getCountryCodePath"), N("getDeviceAuthenticationStatus"), { "getEulaDownloadStatus", eula_call, 0 }, { "requestEulaDownload", eula_call, 0 },
   { "cancelEulaDownload", eula_call, 0 }, { "start", ack, 0 }, { NULL, NULL, 0 } };
-static LSMethod media_methods[] = { N("load"), N("subscribe"), N("unsubscribe"), N("play"), N("pause"), N("seek"), N("unload"),
+/* media: tie the player to the page's video window. The compositor then sends its size and position to videooutput. */
+void *dlopen(const char *, int); void *dlsym(void *, const char *);
+static struct { void *dpy, *foreign; int (*roundtrip)(void *), (*flush)(void *), (*dispatch)(void *);
+  void *(*ctor)(void *, unsigned, const void *, ...); void (*msg)(void *, unsigned, ...); void (*destroy)(void *); const void *imp_if, *for_if, *reg_if; } wl;
+static struct wlvid { char id[40], win[64]; void *imp; } wlv[8];
+static char wl_pending[128][64]; /* load request slot -> window id */
+static void wl_glob(void *d, void *reg, unsigned name, const char *ifc, unsigned ver) {
+  (void)d; (void)ver; static void *(*bind)(void *, unsigned, const void *, unsigned, ...);
+  if (strcmp(ifc, "wl_webos_foreign")) return;
+  if (!bind) bind = dlsym(NULL, "wl_proxy_marshal_constructor_versioned");
+  if (bind) wl.foreign = bind(reg, 0, wl.for_if, 1u, name, ifc, 1u, NULL);
+}
+static void wl_globrm(void *d, void *r, unsigned n) { (void)d; (void)r; (void)n; }
+static int wl_in(int fd, int cond, void *c) { (void)fd; (void)c; if (cond & 16 || wl.dispatch(wl.dpy) < 0) { fprintf(stderr, "media: compositor gone\n"); wl.foreign = NULL; return 0; } return 1; }
+static bool wl_start(void) {
+  static bool tried; if (tried) return wl.foreign; 
+  void *(*conn)(const char *); int (*getfd)(void *); int (*listen)(void *, void (**)(void), void *);
+  if (!dlopen("libwayland-client.so.0", 0x102) || !dlopen("libwayland-webos-client.so.1", 0x102)) { fprintf(stderr, "media: no wayland libs\n"); return false; }
+  conn = dlsym(NULL, "wl_display_connect"); getfd = dlsym(NULL, "wl_display_get_fd"); listen = dlsym(NULL, "wl_proxy_add_listener");
+  wl.roundtrip = dlsym(NULL, "wl_display_roundtrip"); wl.flush = dlsym(NULL, "wl_display_flush"); wl.dispatch = dlsym(NULL, "wl_display_dispatch");
+  wl.ctor = dlsym(NULL, "wl_proxy_marshal_constructor"); wl.msg = dlsym(NULL, "wl_proxy_marshal"); wl.destroy = dlsym(NULL, "wl_proxy_destroy");
+  wl.reg_if = dlsym(NULL, "wl_registry_interface"); wl.for_if = dlsym(NULL, "wl_webos_foreign_interface"); wl.imp_if = dlsym(NULL, "wl_webos_imported_interface");
+  if (!conn || !getfd || !listen || !wl.roundtrip || !wl.flush || !wl.dispatch || !wl.ctor || !wl.msg || !wl.destroy || !wl.reg_if || !wl.for_if || !wl.imp_if) { fprintf(stderr, "media: wayland symbols missing\n"); return false; }
+  if (!(wl.dpy = conn(NULL))) { fprintf(stderr, "media: cannot reach the compositor\n"); return false; }
+  tried = true;
+  static void (*l[])(void) = { (void (*)(void))wl_glob, (void (*)(void))wl_globrm };
+  void *reg = wl.ctor(wl.dpy, 1, wl.reg_if, NULL); listen(reg, l, NULL); wl.roundtrip(wl.dpy);
+  fprintf(stderr, "media: video window protocol %s\n", wl.foreign ? "ready" : "MISSING"); fflush(stderr);
+  if (wl.foreign) g_unix_fd_add(getfd(wl.dpy), 1 | 16, wl_in, NULL);
+  return wl.foreign;
+}
+static void js(const char *j, const char *key, char *o, size_t max) { /* plain string value: ids only */
+  char k[40]; snprintf(k, sizeof k, "\"%s\"", key); const char *p = strstr(j, k); *o = 0; if (!p) return;
+  p += strlen(k); while (*p == ' ' || *p == ':') p++; if (*p++ != '"') return;
+  size_t n = strcspn(p, "\"\\"); if (p[n] != '"' || n >= max) return; memcpy(o, p, n); o[n] = 0;
+}
+static void vid_attach(const char *id, const char *win) {
+  if (!*id || !*win || !wl_start()) return;
+  for (int i = 0; i < 8; i++) if (!wlv[i].imp) {
+    wlv[i].imp = wl.ctor(wl.foreign, 2, wl.imp_if, NULL, win, 0u); if (!wlv[i].imp) return;
+    wl.msg(wlv[i].imp, 2, id); wl.flush(wl.dpy); snprintf(wlv[i].id, 40, "%s", id);
+    fprintf(stderr, "media: attached a player to window %s\n", win); fflush(stderr); return; }
+}
+static void vid_detach(const char *id) {
+  for (int i = 0; i < 8; i++) if (wlv[i].imp && !strcmp(wlv[i].id, id)) {
+    if (wl.foreign) { wl.msg(wlv[i].imp, 4); wl.msg(wlv[i].imp, 1); wl.destroy(wlv[i].imp); wl.flush(wl.dpy); }
+    memset(&wlv[i], 0, sizeof wlv[i]); }
+}
+static bool med_load(LSHandle *sh, LSMessage *m, void *svc) {
+  char w[64]; js(LSMessageGetPayload(m), "windowId", w, sizeof w); int slot = net_next % 128;
+  snprintf(wl_pending[slot], 64, "%s", w); return net_call(sh, m, svc);
+}
+static bool med_unload(LSHandle *sh, LSMessage *m, void *svc) { char id[40]; js(LSMessageGetPayload(m), "mediaId", id, sizeof id); vid_detach(id); return net_call(sh, m, svc); }
+static void med_reply(int id, const char *body) {
+  char *w = wl_pending[id % 128], mid[40]; if (!*w) return;
+  js(body, "mediaId", mid, sizeof mid); vid_attach(mid, w); *w = 0;
+}
+/* videooutput stand-in (as /usr/sbin/videooutputd): hands the compositor's window requests to our media service */
+/* private link between the two stand-ins (the hub refuses methods it does not know); root only */
+#define VO_SOCK "/tmp/w26-vo.sock"
+static int vo_sock(bool server) {
+  struct sockaddr_un a = { .sun_family = AF_UNIX, .sun_path = VO_SOCK }; int f = socket(AF_UNIX, SOCK_DGRAM | SOCK_CLOEXEC | SOCK_NONBLOCK, 0); if (f < 0) return -1;
+  if (server) { unlink(VO_SOCK); mode_t u = umask(0177); int e = bind(f, (void *)&a, sizeof a); umask(u); if (e) { perror("media: window socket"); close(f); return -1; } }
+  else if (connect(f, (void *)&a, sizeof a)) { close(f); return -1; }
+  return f;
+}
+static int vo_in(int fd, int cond, void *c) {
+  (void)cond; (void)c; char p[2048], b[2200]; ssize_t n = recv(fd, p, sizeof p - 1, 0); if (n <= 0) return 1; p[n] = 0;
+  *wl_pending[net_next % 128] = 0; n = snprintf(b, sizeof b, "C %d 0 com.webos.media /w26window\n%s", net_next++, p);
+  if (n < (int)sizeof b) send(net_fd, b, n, MSG_NOSIGNAL);
+  return 1;
+}
+static bool vo_call(LSHandle *sh, LSMessage *m, void *c) {
+  (void)c; const char *met = LSMessageGetMethod(m), *in = LSMessageGetPayload(m), *t = getenv("W26_MEDIA_TRACE");
+  fprintf(stderr, "videooutput: %s%s%.600s\n", met, t && *t == '1' ? " " : "", t && *t == '1' ? in : ""); fflush(stderr);
+  LSError e; LSErrorInit(&e); char ctx[40]; js(in, "context", ctx, sizeof ctx);
+  if (!strcmp(met, "setDisplayWindow") && *ctx) {
+    char p[2048]; const char *b = strchr(in, '{'); int n = b ? snprintf(p, sizeof p, "{\"mediaId\":\"%s\",%s", ctx, b + 1) : 0;
+    if (n > 0 && n < (int)sizeof p) { int f = vo_sock(false); if (f < 0 || send(f, p, n, MSG_NOSIGNAL) < 0) perror("videooutput: window"); if (f >= 0) close(f); }
+  }
+  if (LSMessageIsSubscription(m) && !LSSubscriptionAdd(sh, met, m, &e)) { LSErrorPrint(&e, stderr); LSErrorFree(&e); }
+  char o[200]; snprintf(o, sizeof o, "{\"returnValue\":true,\"subscribed\":%s,\"context\":\"%s\"}", LSMessageIsSubscription(m) ? "true" : "false", ctx); net_reply(sh, m, o);
+  return true;
+}
+#define V(x) { x, vo_call, 0 }
+static LSMethod vo_methods[] = { V("register"), V("unregister"), V("connect"), V("disconnect"), V("getStatus"), V("setVideoData"), V("blankVideo"),
+  V("getVideoLimits"), V("getOutputCapabilities"), V("getSupportedResolutions"), V("getParam"), V("setParam"), { NULL, NULL, 0 } };
+static LSMethod vo_disp[] = { V("setDisplayWindow"), V("setCompositing"), V("setDisplayResolution"), V("setDisplayWindowProperty"), V("getApplyDoneWindowRegion"), { NULL, NULL, 0 } };
+static LSMethod media_methods[] = {  { "load", med_load, 0 }, { "unload", med_unload, 0 }, N("subscribe"), N("unsubscribe"), N("play"), N("pause"), N("seek"),
   N("setPlayRate"), N("setVolume"), N("setAudioMute"), N("setUpdateInterval"), N("setUpdateIntervalKV"), N("selectTrack"),
   N("notifyForeground"), N("notifyBackground"), N("preload"), N("setUri"), N("setProperty"), N("setSink"), N("attach"), /* the last ones: refused, but seen in the log */
   N("registerPipeline"), N("unregisterPipeline"), N("acquire"), N("tryAcquire"), N("release"), N("notifyActivity"), { NULL, NULL, 0 } };
@@ -214,6 +307,7 @@ static int one_main(const char *svc, LSMethod *t) {
   if (!net_cat(sh, "/", t, svc)) return 1;
   if (!LSSubscriptionSetCancelFunction(sh, net_cancel, NULL, &e) || !LSGmainAttach(sh, loop, &e)) { LSErrorPrint(&e, stderr); return 1; }
   g_unix_fd_add(net_fd, 1 | 16, net_in, loop);
+  if (t == media_methods) { int f = vo_sock(true); if (f >= 0) g_unix_fd_add(f, 1, vo_in, NULL); }
   fprintf(stderr, "net: registered %s\n", svc); fflush(stderr);
   g_main_loop_run(loop); return 0;
 }
@@ -261,12 +355,14 @@ int main(int argc, char **argv) {
   if (strstr(me, "servicemanager")) { svc = "com.webos.service.servicemanager"; state = "reporting prerequisite services as launched"; cats = mem_cats; tbl = sm_methods; }
   if (strstr(me, "utp-dvb")) { svc = "com.webos.service.utp.boot"; state = "acknowledging boot input requests"; cats = mem_cats; tbl = utp_methods; }
   if (strstr(me, "devicereset")) { svc = "com.webos.service.devicereset"; state = "answering queries, ignoring all reset requests"; cats = mem_cats; tbl = dr_methods; }
+  if (strstr(me, "videooutputd")) { svc = "com.webos.service.videooutput"; state = "passing video windows on"; cats = mem_cats; tbl = vo_methods; }
   if (strstr(me, "memchute")) { svc = "com.webos.memorymanager"; state = "approving all memory requests"; cats = mem_cats; tbl = mem_methods; }
   LSError e; LSErrorInit(&e);
   LSHandle *sh = NULL;
   if (!LSRegister(svc, &sh, &e)) { LSErrorPrint(&e, stderr); return 1; }
   for (int i = 0; cats[i]; i++)
     if (!LSRegisterCategory(sh, cats[i], tbl, NULL, NULL, &e)) { LSErrorPrint(&e, stderr); LSErrorFree(&e); LSErrorInit(&e); }
+  if (tbl == vo_methods && !LSRegisterCategory(sh, "/display", vo_disp, NULL, NULL, &e)) { LSErrorPrint(&e, stderr); return 1; }
   GMainLoop *loop = g_main_loop_new(NULL, 0);
   if (!LSGmainAttach(sh, loop, &e)) { LSErrorPrint(&e, stderr); return 1; }
   fprintf(stderr, "fakesvc: registered %s (as %s), %s\n", svc, me, state); fflush(stderr);

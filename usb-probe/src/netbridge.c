@@ -54,11 +54,11 @@ static const char *const RW[] = {
 /* media: com.webos.media runs on the C1's hardware decoder. Web addresses only, and only pipelines created through this bridge. */
 static const char *const MEDIA[] = { "/load", "/subscribe", "/unsubscribe", "/play", "/pause", "/seek", "/unload", "/setPlayRate",
   "/setVolume", "/setAudioMute", "/setUpdateInterval", "/setUpdateIntervalKV", "/selectTrack", "/notifyForeground",
-  "/notifyBackground", NULL };
+  "/notifyBackground", "/w26window", NULL }; /* w26window: from our videooutputd stand-in, never sent on */
 #define MS "com.webos.media"
 #define VO "luna://com.webos.service.videooutput"
 #define MAPP "com.webos.app.w26media"
-static struct media { char id[40]; pid_t reg; int port; } M[8];
+static struct media { char id[40], win[400]; pid_t reg; int port; } M[8];
 static volatile sig_atomic_t quit;
 static void on_term(int s) { (void)s; quit = 1; }
 static int in(const char *const *l, const char *k) { for (; *l; l++) if (!strcmp(*l, k)) return 1; return 0; }
@@ -76,9 +76,9 @@ static void drop(struct req *r) {
   if (r->pid > 0) { kill(r->pid, SIGTERM); waitpid(r->pid, NULL, 0); }
   close(r->fd); free(r->buf); memset(r, 0, sizeof *r);
 }
-static int jstr(const char *, const char *, char *, size_t); static struct media *mfind(const char *); static void mclose(struct media *, int);
+static int jstr(const char *, const char *, char *, size_t); static struct media *mfind(const char *); static void mclose(struct media *, int); static void mwindow(struct media *, const char *);
 static void start(int id, int sub, const char *svc, const char *path, const char *payload) {
-  static char mb[9000]; int isload = 0, media = !strcmp(svc, MS);
+  static char mb[40000]; int isload = 0, media = !strcmp(svc, MS);
   if (media) {
     const char *t = getenv("W26_MEDIA_TRACE"); if (t && *t == '1') fprintf(stderr, "trace: %s %.1500s\n", path, payload); /* tests only */
     char u[8192], mid[40]; const char *f;
@@ -87,12 +87,18 @@ static void start(int id, int sub, const char *svc, const char *path, const char
       if (!jstr(payload, "uri", u, sizeof u) || (strncmp(u, "http:", 5) && strncmp(u, "https:", 6))) { fprintf(stderr, "netbridge: media: only web addresses\n"); fail(id, "only web addresses can be played"); return; }
       for (int i = isload = 0; i < 8; i++) if (!*M[i].id) isload = 1;
       if (!isload) { fail(id, "too many players"); return; }
-      snprintf(mb, sizeof mb, "{\"uri\":\"%s\",\"type\":\"media\",\"payload\":{\"option\":{\"appId\":\"" MAPP "\"}}}", u); payload = mb; /* nothing else of the caller's */
+      static char ck[16384], ua[1024], rf[8192]; /* the page's own request headers, for sites that check them */
+      if (!jstr(payload, "cookies", ck, sizeof ck)) *ck = 0;
+      if (!jstr(payload, "userAgent", ua, sizeof ua)) *ua = 0;
+      if (!jstr(payload, "referer", rf, sizeof rf)) *rf = 0;
+      snprintf(mb, sizeof mb, "{\"uri\":\"%s\",\"type\":\"media\",\"payload\":{\"option\":{\"appId\":\"" MAPP "\",\"transmission\":{\"httpHeader\":"
+        "{\"cookies\":\"%s\",\"userAgent\":\"%s\",\"referer\":\"%s\"}}}}}", u, ck, ua, rf); payload = mb; /* nothing else of the caller's */
     } else {
       int con = !strcmp(path, "/notifyForeground") || !strcmp(path, "/notifyBackground"); /* these two name the player "connectionId" */
       if (con && jstr(payload, "connectionId", mid, sizeof mid) && mfind(mid)) { snprintf(mb, sizeof mb, "{\"connectionId\":\"%s\"}", mid); payload = mb; }
       else if (!jstr(payload, "mediaId", mid, sizeof mid) || !mfind(mid) || ((f = strstr(payload, "\"mediaId\"")) && strstr(f + 9, "\"mediaId\""))) { fprintf(stderr, "netbridge: media: %s: not our player\n", path); fail(id, "unknown player"); return; }
       if (!strcmp(path, "/unload")) mclose(mfind(mid), 0);
+      if (!strcmp(path, "/w26window")) { mwindow(mfind(mid), payload); out('E', id, "{\"returnValue\":true}", 20); return; }
     }
   }
   char key[200], uri[220]; snprintf(key, sizeof key, "%s %s", svc, path);
@@ -148,6 +154,22 @@ static int say(const char *uri, const char *payload) { /* 1 if the C1 answered r
   int ok = strstr(b, "\"returnValue\":true") || strstr(b, "\"returnValue\": true");
   fprintf(stderr, "netbridge: %s %s%s\n", strstr(uri, "com."), ok ? "ok" : "FAILED ", ok ? "" : b); return ok;
 }
+static int jrect(const char *j, const char *key, int *v) { /* {"x":..,"y":..,"width":..,"height":..} in any order */
+  static const char *const n[] = { "\"x\":", "\"y\":", "\"width\":", "\"height\":" };
+  char k[40], b[160]; snprintf(k, sizeof k, "\"%s\"", key); const char *p = strstr(j, k), *e; if (!p || !(p = strchr(p, '{')) || !(e = strchr(p, '}')) || e - p >= (long)sizeof b) return 0;
+  memcpy(b, p, e - p); b[e - p] = 0;
+  for (int i = 0; i < 4; i++) { if (!(p = strstr(b, n[i]))) return 0; v[i] = atoi(p + strlen(n[i])); if (v[i] < -8192 || v[i] > 8192) return 0; }
+  return 1;
+}
+static void mwindow(struct media *m, const char *j) { /* where webOS 26 wants the video; remembered until the decoder is connected */
+  int d[4], a[4], o[4], n; if (!jrect(j, "displayOutput", d)) return;
+  n = snprintf(m->win, sizeof m->win, "{\"sink\":\"MAIN\",\"fullScreen\":false,\"context\":\"%s\",\"displayOutput\":{\"x\":%d,\"y\":%d,\"width\":%d,\"height\":%d}", m->id, d[0], d[1], d[2], d[3]);
+  if (jrect(j, "sourceInput", a) && jrect(j, "originalInput", o) && a[2] > 0 && a[3] > 0 && o[2] > 0 && o[3] > 0)
+    n += snprintf(m->win + n, sizeof m->win - n, ",\"sourceInput\":{\"x\":%d,\"y\":%d,\"width\":%d,\"height\":%d},\"originalInput\":{\"x\":%d,\"y\":%d,\"width\":%d,\"height\":%d}", a[0], a[1], a[2], a[3], o[0], o[1], o[2], o[3]);
+  snprintf(m->win + n, sizeof m->win - n, "}");
+  fprintf(stderr, "netbridge: video window %d,%d %dx%d\n", d[0], d[1], d[2], d[3]);
+  if (m->port >= 0) say(VO "/display/setDisplayWindow", m->win);
+}
 static void mdisplay(struct media *m, const char *ev) { /* decoder known: put it on the TV's video layer, full screen */
   const char *v = strstr(ev, "\"vdec_ch\":"); char p[500]; int w = 0, h = 0; if (!v || m->port >= 0) return;
   m->port = atoi(v + 10); const char *q;
@@ -157,7 +179,7 @@ static void mdisplay(struct media *m, const char *ev) { /* decoder known: put it
   snprintf(p, sizeof p, "{\"context\":\"%s\",\"appId\":\"" MAPP "\",\"subscribe\":true}", m->id); m->reg = luna(1, VO "/register", p, -1); usleep(400000);
   snprintf(p, sizeof p, "{\"outputMode\":\"DISPLAY\",\"sink\":\"MAIN\",\"source\":\"VDEC\",\"sourcePort\":%d,\"appId\":\"" MAPP "\",\"context\":\"%s\"}", m->port, m->id); say(VO "/connect", p);
   snprintf(p, sizeof p, "{\"sink\":\"MAIN\",\"contentType\":\"media\",\"frameRate\":30,\"width\":%d,\"height\":%d,\"scanType\":\"progressive\",\"context\":\"%s\"}", w, h, m->id); say(VO "/setVideoData", p);
-  snprintf(p, sizeof p, "{\"sink\":\"MAIN\",\"fullScreen\":true,\"displayOutput\":{\"x\":0,\"y\":0,\"width\":1920,\"height\":1080},\"context\":\"%s\"}", m->id); say(VO "/display/setDisplayWindow", p);
+  snprintf(p, sizeof p, "{\"sink\":\"MAIN\",\"fullScreen\":true,\"displayOutput\":{\"x\":0,\"y\":0,\"width\":1920,\"height\":1080},\"context\":\"%s\"}", m->id); say(VO "/display/setDisplayWindow", *m->win ? m->win : p);
 }
 static void mclose(struct media *m, int unload) {
   char p[160]; if (!*m->id) return;
