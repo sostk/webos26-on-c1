@@ -319,14 +319,23 @@ busy loop or plain repainting is not established (off-screen with the same overl
   `originalInput`) -> `play`. Always `disconnect`, `unregister`, `unload`: a failed connect leaves MAIN marked connected.
 - The video layer is below the graphics layer, so webOS 26 must leave a transparent hole where the video goes (it does, see below).
 - **Media bridge**: `fakesvc` as `/usr/sbin/umediaserver` (com.webos.media) -> netbridge -> the C1's umediaserver. netbridge rebuilds
-  `load` from the URL alone (http/https only; app id, window id, headers and cookies are dropped, so sites that need cookies or a
-  referer will fail), accepts commands only for players it created, and does the videooutput steps itself when the decoder
+  `load` from the URL and request headers (http/https only), accepts commands only for players it created, and does the videooutput steps itself when the decoder
   port is known. It disconnects and unloads when the session ends. `W26_MEDIA_TRACE=1` logs payloads: tests only.
 - Result: a 1080p H.264 page video in `com.webos.app.tinybrowser` played off-screen and in exclusive mode. The DISPLAY capture
   shows video with page text over it, so the transparent hole works as is. C1 UI restored, outputs disconnected.
-- Known gaps: the video always fills the screen, whatever size the page gives it; one video at a time on MAIN; seek and pause by hand
-  not tried; the full Web Browser app (jailed Chrome) not tried with video.
-- Not tested: sound, streaming sites (MSE: the app feeds data itself, not a URL), protected video (DRM).
+- **Size and position**: webOS 26's compositor sends them itself (`com.webos.service.videooutput/display/setDisplayWindow`), but only
+  after the player imports the page's window (`wl_webos_foreign.import_element(windowId, 0)`, then
+  `wl_webos_imported.attach_punchthrough(mediaId)`). The media stand-in now does that; a second stand-in, `videooutputd`, receives
+  the window and hands it over a root-only socket (`/tmp/w26-vo.sock`; the hub drops unknown methods) to netbridge, which
+  rebuilds it for the C1. The C1 also requires `fullScreen`.
+- The page's cookies, user agent and referer are now passed with the address (cookies are briefly visible in the C1's process list).
+- Checked on the panel by DISPLAY captures, in tinybrowser and in the full Web Browser: boxed video, move/resize, pause, seek, video partly
+  outside the page.
+- Known gaps: one video at a time (sink MAIN); `registerPipeline` is refused (no visible effect); the frame rate told to videooutput is
+  always 30.
+- Streaming sites (MSE) do not use this service: the browser feeds data to `StarfishMediaAPIs` (libplayerAPIs.so.1, in-process). The C1
+  has its own libplayerAPIs with most of the same methods, so a shim in the chroot plus a helper on the C1 side is the likely route.
+- Not tested: sound, streaming sites (MSE), protected video (DRM), real internet video, frame-rate smoothness.
 
 ## Plan
 
