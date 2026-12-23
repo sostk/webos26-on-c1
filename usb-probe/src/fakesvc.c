@@ -154,12 +154,14 @@ static bool net_cancel(LSHandle *sh, LSMessage *m, void *c) {
   loc_cancel(t);
   return true;
 }
-static void med_reply(int, const char *);
+static void med_reply(int, const char *); static void vid_attach(const char *, const char *); static void vid_detach(const char *);
 static int net_in(int fd, int cond, void *loop) {
   static char b[NET_MAX + 64]; (void)cond;
   ssize_t n = recv(fd, b, sizeof b - 1, 0);
   if (n <= 0) { g_main_loop_quit(loop); return 0; }
-  b[n] = 0; char k; int id, off = 0;
+  b[n] = 0; char k; int id, off = 0; char v1[40], v2[64];
+  if (sscanf(b, "W %d %39s %63s", &id, v1, v2) == 3) { vid_attach(v1, v2); return 1; }
+  if (sscanf(b, "w %d %39s", &id, v1) == 2) { vid_detach(v1); return 1; }
   if (sscanf(b, "%c %d %n", &k, &id, &off) < 2 || !off) return 1;
   for (int i = 0; i < 128; i++) if (net_req[i].id == id) { med_reply(id, b + off); net_reply(net_req[i].sh, net_req[i].m, b + off); if (k == 'E') net_end(&net_req[i]); break; }
   return 1;

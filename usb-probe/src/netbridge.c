@@ -21,6 +21,8 @@
 #include <string.h>
 #include <sys/prctl.h>
 #include <sys/socket.h>
+#include <sys/stat.h>
+#include <sys/un.h>
 #include <sys/wait.h>
 #include <unistd.h>
 
@@ -59,6 +61,8 @@ static const char *const MEDIA[] = { "/load", "/subscribe", "/unsubscribe", "/pl
 #define VO "luna://com.webos.service.videooutput"
 #define MAPP "com.webos.app.w26media"
 static struct media { char id[40], win[400]; pid_t reg; int port; } M[8];
+static struct esp { int ctl; pid_t pid; size_t len; char id[40], buf[4096]; } ES[4]; /* streaming players (src/esplayer.c) */
+static char es_bin[300];
 static volatile sig_atomic_t quit;
 static void on_term(int s) { (void)s; quit = 1; }
 static int in(const char *const *l, const char *k) { for (; *l; l++) if (!strcmp(*l, k)) return 1; return 0; }
@@ -232,6 +236,47 @@ static void pump(struct req *r) {
   }
 }
 
+/* streaming: webOS 26's browser engine connects here (src/eswrap.c); each connection gets its own C1-side player process */
+static int es_listen(const char *root) {
+  struct sockaddr_un a = { .sun_family = AF_UNIX }; snprintf(a.sun_path, sizeof a.sun_path, "%s/tmp/w26-es.sock", root); unlink(a.sun_path);
+  int f = socket(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC | SOCK_NONBLOCK, 0);
+  if (f < 0 || bind(f, (void *)&a, sizeof a) || listen(f, 4)) { perror("netbridge: streaming socket"); return -1; }
+  chmod(a.sun_path, 0777); return f; /* the browser does not run as root */
+}
+static void es_accept(int lf) {
+  int c = accept4(lf, NULL, NULL, SOCK_CLOEXEC), p[2]; struct esp *e = NULL; if (c < 0) return;
+  for (int i = 0; i < 4; i++) if (!ES[i].pid) { e = &ES[i]; break; }
+  if (!e || pipe2(p, O_CLOEXEC) < 0) { close(c); return; }
+  pid_t pid = fork();
+  if (pid == 0) {
+    prctl(PR_SET_PDEATHSIG, SIGTERM); signal(SIGTERM, SIG_DFL); int x = fcntl(c, F_DUPFD, 10), y = fcntl(p[1], F_DUPFD, 10); dup2(x, 3); dup2(y, 4); close(x); close(y);
+    execl(es_bin, "esplayer", (char *)NULL); perror("netbridge: esplayer"); _exit(127);
+  }
+  close(c); close(p[1]); if (pid < 0) { close(p[0]); return; }
+  memset(e, 0, sizeof *e); e->pid = pid; e->ctl = p[0]; fcntl(p[0], F_SETFL, O_NONBLOCK); fprintf(stderr, "netbridge: streaming player started\n");
+}
+static void es_done(struct esp *e) {
+  struct media *m = *e->id ? mfind(e->id) : NULL; if (m) mclose(m, 0);
+  if (*e->id) { char b[60]; int n = snprintf(b, sizeof b, "w 0 %s", e->id); send(sock, b, n, MSG_NOSIGNAL); *e->id = 0; }
+}
+static void es_line(struct esp *e, char *l) {
+  if (*l == 'L') {
+    char id[40], w[64], b[140]; struct media *m = NULL; if (sscanf(l + 2, "%39s %63s", id, w) != 2 || *id == '-' || *e->id || mfind(id)) return;
+    for (int i = 0; i < 8; i++) if (!*M[i].id) { m = &M[i]; break; }
+    if (!m) return;
+    memset(m, 0, sizeof *m); m->port = -1; strcpy(m->id, id); strcpy(e->id, id); fprintf(stderr, "netbridge: streaming player ready\n");
+    if (*w != '-') { int n = snprintf(b, sizeof b, "W 0 %s %s", id, w); send(sock, b, n, MSG_NOSIGNAL); }
+  } else if (*l == 'V' && *e->id) { struct media *m = mfind(e->id); if (m) mdisplay(m, l + 2); }
+  else if (*l == 'Q') es_done(e);
+}
+static void es_pump(struct esp *e) {
+  ssize_t n = read(e->ctl, e->buf + e->len, sizeof e->buf - 1 - e->len); if (n < 0 && (errno == EAGAIN || errno == EINTR)) return;
+  if (n <= 0) { es_done(e); close(e->ctl); int st = 0; waitpid(e->pid, &st, 0); fprintf(stderr, "netbridge: streaming player ended (%d)\n", st); memset(e, 0, sizeof *e); return; }
+  e->len += n; e->buf[e->len] = 0; char *q;
+  while ((q = strchr(e->buf, '\n'))) { *q = 0; es_line(e, e->buf); e->len -= q + 1 - e->buf; memmove(e->buf, q + 1, e->len + 1); }
+  if (e->len >= sizeof e->buf - 1) e->len = 0;
+}
+
 int main(int argc, char **argv) {
   for (int i = 0; i < 8; i++) M[i].port = -1;
   int s[2], buf = 4 * MAXMSG; setvbuf(stderr, NULL, _IOLBF, 0); signal(SIGPIPE, SIG_IGN);
@@ -249,12 +294,16 @@ int main(int argc, char **argv) {
   signal(SIGTERM, on_term); signal(SIGINT, on_term);
   close(s[1]); sock = s[0];
   fprintf(stderr, "netbridge: %s network control\n", getenv("W26_NET_RW") && *getenv("W26_NET_RW") == '1' ? "full" : "read-only");
-  static char m[MAXMSG + 1];
+  static char m[MAXMSG + 1]; int lf = -1;
+  if (strstr(argv[2], "umediaserver")) { ssize_t n = readlink("/proc/self/exe", es_bin, sizeof es_bin - 12); char *q; if (n > 0) { es_bin[n] = 0; if ((q = strrchr(es_bin, '/'))) { strcpy(q + 1, "esplayer"); lf = es_listen(argv[1]); } } }
   while (!quit) {
-    struct pollfd p[MAXREQ + 1] = { { .fd = sock, .events = POLLIN } }; struct req *q[MAXREQ + 1]; int n = 1;
+    struct pollfd p[MAXREQ + 6] = { { .fd = sock, .events = POLLIN } }; struct req *q[MAXREQ + 1]; int n = 1;
     for (int i = 0; i < MAXREQ; i++) if (R[i].used) { p[n].fd = R[i].fd; p[n].events = POLLIN; q[n++] = &R[i]; }
+    int n0 = n; struct esp *es[5]; if (lf >= 0) { p[n].fd = lf; p[n++].events = POLLIN; for (int i = 0; i < 4; i++) if (ES[i].pid) { es[n - n0] = &ES[i]; p[n].fd = ES[i].ctl; p[n++].events = POLLIN; } }
     if (poll(p, n, -1) < 0) { if (errno == EINTR) continue; break; }
-    for (int i = 1; i < n; i++) if (p[i].revents) pump(q[i]);
+    for (int i = 1; i < n0; i++) if (p[i].revents) pump(q[i]);
+    for (int i = n0 + 1; i < n; i++) if (p[i].revents) es_pump(es[i - n0]);
+    if (n > n0 && p[n0].revents) es_accept(lf);
     if (!p[0].revents) continue;
     ssize_t l = recv(sock, m, MAXMSG, 0);
     if (l <= 0) break; /* chroot side gone */
@@ -262,6 +311,7 @@ int main(int argc, char **argv) {
     if (sscanf(m, "X %d", &id) == 1) { for (int i = 0; i < MAXREQ; i++) if (R[i].used && R[i].id == id) drop(&R[i]); }
     else if (sscanf(m, "C %d %d %79s %79s", &id, &sub, svc, path) == 4 && strchr(m, '\n')) start(id, sub, svc, path, strchr(m, '\n') + 1);
   }
+  for (int i = 0; i < 4; i++) if (ES[i].pid) { es_done(&ES[i]); kill(ES[i].pid, SIGTERM); waitpid(ES[i].pid, NULL, 0); }
   for (int i = 0; i < 8; i++) mclose(&M[i], 1);
   for (int i = 0; i < MAXREQ; i++) if (R[i].used) drop(&R[i]);
   kill(child, SIGTERM); int st = 0; waitpid(child, &st, 0); fprintf(stderr, "netbridge: ended\n");

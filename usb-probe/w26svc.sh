@@ -10,7 +10,7 @@ MNT=/tmp/w26
 RUN="sh $HERE/w26env.sh run XDG_RUNTIME_DIR=/tmp/xdg WAYLAND_DISPLAY=wayland-0 HOME=/home/root"
 SYSTRIM=/usr/lib/libsystrim.so.3
 SHIM=/usr/lib/libw26c1shim.so
-GFX="$SHIM /usr/lib/libeglcompat.so /mnt/c1lib/libwayland-egl.so.0"
+GFX="$SHIM /usr/lib/libeglcompat.so /mnt/c1lib/libwayland-egl.so.0 /usr/lib/libw26es.so"   # libw26es: streaming video, see src/eswrap.c
 
 svc() {  # svc <name> <wait-seconds> <env/cmd...>
   name=$1; wait=$2; shift 2

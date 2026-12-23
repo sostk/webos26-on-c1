@@ -335,6 +335,11 @@ busy loop or plain repainting is not established (off-screen with the same overl
   always 30.
 - Streaming sites (MSE) do not use this service: the browser feeds data to `StarfishMediaAPIs` (libplayerAPIs.so.1, in-process). The C1
   has its own libplayerAPIs with most of the same methods, so a shim in the chroot plus a helper on the C1 side is the likely route.
+- **Streaming bridge, built but not working yet**: `src/eswrap.c` (preloaded into the browser engine) sends the 23 StarfishMediaAPIs
+  calls it uses to `src/esplayer.c`, a C1-side process started by netbridge that calls the C1's own libplayerAPIs (all 23 exist
+  there). The browser does reach the helper. The library's constructor then calls exit(0): `ResourceManagerClient create failed`,
+  most likely because the C1's hub has no role for the helper's path. Fix to try, with the user's OK: a role for esplayer in the C1's
+  developer directory (`/var/luna-service2-dev`, on flash; use a RAM copy mounted over it) and `ls-control scan-volatile-dirs`.
 - Not tested: sound, streaming sites (MSE), protected video (DRM), real internet video, frame-rate smoothness.
 
 ## Plan
