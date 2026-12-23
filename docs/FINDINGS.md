@@ -371,8 +371,15 @@ busy loop or plain repainting is not established (off-screen with the same overl
   - QEMU, stock image as the target: starts through kexec, 4 cores up, then stops in kdriver at "unknown chip", as there is no
     LG1212 there. So nothing is known yet about display, USB or secure firmware after a kexec on the TV.
   - `kexec-check/` holds the TV's boot details and may contain its serial number: never commit it.
-- statx, clone3 and the time64 syscalls are not in this kernel; adding them could replace the glibc rebuild.
-
+- statx, clone3 and the time64 syscalls are not in LG's 4.4.84. `tools/kernel/0002-newer-system-calls-for-32-bit-programs.patch` adds
+  statx and the time64 calls for 32-bit programs (not clone3).
+  - QEMU, patched 4.4.84 without kdriver, **untouched webOS 26 root image**: ls, sleep, Python, Node and `systemctl --version` run with
+    LG's own C library, no rebuilt glibc (`tools/kexec/qemu-webos.sh`). On the unpatched kernel every one of them stops with "Error 38".
+  - The full C1 kernel (kdriver, stock config) also builds with it. In QEMU it starts through kexec and stops at "unknown chip" like the
+    stock image. Not run on the TV; systemd as PID 1, the webOS services and the screen are not tested with it.
+- **Android**: not tried. LG's source has binder, ashmem, sync and ION; binder, ashmem, SELinux, seccomp and the bpf syscall are off in
+  the stock config, and a kernel without kdriver compiles with them on. The GPU is a Mali-G51 with a 32-bit webOS build of ARM's r9p0
+  driver, so graphics, display (HWC), video and sound would all need Android versions.
 ## Plan
 
 1. ~~Finish the boot: `sam` launches home + Flutter system UI~~ (done in diag mode); watch it on screen.
