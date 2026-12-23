@@ -15,6 +15,7 @@
 #include <dirent.h>
 #include <errno.h>
 #include <fcntl.h>
+#include <grp.h>
 #include <poll.h>
 #include <signal.h>
 #include <stdio.h>
@@ -264,7 +265,12 @@ static void es_accept(int lf) {
   pid_t pid = fork();
   if (pid == 0) {
     prctl(PR_SET_PDEATHSIG, SIGTERM); signal(SIGTERM, SIG_DFL); int x = fcntl(c, F_DUPFD, 10), y = fcntl(p[1], F_DUPFD, 10); dup2(x, 3); dup2(y, 4); close(x); close(y);
-    es_env(); execl(es_bin, "esplayer", (char *)NULL); perror("netbridge: esplayer"); _exit(127);
+    es_env();
+    /* like LG's own web apps: user wam, no capabilities. Groups: audio video compositor pulse-access kadaptor (LG also gives kmem, se, crashd) */
+    static const gid_t g[] = { 29, 44, 505, 506, 511 };
+    if (setgroups(5, g) || setresgid(505, 505, 505) || setresuid(505, 505, 505) || prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0) || !setuid(0)) { fprintf(stderr, "netbridge: cannot drop rights, no player\n"); _exit(126); }
+    prctl(PR_SET_PDEATHSIG, SIGTERM); /* cleared by the user change */
+    execl(es_bin, "esplayer", (char *)NULL); perror("netbridge: esplayer"); _exit(127);
   }
   close(c); close(p[1]); if (pid < 0) { close(p[0]); return; }
   memset(e, 0, sizeof *e); e->pid = pid; e->ctl = p[0]; fcntl(p[0], F_SETFL, O_NONBLOCK); fprintf(stderr, "netbridge: streaming player started\n");

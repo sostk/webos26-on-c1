@@ -341,10 +341,13 @@ busy loop or plain repainting is not established (off-screen with the same overl
     the user's OK: a RAM copy mounted over `/var/luna-service2-dev`, `ls-control scan-volatile-dirs`, undone in cleanup or by a
     restart. If a run is killed hard, run `c1role.sh remove`. Checked: 122 apps and Homebrew Channel registered before and after.
   - The window id is removed and the app id replaced; Feed's address is replaced by the helper's own buffer.
-  - Before real sites: esplayer runs as root on data from the web and should lose privileges; `/tmp/w26-es.sock` is open to every
-    program in the chroot; event 44 carries binary data that is passed on as text.
-- Not tested: sound, real sites (YouTube uses VP9/AV1 and changes quality while playing), streaming in the full Web Browser (its jail),
-  protected video (DRM), frame-rate smoothness.
+  - esplayer runs like LG's own web apps: user wam (505), no capabilities, no_new_privs, groups audio video compositor pulse-access
+    kadaptor (LG's WebAppMgr also has kmem, se, crashd; not needed). netbridge refuses to start it if rights cannot be dropped.
+  - Full Web Browser (LG's jail): VP9 and AV1 1080p30, and H.264 720p -> 1080p in one stream (changeType, timestampOffset), all play
+    boxed on the panel, checked by DISPLAY captures. The page reported 2-3 dropped frames per clip, but its frame total runs ahead
+    of the clock, so it does not prove smoothness.
+  - Open: `/tmp/w26-es.sock` accepts any program in the chroot; netbridge itself still runs as root.
+- Not tested: sound, real sites, 4K/HDR/60 fps streams, quality changes in VP9/AV1, the remote, protected video (DRM), smoothness.
 
 ## Plan
 

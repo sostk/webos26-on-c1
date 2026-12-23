@@ -30,10 +30,10 @@ static void put(int op, int a, long long num, const char *t) {
 }
 static void ctl(const char *k, const char *s) { static char b[4000]; int n = snprintf(b, sizeof b, "%s %s\n", k, s); if (n >= (int)sizeof b) return; for (int i = 2; i < n - 1; i++) if (b[i] == '\n') b[i] = ' '; write(4, b, n); }
 static void cb(int type, long long num, const char *s, void *d) {
-  (void)d; if (trace) fprintf(stderr, "esplayer: event %d %lld %.700s\n", type, num, s ? s : "");
+  (void)d; if (trace) fprintf(stderr, "esplayer: event %d %lld %.700s\n", type, num, s && type != 44 ? s : "");
   if (s && strstr(s, "\"VDEC\"") && strstr(s, "portNumber")) ctl("P", strstr(s, "\"VDEC\"")); /* decoder granted */
   if (s && strstr(s, "\"width\"")) ctl("V", s);
-  put(OP_EVENT, type, num, s);
+  put(OP_EVENT, type, num, type == 44 ? "" : s); /* 44: binary codec data, not text */
 }
 static void str(const char *j, const char *key, char *o, size_t max) { /* simple string value */
   char k[40]; snprintf(k, sizeof k, "\"%s\"", key); const char *p = strstr(j, k); *o = 0; if (!p) return;
