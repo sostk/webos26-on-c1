@@ -307,6 +307,19 @@ busy loop or plain repainting is not established (off-screen with the same overl
   launch params `{"contentTarget":"https://..."}`. It has no address bar.
 - Seen, not investigated: the browser's tile icon on home is garbled.
 
+### Media playback (research, no webOS 26 app plays video yet)
+
+- Software decoding (webOS 26 GStreamer 1.24 in the chroot, `avdec_h264`, C1 on its screen saver): a 5 s 30 fps clip took
+  3.2 s at 720p and 7.9 s at 1080p, start-up included. No HEVC or AV1 software decoder showed up. So 1080p needs the hardware.
+- webOS 26 has the same `com.webos.media` commands as the C1's own service (103 names compared; two not found as plain strings in the
+  binaries but both are in the webOS 26 API list). Same names does not prove same parameters.
+- The C1 hardware path works from the command line (`usb-probe/media-probe.sh`), confirmed by a capture of the video layer:
+  media `load` -> `subscribe` (gives `vdec_ch`) -> videooutput `register` (keep it subscribed) -> `connect` (VDEC, port = vdec_ch,
+  context = mediaId) -> `setVideoData` -> `/display/setDisplayWindow` (needs `displayOutput`; `sourceInput` only together with
+  `originalInput`) -> `play`. Always `disconnect`, `unregister`, `unload`: a failed connect leaves MAIN marked connected.
+- The video layer is below the graphics layer, so webOS 26 must leave a transparent hole where the video goes. Not tested.
+- Not tested: sound, streaming sites (MSE: the app feeds data itself, not a URL), protected video (DRM), exclusive mode.
+
 ## Plan
 
 1. ~~Finish the boot: `sam` launches home + Flutter system UI~~ (done in diag mode); watch it on screen.
