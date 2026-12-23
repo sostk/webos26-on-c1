@@ -18,6 +18,7 @@ messages.*
 
 /tools/*
 !/tools/glibc/
+!/tools/kernel/
 /tools/glibc/*
 !/tools/glibc/build.sh
 !/tools/glibc/patch-image.sh

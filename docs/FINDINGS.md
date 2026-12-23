@@ -349,6 +349,19 @@ busy loop or plain repainting is not established (off-screen with the same overl
   - Open: `/tmp/w26-es.sock` accepts any program in the chroot; netbridge itself still runs as root.
 - Not tested: sound, real sites, 4K/HDR/60 fps streams, quality changes in VP9/AV1, the remote, protected video (DRM), smoothness.
 
+### C1 kernel source and kexec (not tried on the TV)
+
+- LG publishes the C1's kernel: opensource.lge.com, any C1 model, "webOS 6.0 ON 1.0", part 2 (a zip despite the tar.gz name),
+  `soc/linux-and-kdriver_koli-o20n-47-*.tar.gz`. It is 4.4.84-229.kcl4tv.6, the same release as firmware 03.53.45, with LG's
+  built-in drivers (kdriver) and a build.sh. The resulting config matches the one embedded in the stock kernel, except a compiler path.
+- It builds on Ubuntu 24.04 with gcc-9-aarch64-linux-gnu and `tools/kernel/0001-build-with-newer-host-tools.patch` (apply with
+  `patch -p1` in the unpacked folder, then `./build.sh`). About 6 GB of disk.
+- Every kernel symbol used by the firmware's 69 prebuilt modules (Wi-Fi, Bluetooth, tfat, tntfs, galcore, tuners) is exported by
+  this build or another of those modules. That only checks names: loading them is untested.
+- The stock kernel has CONFIG_KEXEC=y. Unknown: whether it is disabled at boot (`/proc/sys/kernel/kexec_load_disabled`), and whether
+  the display, decoder and secure firmware survive a kexec. The firmware has no kexec tool.
+- statx, clone3 and the time64 syscalls are not in this kernel; adding them could replace the glibc rebuild.
+
 ## Plan
 
 1. ~~Finish the boot: `sam` launches home + Flutter system UI~~ (done in diag mode); watch it on screen.

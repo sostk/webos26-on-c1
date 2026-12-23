@@ -1,0 +1,33 @@
+--- a/linux-rockhopper/scripts/dtc/dtc-lexer.l
++++ b/linux-rockhopper/scripts/dtc/dtc-lexer.l
+@@ -38,7 +38,7 @@
+ #include "srcpos.h"
+ #include "dtc-parser.tab.h"
+ 
+-YYLTYPE yylloc;
++extern YYLTYPE yylloc;
+ extern bool treesource_error;
+ 
+ /* CAUTION: this will stop working if we ever use yyless() or yyunput() */
+--- a/linux-rockhopper/scripts/dtc/dtc-lexer.lex.c_shipped
++++ b/linux-rockhopper/scripts/dtc/dtc-lexer.lex.c_shipped
+@@ -637,7 +637,7 @@
+ #include "srcpos.h"
+ #include "dtc-parser.tab.h"
+ 
+-YYLTYPE yylloc;
++extern YYLTYPE yylloc;
+ extern bool treesource_error;
+ 
+ /* CAUTION: this will stop working if we ever use yyless() or yyunput() */
+--- a/linux-rockhopper/arch/arm64/mm/proc.S
++++ b/linux-rockhopper/arch/arm64/mm/proc.S
+@@ -138,7 +138,7 @@
+ alternative_endif
+ ENDPROC(cpu_do_switch_mm)
+ 
+-	.section ".text.init", #alloc, #execinstr
++	.section ".text.init", "ax"
+ 
+ /*
+  *	__cpu_setup
