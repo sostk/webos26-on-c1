@@ -12,6 +12,8 @@ rm -rf src/$T; tar xf src/$T.tar.xz -C src
 (cd src/$T && ./configure --host=aarch64-linux-gnu --without-zlib --without-lzma --without-zstd CC="${CROSS}gcc $CCF" LDFLAGS=-static TARGET_CC="${CROSS}gcc $CCF" && make -j"$(nproc)" build/sbin/kexec) > out/kexec-build.log 2>&1 || { tail -20 out/kexec-build.log; exit 1; }
 ${CROSS}strip -o out/kexec src/$T/build/sbin/kexec
 ${CROSS}gcc $CCF -O2 -Wall -Wno-unused-result -static -s -o out/init init.c
-cp kexec-check.sh kexec-try.sh out/
+${CROSS}gcc $CCF -O2 -Wall -static -s -o out/guard guard.c
+${CROSS}gcc $CCF -O2 -Wall -Wno-unused-result -static -s -o out/flash-test flash-test.c
+cp kexec-check.sh kexec-try.sh webos-init units-off out/
 [ -n "${C1KERNEL:-}" ] && cp "$C1KERNEL" out/Image
 ls -l out

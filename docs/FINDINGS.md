@@ -381,6 +381,18 @@ busy loop or plain repainting is not established (off-screen with the same overl
     LG's own C library, no rebuilt glibc (`tools/kexec/qemu-webos.sh`). On the unpatched kernel every one of them stops with "Error 38".
   - The full C1 kernel (kdriver, stock config) also builds with it. In QEMU it starts through kexec and stops at "unknown chip" like the
     stock image. Not run on the TV; systemd as PID 1, the webOS services and the screen are not tested with it.
+- **Flash protection** (`tools/kernel/0003-never-write-to-the-flash.patch`): the kernel itself refuses to write, erase, lock or
+  reconfigure the eMMC, in the one function every request goes through; raw command ioctls (LG has a hidden extended one) and LG's
+  separate crash log writer are off too. Needed because webOS 26's own services include updates and a script with
+  `mkfs.ext4 /dev/mmcblk0p*`. Tested in QEMU with an SD card as stand-in (`qemu-flash.sh`, `flash-test.c`): the normal kernel changes
+  the card, this one leaves it identical. Not covered: chips behind I2C or the microcontroller (panel data, standby firmware).
+- **webOS 26 as the main system** (`tools/kexec/webos-init`), QEMU only: after kexec, LG's untouched root image starts from the stick with
+  its own systemd and C library on 4.4.84 and reaches "Multi-User System" (hub, configd, bootd, sam and others start).
+  - Changes are kept in RAM. `/dev` has only harmless, display, GPU, sound and input nodes, and `guard` takes away the right to make more.
+    `units-off` replaces services for flash, firmware, microcontroller and tuner with empty ones.
+  - It stops at the compositor, which needs the TV's GPU library. Still to do: C1 libraries and shims, the TV's options (tvconfig), and the
+    display itself. `kexec-try.sh` only loads it with a kernel that has the flash protection.
+  - Needs `out/busybox` (static arm64). The C1 kernel with all three patches builds (`out/Image-webos26`), not run on the TV.
 - **Android**: not tried. LG's source has binder, ashmem, sync and ION; binder, ashmem, SELinux, seccomp and the bpf syscall are off in
   the stock config, and a kernel without kdriver compiles with them on. The GPU is a Mali-G51 with a 32-bit webOS build of ARM's r9p0
   driver, so graphics, display (HWC), video and sound would all need Android versions.

@@ -1,0 +1,39 @@
+#!/webos26-probe/kexec-test/busybox sh
+# First program of a kernel started with kexec: puts webOS 26 together from the stick and hands over to its systemd.
+#   the stick (FAT) is the kernel's root at this point; webOS 26 = read-only image + a layer in RAM, nothing on the flash
+# Log: kernel.log on the stick (kernel, systemd and this script). Restarts the TV after $LIMIT seconds (webos-limit=, 0 = never).
+if [ ! -d /stick ]; then # move into a small RAM disk first, with the stick at /stick
+  B=/webos26-probe/kexec-test/busybox; M=/webos26-probe/kexec-test/m
+  $B mkdir -p $M; $B mount -t tmpfs t $M; cd $M || $B reboot -f
+  $B mkdir bin lo ov new dev proc stick; $B cp $B bin/busybox; for a in $($B --list); do [ $a = busybox ] || $B ln -s busybox bin/$a; done
+  $B mount -t proc p proc; $B mount -t devtmpfs d dev; $B pivot_root . stick
+  exec chroot . /bin/sh /stick/webos26-probe/kexec-test/webos-init <dev/console >dev/console 2>&1
+fi
+export PATH=/bin; D=/stick/webos26-probe; T=$D/kexec-test
+say() { echo "webos-init: $*" > /dev/kmsg; }
+die() { say "FAILED: $*"; sleep 5; sync; reboot -f; }
+arg() { sed -n "s/.*$1=\([^ ]*\).*/\1/p" /proc/cmdline; }
+LIMIT=$(arg webos-limit); LIMIT=${LIMIT:-300}
+rm -f $T/kernel.log; (while :; do cat; done < /dev/kmsg > $T/kernel.log) & (while sleep 1; do sync; done) &
+[ "$LIMIT" = 0 ] || (sleep $LIMIT; echo "webos-init: time is up, restarting" > /dev/kmsg; sleep 2; echo s > /proc/sysrq-trigger; sleep 1; echo b > /proc/sysrq-trigger) &
+IMG=$D/$(arg webos-image); [ -f "$IMG" ] || IMG=$D/webos26-rootfs.sqfs
+N=/new
+mount -t squashfs -o loop,ro $IMG /lo || die "cannot open $IMG"
+mount -t tmpfs -o size=512m t /ov; mkdir /ov/up /ov/wk; mount -t overlay o -o lowerdir=/lo,upperdir=/ov/up,workdir=/ov/wk $N || die overlay
+# /dev: only harmless and display/GPU/sound/input nodes (the list of w26env.sh); no flash, I2C, serial or firmware nodes
+mount -t tmpfs -o mode=755,size=1m t $N/dev
+for n in null zero full random urandom tty tty0 tty1 tty2 console ptmx kmsg fuse net/tun rfkill autofs loop-control ttyAMA0 \
+  fb0 fb1 fb2 fb3 mali0 ion dma_buf_unified hma lgmem dc_fbdev galcore cpu_dma_latency network_latency network_throughput memory_bandwidth uhid uinput input snd dri; do
+  [ -e /dev/$n ] && { mkdir -p $N/dev/${n%/*} 2>/dev/null; [ -d $N/dev/$n ] && rmdir $N/dev/$n; cp -a /dev/$n $N/dev/$n; }
+done
+ln -s /proc/self/fd $N/dev/fd; ln -s fd/0 $N/dev/stdin; ln -s fd/1 $N/dev/stdout; ln -s fd/2 $N/dev/stderr
+# services that write to the flash, update firmware or talk to the TV's microcontroller; the kernel refuses flash writes anyway
+for u in $(cat $T/units-off 2>/dev/null); do # an empty unit that "succeeds", so that units which need it still start
+  rm -f $N/etc/systemd/system/$u; printf '[Unit]\nDescription=%s (off)\nDefaultDependencies=no\n[Service]\nType=oneshot\nRemainAfterExit=yes\nExecStart=/bin/true\n' $u > $N/etc/systemd/system/$u
+done
+cp $T/guard $N/sbin/guard; chmod 755 $N/sbin/guard
+[ -f $T/extra.sh ] && . $T/extra.sh
+say "starting systemd ($(ls $N/dev | wc -l) device nodes, $(wc -w < $T/units-off 2>/dev/null) units off)"
+umount -l /dev
+cd $N && pivot_root . media && exec /media/bin/busybox chroot . /sbin/guard /lib/systemd/systemd --log-target=kmsg --show-status=1 <dev/console >dev/console 2>&1
+echo "webos-init: FAILED to start systemd" > dev/kmsg; sleep 1000

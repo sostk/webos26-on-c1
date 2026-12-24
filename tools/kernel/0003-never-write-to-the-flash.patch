@@ -1,0 +1,109 @@
+diff -ruN a/linux-rockhopper/drivers/mmc/card/block.c b/linux-rockhopper/drivers/mmc/card/block.c
+--- a/linux-rockhopper/drivers/mmc/card/block.c
++++ b/linux-rockhopper/drivers/mmc/card/block.c
+@@ -948,6 +948,10 @@
+ static int mmc_blk_ioctl(struct block_device *bdev, fmode_t mode,
+ 	unsigned int cmd, unsigned long arg)
+ {
++	/* flash protection: no raw commands from programs, LG's extended ones included */
++	if (_IOC_TYPE(cmd) == MMC_BLOCK_MAJOR)
++		return -EPERM;
++
+ 	switch (cmd) {
+ 	case MMC_IOC_CMD:
+ 		return mmc_blk_ioctl_cmd(bdev,
+@@ -2430,8 +2434,7 @@
+ 
+ static inline int mmc_blk_readonly(struct mmc_card *card)
+ {
+-	return mmc_card_readonly(card) ||
+-	       !(card->csd.cmdclass & CCC_BLOCK_WRITE);
++	return 1;	/* flash protection, see mmc_changes_flash() in core.c */
+ }
+ 
+ static struct mmc_blk_data *mmc_blk_alloc_req(struct mmc_card *card,
+diff -ruN a/linux-rockhopper/drivers/mmc/core/core.c b/linux-rockhopper/drivers/mmc/core/core.c
+--- a/linux-rockhopper/drivers/mmc/core/core.c
++++ b/linux-rockhopper/drivers/mmc/core/core.c
+@@ -224,6 +224,53 @@
+ 	host->ops->request(host, mrq);
+ }
+ 
++/*
++ * This kernel is started from a USB stick and must never change the TV's flash. Every request to a card goes through
++ * mmc_start_request(), so refuse everything there that writes, erases, locks or permanently configures it.
++ */
++static bool mmc_changes_flash(struct mmc_host *host, struct mmc_command *cmd)
++{
++	u8 index = cmd->arg >> 16, value = cmd->arg >> 8;
++
++	switch (cmd->opcode) {
++	case MMC_WRITE_DAT_UNTIL_STOP:
++	case MMC_WRITE_BLOCK:
++	case MMC_WRITE_MULTIPLE_BLOCK:	/* also all RPMB requests */
++	case MMC_PROGRAM_CID:
++	case MMC_PROGRAM_CSD:
++	case MMC_SET_WRITE_PROT:
++	case MMC_CLR_WRITE_PROT:
++	case SD_ERASE_WR_BLK_START:
++	case SD_ERASE_WR_BLK_END:
++	case MMC_ERASE_GROUP_START:
++	case MMC_ERASE_GROUP_END:
++	case MMC_ERASE:
++	case MMC_LOCK_UNLOCK:
++	case MMC_GEN_CMD:
++		return true;
++	case MMC_SWITCH:
++		if (cmd->data || !(cmd->arg >> 24 & 3))
++			return false;	/* not an EXT_CSD write; SD cards use CMD6 for speed and bus width */
++		switch (index) {	/* settings the card forgets at reset */
++		case EXT_CSD_FLUSH_CACHE:
++		case EXT_CSD_CACHE_CTRL:
++		case EXT_CSD_POWER_OFF_NOTIFICATION:
++		case EXT_CSD_EXP_EVENTS_CTRL:
++		case EXT_CSD_HPI_MGMT:
++		case EXT_CSD_ERASE_GROUP_DEF:
++		case EXT_CSD_BUS_WIDTH:
++		case EXT_CSD_HS_TIMING:
++		case EXT_CSD_POWER_CLASS:
++			return false;
++		case EXT_CSD_PART_CONFIG:	/* choosing a partition is fine, changing the boot one is not */
++			return host->card && ((value ^ host->card->ext_csd.part_config) &
++					      ~EXT_CSD_PART_CONFIG_ACC_MASK & 0xff);
++		}
++		return true;
++	}
++	return false;
++}
++
+ static int mmc_start_request(struct mmc_host *host, struct mmc_request *mrq)
+ {
+ #ifdef CONFIG_MMC_DEBUG
+@@ -235,6 +282,12 @@
+ 	if (mmc_card_removed(host->card))
+ 		return -ENOMEDIUM;
+ 
++	if (mmc_changes_flash(host, mrq->cmd)) {
++		pr_warn_ratelimited("%s: flash protection: refused CMD%u arg %08x (%s)\n", mmc_hostname(host),
++				    mrq->cmd->opcode, mrq->cmd->arg, current->comm);
++		return -EROFS;
++	}
++
+ 	if (mrq->sbc) {
+ 		pr_debug("<%s: starting CMD%u arg %08x flags %08x>\n",
+ 			 mmc_hostname(host), mrq->sbc->opcode,
+diff -ruN a/linux-rockhopper/drivers/staging/webos/logger/ll_mmc.c b/linux-rockhopper/drivers/staging/webos/logger/ll_mmc.c
+--- a/linux-rockhopper/drivers/staging/webos/logger/ll_mmc.c
++++ b/linux-rockhopper/drivers/staging/webos/logger/ll_mmc.c
+@@ -42,10 +42,7 @@
+ 
+ s32 ll_mmc_write(u8 *buffer, u64 address, u32 size)
+ {
+-	if (mmc_ops->ll_mmc_write)
+-		return mmc_ops->ll_mmc_write(buffer, address, size);
+-
+-	return -EINVAL;
++	return -EROFS;	/* flash protection: this crash log writer goes around the mmc core */
+ }
+ 
+ s32 ll_mmc_read(u8 *buffer, u64 address, u32 size)
